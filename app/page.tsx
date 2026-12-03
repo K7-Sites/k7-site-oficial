@@ -30,21 +30,23 @@ const technologies = [
   { name: "PHP", icon: "/technologies/php.svg" },
 ];
 
-type ServiceIcon = "landing" | "site" | "onepage" | "system" | "hosting" | "maintenance";
+type ServiceIcon = "landing" | "site" | "onepage" | "seo" | "system" | "hosting" | "maintenance";
 
 const services: { number: string; icon: ServiceIcon; title: string; text: string; benefits: string[]; tag: string }[] = [
   { number: "01", icon: "landing", title: "Landing pages", tag: "Anúncios e campanhas", text: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em anúncios e quer aproveitar cada clique.", benefits: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pronta para Google Ads e Meta Ads", "Rápida no celular"] },
   { number: "02", icon: "site", title: "Sites institucionais", tag: "Presença e autoridade", text: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você. Um site que faz sua empresa ser levada a sério antes do primeiro contato.", benefits: ["Páginas de serviços, sobre e contato", "Estrutura de SEO para o Google", "Design exclusivo com a sua marca", "Pronto para crescer com novas páginas"] },
   { number: "03", icon: "onepage", title: "Sites one page", tag: "Rápido e objetivo", text: "Tudo sobre o seu negócio em uma única página, organizada em seções. O jeito mais rápido de sair do zero e ter um site profissional no ar.", benefits: ["Apresentação, serviços e contato em um só lugar", "Navegação simples e direta", "Ideal para profissionais e negócios locais", "Chamada para contato em cada seção"] },
-  { number: "04", icon: "system", title: "Sistemas sob medida", tag: "Gestão e automação", text: "Pare de controlar o negócio em planilhas e mensagens soltas. Criamos sistemas web do jeito que a sua operação funciona: CRM, agendamentos, painéis e automações.", benefits: ["Leads e clientes organizados em um só lugar", "Menos trabalho manual e menos erros", "Acesso de qualquer lugar, com login e permissões", "Integração com o seu site"] },
-  { number: "05", icon: "hosting", title: "Hospedagem de sites", tag: "Site sempre no ar", text: "Esqueça painel técnico, renovação esquecida e site fora do ar. Cuidamos da hospedagem para você focar no que importa: atender seus clientes.", benefits: ["Configuração de domínio e certificado SSL", "Ambiente rápido e seguro", "Suporte direto com quem configurou", "Sem você precisar mexer em nada técnico"] },
-  { number: "06", icon: "maintenance", title: "Manutenção e atualização", tag: "Contrato mensal", text: "Site ou sistema parado perde cliente. Com um contrato de manutenção, seu projeto recebe atualizações, ajustes e correções sem você precisar pedir orçamento toda vez.", benefits: ["Atualização de textos, imagens e conteúdos", "Correção de erros e ajustes técnicos", "Melhorias contínuas em sites e sistemas", "Um responsável técnico para o seu projeto"] },
+  { number: "04", icon: "seo", title: "SEO e posicionamento no Google", tag: "Clientes sem pagar por clique", text: "Apareça para quem já está procurando o que você vende. Otimizamos seu site para o Google encontrar, entender e mostrar o seu negócio nas buscas.", benefits: ["Pesquisa de palavras-chave do seu nicho", "Otimização de títulos, conteúdo e velocidade", "SEO local para aparecer na sua região", "Acompanhamento pelo Google Search Console"] },
+  { number: "05", icon: "system", title: "Sistemas sob medida", tag: "Gestão e automação", text: "Pare de controlar o negócio em planilhas e mensagens soltas. Criamos sistemas web do jeito que a sua operação funciona: CRM, agendamentos, painéis e automações.", benefits: ["Leads e clientes organizados em um só lugar", "Menos trabalho manual e menos erros", "Acesso de qualquer lugar, com login e permissões", "Integração com o seu site"] },
+  { number: "06", icon: "hosting", title: "Hospedagem de sites", tag: "Site sempre no ar", text: "Esqueça painel técnico, renovação esquecida e site fora do ar. Cuidamos da hospedagem para você focar no que importa: atender seus clientes.", benefits: ["Configuração de domínio e certificado SSL", "Backups e monitoramento do site", "Ambiente rápido e seguro", "Suporte direto com quem configurou"] },
+  { number: "07", icon: "maintenance", title: "Manutenção e atualização", tag: "Contrato mensal", text: "Site ou sistema parado perde cliente. Com um contrato de manutenção, seu projeto recebe atualizações, ajustes e correções sem você precisar pedir orçamento toda vez.", benefits: ["Atualização de textos, imagens e conteúdos", "Correção de erros e ajustes técnicos", "Melhorias contínuas em sites e sistemas", "Um responsável técnico para o seu projeto"] },
 ];
 
 const serviceIconPaths: Record<ServiceIcon, string> = {
   landing: "M4 5h16v14H4zM4 9h16M8 13h8M10 16h4",
   site: "M3 5h18v12H3zM8 21h8M12 17v4M3 9h18",
   onepage: "M7 3h10v18H7zM10 7h4M10 11h4M10 15h4",
+  seo: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6",
   system: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7",
   hosting: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
   maintenance: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",

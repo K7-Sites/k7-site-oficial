@@ -665,3 +665,11 @@ em { color: var(--blue); font-style: normal; }
 .service-cta { width: 100%; margin-top: auto; border-radius: 999px; }
 button.header-cta { color: var(--white); cursor: pointer; }
 button.text-link { padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--blue); background: transparent; cursor: pointer; }
+.service-grid > .service-offer:last-child:nth-child(3n+1) { grid-column: 2; }
+@media (max-width: 1040px) {
+  .service-grid > .service-offer:last-child:nth-child(3n+1) { grid-column: auto; }
+  .service-grid > .service-offer:last-child:nth-child(2n+1) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+}
+@media (max-width: 620px) {
+  .service-grid > .service-offer:last-child:nth-child(2n+1) { width: auto; justify-self: stretch; }
+}
