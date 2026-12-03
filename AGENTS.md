@@ -136,7 +136,7 @@ Este arquivo define as regras permanentes para qualquer agente de código que tr
 
 ## 8. Conversão e navegação
 
-- Os principais CTAs devem levar ao WhatsApp oficial com mensagem identificando que o contato veio pelo site.
+- Os botões de orçamento da homepage abrem o formulário em modal, que envia o lead ao CRM K7 Gestão. O WhatsApp oficial continua como canal alternativo.
 - Preserve `target="_blank"` e `rel="noreferrer"` nos links externos quando aplicável.
 - Não crie links vazios, botões sem ação ou rotas inexistentes.
 - O header, menu móvel, cards de preço, cards de conversão, botão flutuante, CTA final e footer devem continuar funcionais.

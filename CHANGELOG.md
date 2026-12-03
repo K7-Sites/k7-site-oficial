@@ -1,5 +1,13 @@
 # Changelog
 
+## Copy de conversão e cards de serviços — 2026-12-03
+
+- homepage com copy reescrita para conversão (dor, solução, prova e chamada única), sem alterar métricas, preços, avaliações ou contatos;
+- seção `#servicos` com seis cards sem preço: landing pages, sites institucionais, sites one page, sistemas sob medida, hospedagem e manutenção sob contrato, cada um com benefícios e botão "Solicitar orçamento";
+- todos os botões de orçamento da homepage abrem o formulário em modal, que envia o lead ao CRM K7 Gestão; o formulário não foi alterado;
+- avaliações do Google e galeria de projetos preservadas;
+- FAQ com respostas sobre hospedagem, sistemas e manutenção.
+
 ## Atualização geral — 2026-09-06
 
 - documentação principal atualizada para a arquitetura Next.js/Vercel atual;
