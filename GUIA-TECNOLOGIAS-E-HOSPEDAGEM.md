@@ -18,7 +18,7 @@ O site oficial roda atualmente como uma aplicação **Next.js padrão na Vercel*
 
 O projeto não depende de WordPress, Elementor, Bootstrap ou jQuery.
 
-Algumas dependências e arquivos de Vinext, Vite, Cloudflare Workers, Wrangler, OpenAI Sites e Drizzle permanecem no repositório por histórico/compatibilidade, mas não fazem parte do runtime principal da aplicação publicada.
+A estrutura herdada da fase inicial com Vinext/OpenAI Sites (Vite, Cloudflare, Wrangler e Drizzle) foi removida em 3 de dezembro de 2026. O projeto usa somente o Next.js padrão.
 
 ## Executar localmente
 

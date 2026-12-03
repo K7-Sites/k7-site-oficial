@@ -198,11 +198,7 @@ Não existe persistência ativa em banco, CRM ou envio de e-mail.
 
 ## Estrutura legada
 
-O repositório nasceu em uma base compatível com Vinext/OpenAI Sites e conserva dependências e arquivos relacionados a Vite, Cloudflare, Wrangler e Drizzle.
-
-Esses itens **não fazem parte do runtime principal na Vercel**. Enquanto permanecerem no repositório, não devem ser usados por funcionalidades novas sem uma decisão explícita de migração ou reaproveitamento.
-
-A limpeza dessas dependências deve ser feita em uma alteração dedicada, acompanhada da regeneração do `pnpm-lock.yaml` e execução de `pnpm check`.
+A estrutura herdada da fase inicial com Vinext/OpenAI Sites (Vite, Cloudflare, Wrangler e Drizzle) foi removida em 3 de dezembro de 2026. O projeto usa somente o Next.js padrão. Não reintroduza Vite, Vinext, Wrangler ou Cloudflare sem uma decisão explícita de migração.
 
 ## Qualidade
 

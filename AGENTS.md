@@ -54,12 +54,9 @@ Este arquivo define as regras permanentes para qualquer agente de código que tr
 
 ## 4. Estrutura legada
 
-- As pastas `db/`, `drizzle/`, `.openai/`, `examples/` e dependências relacionadas a Vite/Vinext/Cloudflare são herança da estrutura inicial.
-- Elas não fazem parte da execução principal do Next.js na Vercel.
-- Não conecte esses itens ao site nem os use em funcionalidades novas sem uma decisão explícita de reaproveitamento ou migração.
-- Uma limpeza dessas dependências deve atualizar `package.json` e `pnpm-lock.yaml` juntos e ser validada com `pnpm check`.
+- A estrutura inicial com Vinext, Vite, Cloudflare, Wrangler, OpenAI Sites e Drizzle foi removida em 3 de dezembro de 2026.
 - Não volte os scripts `dev`, `build` ou `start` para Vinext, Vite, Wrangler ou Cloudflare.
-- A presença de dependências legadas não autoriza seu uso em funcionalidades novas.
+- Não reintroduza essas dependências sem uma decisão explícita de migração.
 
 ## 5. Identidade visual da K7 Sites
 
