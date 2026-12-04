@@ -61,10 +61,4 @@ Validar pelo menos:
 
 ## Dependências legadas
 
-A limpeza de Vinext, Vite, Cloudflare, Wrangler, OpenAI Sites e Drizzle deve ser tratada como tarefa específica. Ao removê-las:
-
-1. confirme que não existem imports ativos;
-2. remova arquivos e dependências em conjunto;
-3. regenere `pnpm-lock.yaml` com pnpm;
-4. execute `pnpm check`;
-5. revise o preview antes do merge.
+A estrutura herdada da fase inicial com Vinext/OpenAI Sites (Vite, Cloudflare, Wrangler e Drizzle) foi removida em 3 de dezembro de 2026. O projeto usa somente o Next.js padrão.

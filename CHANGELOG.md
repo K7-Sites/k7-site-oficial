@@ -1,5 +1,11 @@
 # Changelog
 
+## Limpeza do legado e políticas — 2026-12-03
+
+- corrigido erro de tipagem que impedia o build: o handler compartilhado de leads saiu de `app/api/leads/route.ts` para `lib/site-lead.ts`, sem mudança de comportamento;
+- removidos arquivos e dependências de Vinext, Vite, Cloudflare, Wrangler, OpenAI Sites e Drizzle, com `package.json`, `pnpm-lock.yaml` e `pnpm-workspace.yaml` atualizados juntos;
+- políticas de privacidade, termos de serviço e reembolso: removidos os avisos de pendência visíveis ao público e incluídos e-mail e WhatsApp como canais de contato; nenhum CPF ou CNPJ é exibido.
+
 ## Atualização geral — 2026-09-06
 
 - documentação principal atualizada para a arquitetura Next.js/Vercel atual;

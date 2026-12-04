@@ -15,7 +15,7 @@ Site comercial oficial da **K7 Sites**, desenvolvido para apresentar serviços, 
 - pnpm
 - Vercel
 
-A aplicação principal roda em **Next.js padrão na Vercel**. O repositório ainda contém algumas dependências e arquivos herdados da fase inicial com Vinext/OpenAI Sites, mas eles não fazem parte da execução principal.
+A aplicação principal roda em **Next.js padrão na Vercel**. A estrutura herdada da fase inicial com Vinext/OpenAI Sites foi removida em 3 de dezembro de 2026.
 
 ## Rotas públicas
 
