@@ -100,13 +100,9 @@ O site foi planejado para:
 - headers básicos de segurança configurados em `next.config.ts`.
 - imagens sociais Open Graph e Twitter/X.
 
-## 5. Dependências de compatibilidade presentes no pacote
+## 5. Estrutura inicial removida
 
-O projeto foi originalmente iniciado em uma estrutura Vinext/OpenAI Sites. Por isso, o pacote ainda conserva dependências e arquivos de referência para Vinext, Vite, Cloudflare Workers, Wrangler, OpenAI Sites e Drizzle ORM.
-
-Esses itens não fazem parte da execução principal na Vercel. Os comandos ativos `dev`, `build` e `start` utilizam o Next.js padrão.
-
-Uma limpeza completa dessas dependências deve ser feita em uma alteração dedicada, atualizando `package.json` e `pnpm-lock.yaml` juntos e validando o resultado com `pnpm check`.
+A estrutura herdada da fase inicial com Vinext/OpenAI Sites (Vite, Cloudflare, Wrangler e Drizzle) foi removida em 3 de dezembro de 2026. Os comandos `dev`, `build` e `start` utilizam o Next.js padrão.
 
 ## 6. Seções da homepage
 

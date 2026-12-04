@@ -1,5 +1,11 @@
 # Auditoria jurídica e técnica — 31/10/2026
 
+## Atualização — 03/12/2026
+- Identificação: decisão do responsável de não exibir CPF; as políticas informam nome, e-mail e WhatsApp como canais de contato. Não há CNPJ exibido.
+- Encarregado: Kassio Kennedy, pelo e-mail e WhatsApp oficiais.
+- Retenção: até seis meses para orçamentos não convertidos — **confirmar que o K7 Gestão executa a exclusão ou anonimização nesse prazo**, pois a política agora afirma isso.
+- Avisos de pendência removidos do texto público. Os itens abaixo continuam como pendências internas.
+
 ## A confirmar antes da publicação
 - [RAZÃO SOCIAL OU NOME CIVIL] e [CNPJ OU IDENTIFICAÇÃO CADASTRAL APLICÁVEL].
 - [ENDEREÇO COMPLETO] de atendimento ao consumidor.
