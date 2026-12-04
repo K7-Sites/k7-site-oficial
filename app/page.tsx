@@ -30,22 +30,35 @@ const technologies = [
   { name: "PHP", icon: "/technologies/php.svg" },
 ];
 
-const services = [
-  { number: "01", title: "Landing pages", text: "Uma página, um objetivo: levar o visitante a pedir orçamento ou entrar em contato. Ideal para anúncios, lançamentos e divulgação de serviços.", tag: "Campanhas e ofertas" },
-  { number: "02", title: "Sites institucionais", text: "Home, serviços, diferenciais e contato em um site completo que faz sua empresa parecer maior e mais confiável.", tag: "Presença e confiança" },
-  { number: "03", title: "Páginas de vendas", text: "Explicam a oferta, respondem às dúvidas e ajudam o cliente a decidir sem precisar de ninguém ao lado.", tag: "Produtos e serviços" },
-  { number: "04", title: "Sites para cursos", text: "Divulgação, organização de conteúdo e integração com checkout, tornando a compra simples do início ao fim.", tag: "Infoprodutos" },
-  { number: "05", title: "Redesign estratégico", text: "Seu site antigo está feio, lento ou ruim no celular? Atualizamos o visual e a estrutura para ele voltar a passar valor.", tag: "Evolução de marca" },
-  { number: "06", title: "Suporte e evolução", text: "Ajustes, novas seções e melhorias para o site acompanhar o crescimento do seu negócio.", tag: "Crescimento contínuo" },
+type ServiceIcon = "landing" | "site" | "onepage" | "seo" | "system" | "hosting" | "maintenance";
+
+const services: { number: string; icon: ServiceIcon; title: string; text: string; benefits: string[]; tag: string }[] = [
+  { number: "01", icon: "landing", title: "Landing pages", tag: "Anúncios e campanhas", text: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em anúncios e quer aproveitar cada clique.", benefits: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pronta para Google Ads e Meta Ads", "Rápida no celular"] },
+  { number: "02", icon: "site", title: "Sites institucionais", tag: "Presença e autoridade", text: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você. Um site que faz sua empresa ser levada a sério antes do primeiro contato.", benefits: ["Páginas de serviços, sobre e contato", "Estrutura de SEO para o Google", "Design exclusivo com a sua marca", "Pronto para crescer com novas páginas"] },
+  { number: "03", icon: "onepage", title: "Sites one page", tag: "Rápido e objetivo", text: "Tudo sobre o seu negócio em uma única página, organizada em seções. O jeito mais rápido de sair do zero e ter um site profissional no ar.", benefits: ["Apresentação, serviços e contato em um só lugar", "Navegação simples e direta", "Ideal para profissionais e negócios locais", "Chamada para contato em cada seção"] },
+  { number: "04", icon: "seo", title: "SEO e posicionamento no Google", tag: "Clientes sem pagar por clique", text: "Apareça para quem já está procurando o que você vende. Otimizamos seu site para o Google encontrar, entender e mostrar o seu negócio nas buscas.", benefits: ["Pesquisa de palavras-chave do seu nicho", "Otimização de títulos, conteúdo e velocidade", "SEO local para aparecer na sua região", "Acompanhamento pelo Google Search Console"] },
+  { number: "05", icon: "system", title: "Sistemas sob medida", tag: "Gestão e automação", text: "Pare de controlar o negócio em planilhas e mensagens soltas. Criamos sistemas web do jeito que a sua operação funciona: CRM, agendamentos, painéis e automações.", benefits: ["Leads e clientes organizados em um só lugar", "Menos trabalho manual e menos erros", "Acesso de qualquer lugar, com login e permissões", "Integração com o seu site"] },
+  { number: "06", icon: "hosting", title: "Hospedagem de sites", tag: "Site sempre no ar", text: "Esqueça painel técnico, renovação esquecida e site fora do ar. Cuidamos da hospedagem para você focar no que importa: atender seus clientes.", benefits: ["Configuração de domínio e certificado SSL", "Backups e monitoramento do site", "Ambiente rápido e seguro", "Suporte direto com quem configurou"] },
+  { number: "07", icon: "maintenance", title: "Manutenção e atualização", tag: "Contrato mensal", text: "Site ou sistema parado perde cliente. Com um contrato de manutenção, seu projeto recebe atualizações, ajustes e correções sem você precisar pedir orçamento toda vez.", benefits: ["Atualização de textos, imagens e conteúdos", "Correção de erros e ajustes técnicos", "Melhorias contínuas em sites e sistemas", "Um responsável técnico para o seu projeto"] },
 ];
 
+const serviceIconPaths: Record<ServiceIcon, string> = {
+  landing: "M4 5h16v14H4zM4 9h16M8 13h8M10 16h4",
+  site: "M3 5h18v12H3zM8 21h8M12 17v4M3 9h18",
+  onepage: "M7 3h10v18H7zM10 7h4M10 11h4M10 15h4",
+  seo: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6",
+  system: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7",
+  hosting: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  maintenance: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
+};
+
 const deliveries = [
-  { icon: "⚡︎", title: "Carrega rápido", text: "Quem espera demais vai embora. Seu site abre ágil no celular e no computador." },
-  { icon: "▣", title: "Design sob medida e responsivo", text: "Visual alinhado à sua marca, perfeito em qualquer tela." },
-  { icon: "↗", title: "Caminho claro até o contato", text: "Botões e chamadas colocados nos pontos certos para o visitante pedir orçamento sem se perder." },
-  { icon: "⌕", title: "Pronto para o Google", text: "Estrutura técnica de SEO para o Google entender e indexar sua página." },
-  { icon: "◉", title: "WhatsApp a um clique", text: "O cliente fala com você na hora, sem formulário longo." },
-  { icon: "⬡", title: "Acompanhamento até a publicação", text: "Você não fica sozinho: orientamos cada etapa até o site entrar no ar." },
+  { icon: "⚡︎", title: "Carrega rápido", text: "Página lenta perde o visitante antes de mostrar qualquer coisa. Seu site abre rápido no celular e no computador." },
+  { icon: "▣", title: "Design sob medida e responsivo", text: "Visual alinhado à sua marca, que passa a mesma qualidade do que você entrega, em qualquer tela." },
+  { icon: "↗", title: "Caminho claro até o contato", text: "Cada seção leva o visitante ao próximo passo: pedir orçamento. Sem distração e sem se perder." },
+  { icon: "⌕", title: "Pronto para o Google", text: "Estrutura técnica de SEO para o Google entender sua página e apresentar seu negócio para quem procura." },
+  { icon: "◉", title: "Contato sem atrito", text: "Formulário rápido e WhatsApp a um clique: o cliente escolhe como prefere falar com você." },
+  { icon: "⬡", title: "Acompanhamento de verdade", text: "Você não fica sozinho: orientamos cada etapa até o projeto entrar no ar, e seguimos disponíveis depois dele." },
 ];
 
 const nicheProjects = [
@@ -192,7 +205,7 @@ export default function Home() {
         <nav className={menuOpen ? "nav is-open" : "nav"} aria-label="Navegação principal">
           <a href="#servicos" onClick={() => setMenuOpen(false)}>Serviços</a><a href="#projetos" onClick={() => setMenuOpen(false)}>Projetos</a><a href="#processo" onClick={() => setMenuOpen(false)}>Processo</a><a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre</a><a href="#faq" onClick={() => setMenuOpen(false)}>Dúvidas</a><button type="button" className="nav-contact-link" onClick={openContactDialog}>Fale conosco</button><a className="nav-mobile-cta" href="#orcamento" onClick={() => setMenuOpen(false)}>Quero meu orçamento</a>
         </nav>
-        <a className="header-cta" href="#orcamento">Solicitar orçamento <Arrow /></a>
+        <button type="button" className="header-cta" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button>
         <button className="menu-button" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
       </header>
 
@@ -202,16 +215,16 @@ export default function Home() {
         <div className="hero-grid" aria-hidden="true" /><div className="hero-glow" aria-hidden="true" />
         <div className="container hero-layout" id="conteudo">
           <div className="hero-copy">
-            <p className="eyebrow enter"><span /> PARA QUEM QUER MAIS CLIENTES PELA INTERNET</p>
+            <p className="eyebrow enter"><span /> PARA EMPRESAS E PROFISSIONAIS QUE QUEREM VENDER MAIS</p>
             <h1 className="enter delay-1" aria-label="Seu site precisa trazer clientes. Não só existir.">
               {heroTitleWords.map((word, wordIndex) => {
                 const characterOffset = heroTitleWords.slice(0, wordIndex).reduce((total, item) => total + item.text.length, 0);
                 return <span className={`hero-title-word${word.accent ? " is-accent" : ""}${wordIndex < heroTitleWords.length - 1 ? " has-space" : ""}`} key={word.text}>{Array.from(word.text).map((character, characterIndex) => <span className="hero-title-character" style={{ animationDelay: `${280 + (characterOffset + characterIndex) * 34}ms` }} key={`${word.text}-${characterIndex}`}>{character}</span>)}</span>;
               })}
             </h1>
-            <p className="hero-lead enter delay-2">Criamos sites e landing pages sob medida, com design profissional e textos que levam o visitante a pedir orçamento. Solicite uma proposta personalizada para o seu negócio.</p>
-            <div className="hero-actions enter delay-3"><a className="button button-primary" href="#orcamento">Quero meu orçamento <Arrow /></a><a className="button button-ghost" href="#projetos">Ver projetos <Arrow diagonal /></a></div>
-            <ul className="hero-benefits enter delay-4"><li><Check /> Projeto feito para o seu negócio</li><li><Check /> Atendimento direto com quem cria</li><li><Check /> Orçamento sem compromisso</li></ul>
+            <p className="hero-lead enter delay-2">Landing pages, sites e sistemas sob medida, feitos para transformar visitante em pedido de orçamento. Você fala direto com quem desenvolve e recebe um projeto pensado para o seu negócio, não um modelo pronto.</p>
+            <div className="hero-actions enter delay-3"><button type="button" className="button button-primary" onClick={openContactDialog}>Quero meu orçamento <Arrow /></button><a className="button button-ghost" href="#projetos">Ver projetos <Arrow diagonal /></a></div>
+            <ul className="hero-benefits enter delay-4"><li><Check /> Orçamento sem compromisso</li><li><Check /> Atendimento direto com quem desenvolve</li><li><Check /> Hospedagem e manutenção disponíveis</li></ul>
           </div>
           <div className="hero-device-stage enter delay-2" aria-label="Mockup ilustrativo de site responsivo em notebook e celular">
   <div className="hero-device-aura" aria-hidden="true" />
@@ -271,28 +284,28 @@ export default function Home() {
       <div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <section className="section problems" id="diagnostico"><div className="container">
-        <div className="section-heading reveal"><p className="eyebrow dark"><span /> POR QUE TER UM SITE PROFISSIONAL</p><h2>Quem confia em você pelo site, <em>chama você no WhatsApp.</em></h2><p>Hoje o cliente pesquisa antes de comprar. Um site claro e bem feito passa segurança e leva o visitante direto ao contato.</p></div>
+        <div className="section-heading reveal"><p className="eyebrow dark"><span /> O QUE ESTÁ CUSTANDO CLIENTES</p><h2>Se o cliente não encontra você, <em>ele encontra o concorrente.</em></h2><p>Antes de chamar, o cliente pesquisa no Google e olha o seu site. Se ele for lento, confuso ou desatualizado, a decisão acontece em segundos, e não a seu favor. Cada projeto da K7 é construído para virar esse jogo.</p></div>
         <div className="problem-grid">{deliveries.map((item) => <article className="problem-card reveal" key={item.title}><span className="problem-icon" aria-hidden="true">{item.icon}</span><b>{item.title}</b><p>{item.text}</p></article>)}</div>
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <section className="impact-band"><div className="container impact-layout reveal"><p>CLAREZA, DESIGN E ESTRATÉGIA</p><div><strong>CLAREZA</strong><span>para explicar</span></div><i>+</i><div><strong>DESIGN</strong><span>para valorizar</span></div><i>+</i><div><strong>ESTRATÉGIA</strong><span>para converter</span></div></div></section>
 
       <section className="section services" id="servicos"><div className="container">
-        <div className="section-heading split reveal"><div><p className="eyebrow"><span /> O QUE CRIAMOS</p><h2>O formato certo para <em>o seu objetivo.</em></h2></div><p>Não sabe qual escolher? Conte o que você quer e indicamos a opção mais adequada, sem empurrar a mais cara.</p></div>
-        <div className="service-grid">{services.map((service) => <article className="service-card reveal" key={service.number}><div className="service-top"><div className="service-icon" aria-hidden="true"><span>🚀</span></div><span>{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><small>{service.tag}</small></article>)}</div>
+        <div className="section-heading split reveal"><div><p className="eyebrow"><span /> SOLUÇÕES K7 SITES</p><h2>Do primeiro clique <em>ao cliente fechado.</em></h2></div><p>Escolha o que o seu negócio precisa agora. Ficou em dúvida? Peça um orçamento e indicamos o formato certo, sem empurrar o mais caro.</p></div>
+        <div className="service-grid">{services.map((service) => <article className="service-card service-offer reveal" key={service.number}><div className="service-top"><div className="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={serviceIconPaths[service.icon]} /></svg></div><span>{service.number}</span></div><small>{service.tag}</small><h3>{service.title}</h3><p>{service.text}</p><ul className="service-benefits">{service.benefits.map((benefit) => <li key={benefit}><Check />{benefit}</li>)}</ul><button type="button" className="button button-primary service-cta" onClick={openContactDialog} aria-label={`Solicitar orçamento de ${service.title.toLowerCase()}`}>Solicitar orçamento <Arrow /></button></article>)}</div>
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <section className="section process" id="processo"><div className="container">
-        <div className="section-heading centered process-intro reveal"><p className="eyebrow"><span /> COMO FUNCIONA</p><h2>Simples do primeiro contato <em>até o site no ar.</em></h2><p>Você sabe o que acontece em cada etapa e acompanha tudo de perto.</p><a className="text-link" href="#orcamento">Falar sobre meu projeto <Arrow /></a></div>
+        <div className="section-heading centered process-intro reveal"><p className="eyebrow"><span /> COMO FUNCIONA</p><h2>Simples do primeiro contato <em>até o projeto no ar.</em></h2><p>Sem enrolação e sem surpresa: você sabe o que acontece em cada etapa e acompanha tudo de perto.</p><button type="button" className="text-link" onClick={openContactDialog}>Falar sobre meu projeto <Arrow /></button></div>
         <div className="timeline process-timeline">{[["01", "Diagnóstico", "Entendemos seu objetivo, público, oferta, referências e necessidades técnicas."], ["02", "Estratégia e conteúdo", "Organizamos a jornada da página e definimos a mensagem principal de cada seção."], ["03", "Design e desenvolvimento", "Criamos a identidade visual da página e construímos a experiência responsiva."], ["04", "Revisão e publicação", "Aplicamos os ajustes previstos, validamos a navegação e orientamos sobre a entrega."]].map(([number, title, text]) => <article className="timeline-item reveal" key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><i><Check /></i></article>)}</div>
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <HomeProjectsSection />
 
-      <section className="conversion-block"><div className="container"><div className="conversion-card reveal"><div className="conversion-grid" aria-hidden="true" /><div className="conversion-layout"><div><p className="eyebrow"><span /> QUEM VÊ SEU SITE VÊ SEU NEGÓCIO</p><h2>Seu site deve mostrar a qualidade <em>do que você entrega.</em></h2></div><div><p>Conte o que sua empresa precisa e receba uma orientação clara sobre o melhor formato de projeto.</p><a className="button button-light" href="#orcamento">Falar sobre meu projeto <Arrow /></a></div></div></div></div></section>
+      <section className="conversion-block"><div className="container"><div className="conversion-card reveal"><div className="conversion-grid" aria-hidden="true" /><div className="conversion-layout"><div><p className="eyebrow"><span /> QUEM VÊ SEU SITE VÊ SEU NEGÓCIO</p><h2>Cada visitante que sai sem chamar <em>é um cliente a menos.</em></h2></div><div><p>Conte em poucos passos o que você precisa e receba uma orientação clara sobre o melhor caminho para o seu negócio.</p><button type="button" className="button button-light" onClick={openContactDialog}>Quero meu orçamento <Arrow /></button></div></div></div></div></section>
 
       <section className="section about" id="sobre"><div className="container">
-        <div className="section-heading centered reveal"><p className="eyebrow"><span /> SOBRE A K7 SITES</p><h2>Estratégia, design e código <em>para o seu negócio aparecer melhor.</em></h2><p>A K7 Sites cria sites e landing pages personalizados para empresas e profissionais que querem passar confiança e receber mais contatos.</p></div>
+        <div className="section-heading centered reveal"><p className="eyebrow"><span /> SOBRE A K7 SITES</p><h2>Estratégia, design e código <em>trabalhando pelo seu negócio.</em></h2><p>A K7 Sites cria landing pages, sites e sistemas sob medida para empresas e profissionais que querem passar confiança, receber mais contatos e organizar o atendimento.</p></div>
         <div className="about-layout"><div className="about-art reveal"><div className="metal-k">K<span>7</span></div><div className="about-caption"><b>Design com intenção.</b><span>Construção com cuidado.</span></div></div>
         <div className="about-copy reveal"><p>Cada projeto une organização de conteúdo, direção visual e desenvolvimento responsivo, sem modelos genéricos que fazem todo mundo parecer igual.</p><div className="principles"><div><strong>01</strong><span><b>Clareza antes de efeito</b>Todo elemento precisa ajudar a mensagem.</span></div><div><strong>02</strong><span><b>Visual com personalidade</b>Identidade que combina com seu posicionamento.</span></div><div><strong>03</strong><span><b>Parceria próxima</b>Comunicação simples durante todo o projeto.</span></div></div></div></div>
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
@@ -353,11 +366,11 @@ export default function Home() {
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <section className="section contact" id="orcamento"><div className="contact-glow" aria-hidden="true" /><div className="container">
-        <div className="section-heading centered contact-heading reveal"><p className="eyebrow"><span /> ORÇAMENTO SEM COMPROMISSO</p><h2>Vamos colocar seu projeto <em>no ar?</em></h2><p>Conte rapidamente o que você precisa. Respondemos com a melhor indicação de formato e um orçamento claro.</p></div>
+        <div className="section-heading centered contact-heading reveal"><p className="eyebrow"><span /> ORÇAMENTO SEM COMPROMISSO</p><h2>Vamos colocar seu projeto <em>no ar?</em></h2><p>Conte em poucos passos o que você precisa. Analisamos o seu caso e respondemos com a melhor indicação de formato e um orçamento claro, sem compromisso.</p></div>
         <div className="contact-layout contact-layout-single"><div className="form-shell reveal"><HeroLeadForm placement="contact" /></div></div>
       </div></section>
 
-      <section className="final-cta"><div className="container"><div className="final-cta-card reveal"><div className="final-orbit" aria-hidden="true" /><div className="final-cta-content"><div className="mini-logo"><Image src="/k7-logo.png" alt="K7 Sites" width={70} height={70} /></div><p>CRIAÇÃO DE SITES PROFISSIONAIS</p><h2>Cada dia sem um site que convence é um cliente indo para a concorrência.</h2><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Quero meu orçamento <Arrow /></button></div></div></div></section>
+      <section className="final-cta"><div className="container"><div className="final-cta-card reveal"><div className="final-orbit" aria-hidden="true" /><div className="final-cta-content"><div className="mini-logo"><Image src="/k7-logo.png" alt="K7 Sites" width={70} height={70} /></div><p>LANDING PAGES, SITES E SISTEMAS</p><h2>Cada dia sem um site que convence é um cliente indo para a concorrência.</h2><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Quero meu orçamento <Arrow /></button></div></div></div></section>
 
 
       </main>

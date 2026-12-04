@@ -651,3 +651,25 @@ em { color: var(--blue); font-style: normal; }
 .pricing-grid .flash-plan li .check{flex:0 0 18px;color:var(--flash-accent);margin-top:0}
 .pricing-grid .flash-plan .button{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
 @media(max-width:760px){.pricing-grid .flash-plan,.pricing-grid .flash-plan.featured{min-height:0}.pricing-grid .flash-plan h3{font-size:23px}.pricing-grid .flash-plan .price{font-size:34px}}
+
+/* Cards de serviços com benefícios e CTA */
+.service-offer { min-height: 0; }
+.service-offer .service-icon svg { width: 26px; height: 26px; opacity: .72; transition: opacity .3s ease, transform .4s ease; }
+.service-offer:hover .service-icon svg { opacity: 1; transform: rotate(-8deg); }
+.service-offer > small { margin: 26px 0 0; padding: 0; border-top: 0; }
+.service-offer h3 { margin: 8px 0 10px; }
+.service-offer > p { margin-bottom: 20px; }
+.service-benefits { margin: 0 0 28px; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line); }
+.service-benefits li { margin: 10px 0; display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.5; }
+.service-benefits .check { width: 18px; height: 18px; flex: 0 0 18px; color: #7ca8ff; }
+.service-cta { width: 100%; margin-top: auto; border-radius: 999px; }
+button.header-cta { color: var(--white); cursor: pointer; }
+button.text-link { padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--blue); background: transparent; cursor: pointer; }
+.service-grid > .service-offer:last-child:nth-child(3n+1) { grid-column: 2; }
+@media (max-width: 1040px) {
+  .service-grid > .service-offer:last-child:nth-child(3n+1) { grid-column: auto; }
+  .service-grid > .service-offer:last-child:nth-child(2n+1) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+}
+@media (max-width: 620px) {
+  .service-grid > .service-offer:last-child:nth-child(2n+1) { width: auto; justify-self: stretch; }
+}
