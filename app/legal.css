@@ -62,3 +62,9 @@
 .k7-legal-footer .k7-footer-cta{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;margin-top:12px;border-radius:10px;background:#1565ff;color:#fff;text-decoration:none;font-weight:700}
 .k7-legal-footer .k7-legal-footer-info a:hover{text-decoration:underline}
 @media(max-width:640px){.k7-legal-footer .k7-footer-bottom{flex-direction:column;align-items:flex-start;padding-inline:18px}}
+
+.k7-legal-footer .k7-footer-segments{display:block;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.k7-legal-footer .k7-footer-segments-title{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9ca1a8}
+.k7-legal-footer .k7-footer-segments ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.k7-legal-footer .k7-footer-segments a{font-size:13px;color:#b9c8db;text-decoration:none}
+.k7-legal-footer .k7-footer-segments a:hover{color:#dceaff;text-decoration:underline}

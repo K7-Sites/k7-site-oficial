@@ -673,3 +673,4 @@ button.text-link { padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--b
 @media (max-width: 620px) {
   .service-grid > .service-offer:last-child:nth-child(2n+1) { width: auto; justify-self: stretch; }
 }
+.service-more { margin: 2px 0 16px; }

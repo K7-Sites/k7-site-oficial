@@ -209,7 +209,7 @@ export default function CriacaoDeSitesNaZonaNorte({ faq }: { faq: Faq[] }) {
                   <h3>Criação de landing page</h3>
                   <p>Uma página direcionada a um serviço ou campanha, com informações essenciais e chamadas para ação para facilitar o pedido de orçamento.</p>
                   <ul><li>Mensagem focada em uma solução</li><li>WhatsApp e formulário de contato</li><li>Estrutura adequada para receber tráfego</li></ul>
-                  <a href="/criacao-de-landing-pages/" className={styles.textLink}>Conhecer landing pages <ArrowIcon /></a>
+                  <a href="/criacao-de-landing-pages" className={styles.textLink}>Conhecer landing pages <ArrowIcon /></a>
                 </div>
                 <div className={styles.solutionImage}>
                   <Image src="/projetos-k7/quality-higienizacao.png" alt="Exemplo de página de serviços da Quality Higienização desenvolvida pela K7 Sites" fill sizes="(max-width: 820px) 90vw, 46vw" />
