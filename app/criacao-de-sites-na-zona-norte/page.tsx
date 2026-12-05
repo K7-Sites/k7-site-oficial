@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CriacaoDeSitesNaZonaNorte from "./criacao-de-sites-na-zona-norte";
 
-const canonical = "https://www.k7sites.com.br/criacao-de-sites-na-zona-norte/";
+const canonical = "https://www.k7sites.com.br/criacao-de-sites-na-zona-norte";
 const home = "https://www.k7sites.com.br/";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "K7 Sites — criação de sites profissionais na Zona Norte de São Paulo",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Criação de Sites na Zona Norte de SP | K7 Sites",
     description:
       "Sites profissionais e landing pages para empresas da Zona Norte de São Paulo.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 
