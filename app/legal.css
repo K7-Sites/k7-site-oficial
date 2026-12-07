@@ -63,8 +63,7 @@
 .k7-legal-footer .k7-legal-footer-info a:hover{text-decoration:underline}
 @media(max-width:640px){.k7-legal-footer .k7-footer-bottom{flex-direction:column;align-items:flex-start;padding-inline:18px}}
 
-.k7-legal-footer .k7-footer-segments{display:block;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
-.k7-legal-footer .k7-footer-segments-title{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9ca1a8}
-.k7-legal-footer .k7-footer-segments ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
-.k7-legal-footer .k7-footer-segments a{font-size:13px;color:#b9c8db;text-decoration:none}
-.k7-legal-footer .k7-footer-segments a:hover{color:#dceaff;text-decoration:underline}
+
+/* Footer reveal: conteúdo rola por cima e o footer fica fixo por baixo */
+.k7-site-content{position:relative;z-index:1;background:var(--ink,#08090b);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.k7-legal-footer[data-reveal="on"]{position:sticky;bottom:0;z-index:0}

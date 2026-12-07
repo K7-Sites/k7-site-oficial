@@ -5,7 +5,7 @@ import {HeroLeadForm} from "@/components/hero-lead-form";
 import {TestimonialsSlider} from "@/components/shared-social-proof";
 import {HomeProjectsSection} from "@/components/ui/home-projects-gallery";
 import {faqs} from "@/lib/faqs";
-import type {Niche} from "@/lib/niche-pages";
+import {pages, type Niche} from "@/lib/niche-pages";
 
 function WhatsIcon(){return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.3 7.6L3 21l1.7-5.1a8.5 8.5 0 1 1 15.8-4.1Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.3 8.4c.2-.5.4-.5.7-.5h.6l1.1 2.1-.8 1c.7 1.5 1.8 2.5 3.3 3.1l1-.8 2.1 1.1c.1.9-.7 1.6-1.5 1.7-3.5.2-7.2-3.4-7.1-6.4.1-.5.3-.9.6-1.3Z" fill="currentColor"/></svg>}
 export function NichePageClient({slug,niche,kind}:{slug:string;niche:Niche;kind:"site"|"landing"}){
@@ -20,6 +20,8 @@ export function NichePageClient({slug,niche,kind}:{slug:string;niche:Niche;kind:
  const product=kind==="site"?"Site institucional":"Landing page";
  const term=kind==="site"?"site profissional":"landing page profissional";
  const plural=kind==="site"?"sites profissionais":"landing pages profissionais";
+ const nicheKey=pages.find(([path])=>path===slug)?.[1];
+ const sibling=pages.find(([path,key,k])=>key===nicheKey&&k!==kind&&path!==slug)?.[0];
  const action=()=>dialog.current?.showModal();
  const cta=(label="Solicitar orçamento")=><button type="button" className="niche-cta" onClick={action}><WhatsIcon/>{label}</button>;
  const examples=[
@@ -38,7 +40,7 @@ export function NichePageClient({slug,niche,kind}:{slug:string;niche:Niche;kind:
    <HomeProjectsSection />
    <section id="avaliacoes" className="section testimonials niche-shared-testimonials"><div className="container"><div className="section-heading centered"><p className="eyebrow"><span /> CLIENTES REAIS</p><h2>Quem já contratou <em>conta como foi.</em></h2><p>Avaliações publicadas pelos próprios clientes no Google. <a href="https://share.google/pDIhvdTpTxOyWEIOe" target="_blank" rel="noopener noreferrer">Ver avaliações na fonte ↗</a></p></div><TestimonialsSlider /></div></section>
    <section id="duvidas" className="section faq niche-shared-faq"><div className="container"><div className="section-heading centered"><p className="eyebrow dark"><span /> DÚVIDAS FREQUENTES</p><h2>Ainda tem <em>dúvida?</em></h2><p>Veja as respostas mais importantes antes de começar. Se precisar, fale diretamente com a K7 Sites.</p></div><div className="accordion faq-accordion">{faqs.map(([question,answer],index)=><details className="faq-item niche-faq-detail" key={question}><summary><span>0{index+1}</span>{question}<i>+</i></summary><div className="faq-answer"><p>{answer}</p></div></details>)}</div></div></section>
-   <section className="niche-section niche-contact" id="orcamento"><div className="niche-container niche-contact-grid"><div><p className="niche-eyebrow">FALE COM A K7 SITES</p><h2>Solicite a criação de {kind==="site"?"um site":"uma landing page"} para {niche.name}</h2><p>Conte o que você precisa. O formulário identifica esta página para que sua solicitação chegue ao nosso CRM com o contexto de {niche.singular}.</p><p>Atendimento online para todo o Brasil.</p></div><HeroLeadForm placement="lp-contact" leadContext={{slug,product:kind==="site"?"Site":"Landing page",niche:niche.name}} copy={{kicker:"SOLICITAR ORÇAMENTO",title:`Seu projeto para ${niche.name}`,description:"",submitLabel:"Solicitar orçamento"}}/></div></section>
+   <section className="niche-section niche-contact" id="orcamento"><div className="niche-container niche-contact-grid"><div><p className="niche-eyebrow">FALE COM A K7 SITES</p><h2>Solicite a criação de {kind==="site"?"um site":"uma landing page"} para {niche.name}</h2><p>Conte o que você precisa. O formulário identifica esta página para que sua solicitação chegue ao nosso CRM com o contexto de {niche.singular}.</p><p>Atendimento online para todo o Brasil.</p>{sibling&&<p className="niche-sibling-link">{kind==="site"?"Precisa de uma página para anúncios?":"Quer apresentar o negócio completo?"} <a href={`/${sibling}`}>{kind==="site"?`Conheça as landing pages para ${niche.name}`:`Conheça os sites para ${niche.name}`} →</a></p>}</div><HeroLeadForm placement="lp-contact" leadContext={{slug,product:kind==="site"?"Site":"Landing page",niche:niche.name}} copy={{kicker:"SOLICITAR ORÇAMENTO",title:`Seu projeto para ${niche.name}`,description:"",submitLabel:"Solicitar orçamento"}}/></div></section>
   </main>
  </div>
 }

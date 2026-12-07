@@ -188,6 +188,7 @@ em { color: var(--blue); font-style: normal; }
 .stream-center-mark img { width:100%;height:100%;display:block;object-fit:cover;border-radius:12px; }
 .niche-list { position:relative;margin:28px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;list-style:none; }
 .niche-list li { padding:8px 13px;border:1px solid rgba(255,255,255,.12);border-radius:99px;color:rgba(255,255,255,.66);background:rgba(255,255,255,.025);font-size:10px;letter-spacing:.06em; }
+.niche-segment-links { position:relative;margin:18px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:11px;letter-spacing:.03em; }.niche-segment-links span { color:rgba(255,255,255,.38); }.niche-segment-links a { color:rgba(255,255,255,.58);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s; }.niche-segment-links a:hover,.niche-segment-links a:focus-visible { color:var(--white);border-color:var(--cyan); }
 .niche-caption { position:relative;margin:14px 0 0;text-align:center;color:rgba(255,255,255,.34);font-size:9px;letter-spacing:.04em; }
 
 .projects, .faq { color: var(--ink); background: var(--paper); }
