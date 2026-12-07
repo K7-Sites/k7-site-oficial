@@ -43,14 +43,14 @@ const services: { number: string; icon: ServiceIcon; title: string; text: string
   { number: "07", icon: "maintenance", title: "Manutenção e atualização", tag: "Contrato mensal", text: "Site ou sistema parado perde cliente. Com um contrato de manutenção, seu projeto recebe atualizações, ajustes e correções sem você precisar pedir orçamento toda vez.", benefits: ["Atualização de textos, imagens e conteúdos", "Correção de erros e ajustes técnicos", "Melhorias contínuas em sites e sistemas", "Um responsável técnico para o seu projeto"] },
 ];
 
-const serviceIconPaths: Record<ServiceIcon, string> = {
-  landing: "M4 5h16v14H4zM4 9h16M8 13h8M10 16h4",
-  site: "M3 5h18v12H3zM8 21h8M12 17v4M3 9h18",
-  onepage: "M7 3h10v18H7zM10 7h4M10 11h4M10 15h4",
-  seo: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6",
-  system: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7",
-  hosting: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
-  maintenance: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
+const serviceImages: Record<ServiceIcon, { src: string; alt: string }> = {
+  landing: { src: "/servicos/landing-pages.webp", alt: "Pessoa navegando em uma landing page no notebook" },
+  site: { src: "/servicos/sites-institucionais.webp", alt: "Site institucional aberto em um notebook sobre a mesa de trabalho" },
+  onepage: { src: "/servicos/sites-one-page.webp", alt: "Mão segurando um celular com um site aberto" },
+  seo: { src: "/servicos/seo.webp", alt: "Painel com impressões, cliques e CTR de buscas no Google" },
+  system: { src: "/servicos/sistemas-sob-medida.webp", alt: "Notebook exibindo um painel de sistema com gráficos" },
+  hosting: { src: "/servicos/hospedagem.webp", alt: "Cabos de rede conectados aos servidores de um data center" },
+  maintenance: { src: "/servicos/manutencao.webp", alt: "Notebook com código sendo atualizado por um desenvolvedor" },
 };
 
 const deliveries = [
@@ -299,7 +299,7 @@ export function HomePage() {
 
       <section className="section services" id="servicos"><div className="container">
         <div className="section-heading split reveal"><div><p className="eyebrow"><span /> SOLUÇÕES K7 SITES</p><h2>Do primeiro clique <em>ao cliente fechado.</em></h2></div><p>Escolha o que o seu negócio precisa agora. Ficou em dúvida? Peça um orçamento e indicamos o formato certo, sem empurrar o mais caro.</p></div>
-        <div className="service-grid">{services.map((service) => <article className="service-card service-offer reveal" key={service.number}><div className="service-top"><div className="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={serviceIconPaths[service.icon]} /></svg></div><span>{service.number}</span></div><small>{service.tag}</small><h3>{service.title}</h3><p>{service.text}</p>{service.href && <a className="text-link service-more" href={service.href}>Conhecer o serviço <Arrow /></a>}<ul className="service-benefits">{service.benefits.map((benefit) => <li key={benefit}><Check />{benefit}</li>)}</ul><button type="button" className="button button-primary service-cta" onClick={openContactDialog} aria-label={`Solicitar orçamento de ${service.title.toLowerCase()}`}>Solicitar orçamento <Arrow /></button></article>)}</div>
+        <div className="service-grid">{services.map((service) => <article className="service-card service-offer reveal" key={service.number}><div className="service-media"><Image src={serviceImages[service.icon].src} alt={serviceImages[service.icon].alt} fill sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 380px" /><span>{service.number}</span></div><small>{service.tag}</small><h3>{service.title}</h3><p>{service.text}</p>{service.href && <a className="text-link service-more" href={service.href}>Conhecer o serviço <Arrow /></a>}<ul className="service-benefits">{service.benefits.map((benefit) => <li key={benefit}><Check />{benefit}</li>)}</ul><button type="button" className="button button-primary service-cta" onClick={openContactDialog} aria-label={`Solicitar orçamento de ${service.title.toLowerCase()}`}>Solicitar orçamento <Arrow /></button></article>)}</div>
       </div><div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 
       <section className="section process" id="processo"><div className="container">
