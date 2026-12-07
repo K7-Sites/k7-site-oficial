@@ -655,6 +655,11 @@ em { color: var(--blue); font-style: normal; }
 
 /* Cards de serviços com benefícios e CTA */
 .service-offer { min-height: 0; }
+.service-media { position:relative; margin:-30px -30px 0; aspect-ratio:16 / 10; overflow:hidden; border-bottom:1px solid rgba(180,194,220,.14); background:#0d1220; }
+.service-media img { object-fit:cover; filter:saturate(.85) brightness(.82); transform:scale(1); transition:transform .6s cubic-bezier(.2,.75,.2,1), filter .4s ease; }
+.service-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,11,0) 45%, rgba(8,9,11,.72)); pointer-events:none; }
+.service-media span { position:absolute; z-index:1; right:14px; bottom:12px; color:var(--silver); font-family:var(--font-sora); font-size:11px; letter-spacing:.12em; }
+.service-card:hover .service-media img { transform:scale(1.06); filter:saturate(1) brightness(.95); }
 .service-offer .service-icon svg { width: 26px; height: 26px; opacity: .72; transition: opacity .3s ease, transform .4s ease; }
 .service-offer:hover .service-icon svg { opacity: 1; transform: rotate(-8deg); }
 .service-offer > small { margin: 26px 0 0; padding: 0; border-top: 0; }
