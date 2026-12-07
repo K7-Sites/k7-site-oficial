@@ -9,6 +9,7 @@ import { ImageStream } from "@/components/ui/image-stream";
 import { HomeProjectsSection } from "@/components/ui/home-projects-gallery";
 import { SitePreloader } from "@/components/site-preloader";
 import { trackEvent } from "@/lib/analytics";
+import { getNichePage, pages as nichePages } from "@/lib/niche-pages";
 
 const whatsappLink = "https://wa.me/5511992108602?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20K7%20Sites%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento.";
 const googleReviewsLink = "https://share.google/pDIhvdTpTxOyWEIOe";
@@ -60,6 +61,11 @@ const deliveries = [
   { icon: "◉", title: "Contato sem atrito", text: "Formulário rápido e WhatsApp a um clique: o cliente escolhe como prefere falar com você." },
   { icon: "⬡", title: "Acompanhamento de verdade", text: "Você não fica sozinho: orientamos cada etapa até o projeto entrar no ar, e seguimos disponíveis depois dele." },
 ];
+
+const segmentPages = nichePages.filter(([, , kind]) => kind === "site").map(([slug]) => {
+  const name = getNichePage(slug)?.niche.name ?? slug;
+  return { href: `/${slug}`, label: name.charAt(0).toUpperCase() + name.slice(1) };
+});
 
 const nicheProjects = [
   { src: "/project-stream/saude.jpg", label: "Saúde" },
@@ -280,6 +286,7 @@ export function HomePage() {
             {nicheProjects.map((project) => <li key={project.label}>{project.label}</li>)}
           </ul>
           <p className="niche-caption">Projetos demonstrativos que mostram o que é possível criar para o seu segmento.</p>
+          <nav className="niche-segment-links" aria-label="Páginas por segmento"><span>Sites para:</span>{segmentPages.map((page) => <a key={page.href} href={page.href}>{page.label}</a>)}</nav>
         </div>
       <div className="k7-section-cta"><button type="button" className="k7-section-cta-button" onClick={openContactDialog}>Solicitar orçamento <Arrow /></button></div></section>
 

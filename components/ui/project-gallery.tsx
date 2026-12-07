@@ -15,6 +15,6 @@ export function ProjectGallery({ items }: { items: GalleryItem[] }) {
       <div className="project-browser"><i /><i /><i /><span>{item.browserLabel ?? "projeto demonstrativo K7 Sites"}</span></div>
       {item.preview}
     </div>
-    <div className="project-meta"><div><small>{item.type}</small><h3>{item.title}</h3><p>{item.note}</p></div><i aria-hidden="true">↗</i></div>
+    <div className="project-meta"><div><small>{item.type}</small><h3>{item.title}</h3><p>{item.note}</p></div></div>
   </article>)}</div>;
 }

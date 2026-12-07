@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CookieConsent } from "@/components/cookie-consent";
 import { LegalFooter } from "@/components/legal-footer";
-import { getNichePage, pages } from "@/lib/niche-pages";
 import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import "./legal.css";
@@ -65,14 +64,6 @@ const jsonLd = {
   ],
 };
 
-const segmentLinks = [
-  { href: "/criacao-de-landing-pages", label: "Criação de landing pages" },
-  ...pages.map(([slug, , kind]) => {
-    const niche = getNichePage(slug)?.niche;
-    return { href: `/${slug}`, label: `${kind === "site" ? "Sites" : "Landing pages"} para ${niche?.name ?? slug}` };
-  }),
-];
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -88,8 +79,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
-        <LegalFooter segmentLinks={segmentLinks} />
+        <div className="k7-site-content">{children}</div>
+        <LegalFooter />
         <CookieConsent />
 
       </body>
