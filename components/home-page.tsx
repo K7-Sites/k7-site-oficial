@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import {TestimonialsSlider} from "@/components/shared-social-proof";
 import {faqs} from "@/lib/faqs";
 import { useEffect, useRef, useState } from "react";
-import { ImageStream } from "@/components/ui/image-stream";
+import { TumbleDeckShowcase, type TumbleCard } from "@/components/ui/tumble-deck-showcase";
 import { HomeProjectsSection } from "@/components/ui/home-projects-gallery";
 import { SitePreloader } from "@/components/site-preloader";
 import { trackEvent } from "@/lib/analytics";
@@ -67,15 +67,27 @@ const segmentPages = nichePages.filter(([, , kind]) => kind === "site").map(([sl
   return { href: `/${slug}`, label: name.charAt(0).toUpperCase() + name.slice(1) };
 });
 
-const nicheProjects = [
-  { src: "/project-stream/saude.jpg", label: "Saúde" },
-  { src: "/project-stream/estetica.jpg", label: "Estética" },
-  { src: "/project-stream/advocacia.jpg", label: "Advocacia" },
-  { src: "/project-stream/higienizacao.jpg", label: "Higienização" },
-  { src: "/project-stream/barbearia.png", label: "Barbearia" },
-  { src: "/project-stream/cursos.jpg", label: "Cursos" },
-  { src: "/project-stream/gastronomia.jpg", label: "Gastronomia" },
+const nicheDeckSizes = "(max-width: 420px) 80vw, (max-width: 1040px) 62vw, 930px";
+const nicheDeck = [
+  { src: "/niche-premium/dentista/criacao-de-landing-pages-dentistas.webp", niche: "Dentistas" },
+  { src: "/niche-premium/eletricista/criacao-de-landing-pages-sites-para-eletricistas.webp", niche: "Eletricistas" },
+  { src: "/niche-premium/harmonizacao/harmonizacao-facial-sites-landing-pages.webp", niche: "Harmonização facial" },
+  { src: "/niche-premium/higienizacao/higienizacao-de-estofado-site-landing-pages-profissionais.webp", niche: "Higienização de estofados" },
+  { src: "/niche-premium/psicologia/landing-pages-psicologos.webp", niche: "Psicólogos" },
+  { src: "/niche-premium/dentista/landing-pages-dentistas-hero.webp", niche: "Dentistas" },
+  { src: "/niche-premium/eletricista/site-lp-eletricista.webp", niche: "Eletricistas" },
+  { src: "/niche-premium/harmonizacao/sites-landing-pages-harmonizacao.webp", niche: "Harmonização facial" },
+  { src: "/niche-premium/higienizacao/higienizacao-de-estofados-sites-landing-pages-profissionais.webp", niche: "Higienização de estofados" },
+  { src: "/niche-premium/psicologia/site-psicologos.webp", niche: "Psicólogos" },
 ];
+
+// Passa pelo otimizador do next/image (srcset/WebP redimensionado); o deck troca o src dos slots em tempo de execução.
+const nicheDeckCards: TumbleCard[] = nicheDeck.map(({ src, niche }) => {
+  const { props } = getImageProps({ src, alt: "", width: 1536, height: 1024, sizes: nicheDeckSizes, quality: 75 });
+  return { src: props.src, srcSet: props.srcSet, sizes: nicheDeckSizes, alt: `Mockup demonstrativo de site para ${niche.toLowerCase()} no computador e no celular` };
+});
+
+const nicheLabels = [...new Set(nicheDeck.map((item) => item.niche))];
 
 
 
@@ -277,13 +289,11 @@ export function HomePage() {
           </div>
         </div>
         <div className="niche-stream-shell reveal">
-          <ImageStream images={nicheProjects} cards={9} speed={19}>
-            <div className="stream-center-mark" aria-hidden="true"><Image src="/k7-logo.png" alt="" width={154} height={108} /></div>
-          </ImageStream>
+          <TumbleDeckShowcase cards={nicheDeckCards} className="niche-deck" ariaLabel="Mockups demonstrativos de sites por segmento" />
         </div>
         <div className="container">
           <ul className="niche-list" aria-label="Nichos representados">
-            {nicheProjects.map((project) => <li key={project.label}>{project.label}</li>)}
+            {nicheLabels.map((label) => <li key={label}>{label}</li>)}
           </ul>
           <p className="niche-caption">Projetos demonstrativos que mostram o que é possível criar para o seu segmento.</p>
           <nav className="niche-segment-links" aria-label="Páginas por segmento"><span>Sites para:</span>{segmentPages.map((page) => <a key={page.href} href={page.href}>{page.label}</a>)}</nav>
