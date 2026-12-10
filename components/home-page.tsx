@@ -288,8 +288,8 @@ export function HomePage() {
             <p>Saúde, estética, advocacia, barbearia, gastronomia, cursos, higienização e muito mais. Cada projeto nasce do seu público e da sua oferta, nunca de um modelo pronto.</p>
           </div>
         </div>
-        <div className="niche-stream-shell reveal">
-          <TumbleDeckShowcase cards={nicheDeckCards} className="niche-deck" ariaLabel="Mockups demonstrativos de sites por segmento" />
+        <div className="container niche-deck-shell reveal">
+          <TumbleDeckShowcase cards={nicheDeckCards} className="niche-deck" aspect={2.6} mobileAspect={1.5} widthFraction={1} mobileWidthFraction={1} heightFraction={0.72} ariaLabel="Mockups demonstrativos de sites por segmento" />
         </div>
         <div className="container">
           <ul className="niche-list" aria-label="Nichos representados">

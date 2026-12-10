@@ -33,10 +33,17 @@ export type TumbleDeckShowcaseProps = {
   cards: TumbleCard[];
   /** Largura ÷ altura da carta. A imagem é recortada a partir do topo. */
   aspect?: number;
+  /** Proporção usada quando o root tem menos de 620px de largura. */
+  mobileAspect?: number;
   /** Deslocamento de roda/trackpad (px) para tombar uma carta. */
   scrollPerCard?: number;
   /** Quantas cartas em pé aparecem atrás da carta da frente. */
   depth?: number;
+  /** Fração da largura do root ocupada pela carta (desktop / telas < 420px). */
+  widthFraction?: number;
+  mobileWidthFraction?: number;
+  /** Altura máxima da carta como fração da altura do root. */
+  heightFraction?: number;
   className?: string;
   ariaLabel?: string;
 };
@@ -84,8 +91,12 @@ export function cardPose(k: number, pos: number, depth: number): Pose {
 export function TumbleDeckShowcase({
   cards,
   aspect = 1.5,
+  mobileAspect,
   scrollPerCard = 240,
   depth = 5,
+  widthFraction = 0.62,
+  mobileWidthFraction = 0.8,
+  heightFraction = 0.42,
   className,
   ariaLabel = "Mockups de sites",
 }: TumbleDeckShowcaseProps) {
@@ -147,9 +158,10 @@ export function TumbleDeckShowcase({
     const fit = () => {
       const W0 = root.clientWidth;
       const H0 = root.clientHeight;
-      const wFrac = W0 < 420 ? 0.8 : 0.62;
-      const h = Math.max(60, Math.min((W0 * wFrac) / aspect, H0 * 0.42, 620));
-      const w = h * aspect;
+      const wFrac = W0 < 420 ? mobileWidthFraction : widthFraction;
+      const ratio = W0 < 620 && mobileAspect ? mobileAspect : aspect;
+      const h = Math.max(60, Math.min((W0 * wFrac) / ratio, H0 * heightFraction, 900));
+      const w = h * ratio;
       const top = H0 / 2 - 0.62 * h;
       geo.current = { h, gap: 0.24 * h };
       scene.style.perspective = `${6 * h}px`;
@@ -163,7 +175,7 @@ export function TumbleDeckShowcase({
     const ro = new ResizeObserver(fit);
     ro.observe(root);
     return () => ro.disconnect();
-  }, [aspect, paint]);
+  }, [aspect, mobileAspect, paint, widthFraction, mobileWidthFraction, heightFraction]);
 
   React.useEffect(() => {
     const root = rootRef.current;
@@ -302,13 +314,12 @@ export function TumbleDeckShowcase({
   };
 
   return (
-    <div role="region" aria-roledescription="carrossel" aria-label={ariaLabel} className="td-region">
+    <div role="region" aria-roledescription="carrossel" aria-label={ariaLabel} className="td-region" data-engaged={engaged ? "true" : undefined}>
     <div
       ref={rootRef}
       role="button"
       aria-label="Próximo mockup. Clique, arraste, role ou use as setas para folhear."
       tabIndex={0}
-      data-engaged={engaged ? "true" : undefined}
       onKeyDown={onKey}
       onFocus={() => engage(true)}
       onBlur={() => engage(false)}
@@ -342,10 +353,10 @@ export function TumbleDeckShowcase({
           </div>
         ))}
       </div>
+    </div>
       <p className="td-hint" aria-hidden="true">
         {engaged ? "Role, arraste ou use as setas · Esc libera a página" : "Clique ou arraste para folhear"}
       </p>
-    </div>
       <span className="sr-only" aria-live="polite">
         {`Mockup ${current + 1} de ${n}${cards[current]?.alt ? `: ${cards[current].alt}` : ""}.`}
       </span>
