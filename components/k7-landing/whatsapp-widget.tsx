@@ -19,7 +19,7 @@ function BrazilFlag() {
  * Registra o lead no CRM (mesma rota dos formulários da página) e,
  * em seguida, abre a conversa no WhatsApp oficial já com o nome preenchido.
  */
-export function WhatsappWidget({ t, lift }: { t: Dict["whats"]; lift: boolean }) {
+export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: boolean; pagePath: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const submissionId = useRef<string | null>(null);
   const [seen, setSeen] = useState(false);
@@ -72,7 +72,7 @@ export function WhatsappWidget({ t, lift }: { t: Dict["whats"]; lift: boolean })
           website: values.get("website"),
           submission_id: submissionId.current,
           project_type: "WhatsApp flutuante",
-          project_message: "Lead do botão flutuante de WhatsApp da página /criacao-de-landing-pages.",
+          project_message: "Lead do botão flutuante de WhatsApp da página " + pagePath + ".",
           ...readLeadAttribution(),
         }),
       });

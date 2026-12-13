@@ -12,13 +12,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MessageReceivedPage() {
+/** Aceita só caminhos internos simples (ex.: /site-para-advogados) para evitar redirecionamento aberto. */
+function safeOrigin(value: string | string[] | undefined) {
+  const path = Array.isArray(value) ? value[0] : value;
+  return path && /^\/[a-z0-9-]*$/.test(path) ? path : "/";
+}
+
+export default async function MessageReceivedPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const origin = safeOrigin((await searchParams).origem);
   return (
     <main className={styles.page}>
       <div className={styles.grid} aria-hidden="true" />
       <div className={styles.glow} aria-hidden="true" />
       <section className={styles.card}>
-        <Link className={styles.logo} href="/" aria-label="Voltar para a K7 Sites">
+        <Link className={styles.logo} href={origin} aria-label="Voltar para a página anterior da K7 Sites">
           <Image src="/k7-preloader-logo.png" alt="K7 Sites" width={132} height={136} priority />
         </Link>
         <Image
@@ -50,7 +57,7 @@ export default function MessageReceivedPage() {
             <Image src="/whatsapp.svg" alt="" width={22} height={22} />
             (11) 99210-8602
           </a>
-          <Link className={styles.primary} href="/">Voltar para o site <span aria-hidden="true">→</span></Link>
+          <Link className={styles.primary} href={origin}>Voltar para o site <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </main>

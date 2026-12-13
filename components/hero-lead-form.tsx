@@ -121,7 +121,8 @@ export function HeroLeadForm({ placement = "hero", copy = defaultCopy, leadConte
       }
       setSuccess(true);
       submissionId.current = null;
-      window.location.assign("/mensagem-recebida-com-sucesso");
+      // Leva a página de origem para o botão "Voltar" devolver o visitante a ela.
+      window.location.assign("/mensagem-recebida-com-sucesso?origem=" + encodeURIComponent(window.location.pathname));
     } catch (error) {
       setFeedback(error instanceof Error && error.message !== "Failed to fetch" ? error.message : tx.connection);
     } finally {

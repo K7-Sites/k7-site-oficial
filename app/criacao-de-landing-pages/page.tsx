@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import LandingPages from "./landing-pages";
-import "./landing-pages.css";
-import { lpFaq } from "./content";
+import { LandingTemplate, type LandingContent } from "@/components/k7-landing/landing-template";
+import { dict } from "@/components/k7-landing/i18n";
+import "@/components/k7-landing/landing-template.css";
+import { lpFaq, lpFaqEn } from "./content";
+
+const content: LandingContent = {
+  pagePath: "/criacao-de-landing-pages",
+  dict,
+  faq: { pt: lpFaq, en: lpFaqEn },
+  whatsappText: { pt: "Olá! Vim pela página de Landing Pages da K7 Sites e gostaria de solicitar um orçamento.", en: "Hi! I came from the K7 Sites Landing Pages page and I'd like a quote." },
+};
 
 const canonical = "https://www.k7sites.com.br/criacao-de-landing-pages";
 const siteUrl = "https://www.k7sites.com.br/";
@@ -119,7 +127,7 @@ export default function LandingPagesRoute() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <LandingPages />
+      <LandingTemplate content={content} />
     </>
   );
 }
