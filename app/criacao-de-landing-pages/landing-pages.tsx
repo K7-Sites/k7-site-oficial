@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import { lpFaq, lpFaqEn } from "./content";
-import { dict, projectDescriptionsEn, type Dict, type Lang } from "./i18n";
+import { dict, type Dict, type Lang } from "./i18n";
 import { WhatsappWidget } from "./whatsapp-widget";
 
 const whatsappBase = "https://wa.me/5511992108602?text=";
@@ -19,17 +19,21 @@ const contactPhone = "(11) 99210-8602";
 const instagramUrl: string | null = null;
 const LANG_KEY = "k7-lp-lang";
 
-type Project = { id: string; label: string; url: string; src: string; description: string };
+type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
 
+/** Portfólio exibido apenas como imagem (sem link externo): o visitante pode só ampliar. */
 const projects: Project[] = [
-  { id: "smilo", label: "Smilo CRM Odontológico", url: "https://www.smilo.com.br/", src: "/projetos-k7/smilo.png", description: "Site institucional de software para clínicas odontológicas, com apresentação de módulos, agenda, prontuário, cobranças, planos e prova social." },
-  { id: "agencia", label: "Agência Diva", url: "https://www.agenciadiva.com/mentoria-agencia-diva", src: "/projetos-k7/agencia-diva.png", description: "Landing page de mentoria com narrativa comercial, apresentação da oferta, prova e CTA orientado à conversão." },
-  { id: "odontologia", label: "Laila Araújo Clinic", url: "https://lailaaraujoclinic.vercel.app/", src: "/projetos-k7/laila-araujo-clinic.png", description: "Landing page odontológica com foco em posicionamento profissional, tratamentos e geração de novos contatos." },
-  { id: "cruzeiro", label: "Cruzeiro Esporte Clube + CRM", url: "https://cruzeiroesporteclube.com.br/", src: "/projetos-k7/cruzeiro-crm.png", description: "Site institucional integrado a CRM, estruturado para conteúdo, relacionamento e operação digital do clube." },
-  { id: "higienizacao", label: "Quality Higienização", url: "https://qualityhigienizacao.com.br/", src: "/projetos-k7/quality-higienizacao.png", description: "Página de serviços para higienização de estofados com comunicação objetiva, benefícios e solicitação de orçamento." },
-  { id: "barbearia", label: "Barbearia", url: "https://kassio07.github.io/Barbearia/", src: "/projetos-k7/barbearia.png", description: "Landing page para barbearia com apresentação dos serviços, posicionamento premium e chamadas diretas para agendamento." },
-  { id: "eletricista", label: "LS Climatização", url: "https://ls-climatizacao.vercel.app/", src: "/projetos-k7/ls-climatizacao.png", description: "Site de serviço local para climatização e elétrica, com oferta clara, confiança e contato rápido pelo WhatsApp." },
-  { id: "advocacia", label: "Advocacia", url: "https://kassio07.github.io/Advogado/", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato." },
+  { id: "informatica", label: "Site para loja de informática", labelEn: "Computer store website", src: "/projetos-k7/loja-informatica.webp", description: "Site de vendas para loja de computadores, com busca de produtos, banners de oferta, garantia, frete e atendimento direto com vendedor.", descriptionEn: "Sales website for a computer store, with product search, offer banners, warranty, shipping and direct contact with a salesperson." },
+  { id: "ingles", label: "Site para curso de inglês", labelEn: "English school website", src: "/projetos-k7/curso-ingles.webp", description: "Site para escola de idiomas com chamada clara para encontrar o curso, apresentação dos idiomas e foco em matrículas.", descriptionEn: "Language school website with a clear call to find the right course, language presentation and a focus on enrollments." },
+  { id: "higienizacao", label: "Higienização de estofados", labelEn: "Upholstery cleaning", src: "/projetos-k7/higienizacao-estofados.webp", description: "Página de serviços para higienização de estofados com comunicação objetiva, benefícios e solicitação de orçamento.", descriptionEn: "Upholstery cleaning service page with clear messaging, benefits and quote requests." },
+  { id: "imobiliaria", label: "Site de imobiliária", labelEn: "Real estate agency website", src: "/projetos-k7/imobiliaria.webp", description: "Site de imobiliária com busca de imóveis por tipo, cidade e bairro, anúncio de imóveis e contato rápido pelo WhatsApp.", descriptionEn: "Real estate website with property search by type, city and neighborhood, property listing and fast WhatsApp contact." },
+  { id: "restaurante", label: "Site para restaurante", labelEn: "Restaurant website", src: "/projetos-k7/restaurante.webp", description: "Site para restaurante com identidade visual marcante, cardápio do dia, avaliações, localização e pedido pelo WhatsApp.", descriptionEn: "Restaurant website with a strong visual identity, daily menu, reviews, location and ordering via WhatsApp." },
+  { id: "smilo", label: "Smilo CRM Odontológico", labelEn: "Smilo dental CRM", src: "/projetos-k7/smilo.png", description: "Site institucional de software para clínicas odontológicas, com apresentação de módulos, agenda, prontuário, cobranças, planos e prova social.", descriptionEn: "Corporate website for dental clinic software, presenting modules, scheduling, records, billing, plans and social proof." },
+  { id: "odontologia", label: "Laila Araújo Clinic", labelEn: "Laila Araújo Clinic", src: "/projetos-k7/laila-araujo-clinic.png", description: "Landing page odontológica com foco em posicionamento profissional, tratamentos e geração de novos contatos.", descriptionEn: "Dental landing page focused on professional positioning, treatments and generating new contacts." },
+  { id: "cruzeiro", label: "Cruzeiro Esporte Clube + CRM", labelEn: "Cruzeiro Esporte Clube + CRM", src: "/projetos-k7/cruzeiro-crm.png", description: "Site institucional integrado a CRM, estruturado para conteúdo, relacionamento e operação digital do clube.", descriptionEn: "Corporate website integrated with a CRM, structured for content, relationships and the club's digital operation." },
+  { id: "barbearia", label: "Barbearia", labelEn: "Barbershop", src: "/projetos-k7/barbearia.png", description: "Landing page para barbearia com apresentação dos serviços, posicionamento premium e chamadas diretas para agendamento.", descriptionEn: "Barbershop landing page presenting services, premium positioning and direct booking calls." },
+  { id: "eletricista", label: "LS Climatização", labelEn: "LS Climatização", src: "/projetos-k7/ls-climatizacao.png", description: "Site de serviço local para climatização e elétrica, com oferta clara, confiança e contato rápido pelo WhatsApp.", descriptionEn: "Local service website for air conditioning and electrical work, with a clear offer, trust and fast WhatsApp contact." },
+  { id: "advocacia", label: "Advocacia", labelEn: "Law firm", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato.", descriptionEn: "Law firm website focused on authority, practice areas, trust and easy contact." },
 ];
 
 const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
@@ -164,14 +168,15 @@ function Marquee({ children, direction = "left", duration = 48, className = "" }
   </div>;
 }
 
-function ProjectCard({ project, onZoom, t }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"] }) {
+function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
+  const label = lang === "en" ? project.labelEn : project.label;
   return <article className="lp3-project">
-    <div className="lp3-browser"><span aria-hidden="true"><i /><i /><i /></span><small>{project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</small></div>
+    <div className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></div>
     <div className="lp3-project-shot">
-      <Image src={project.src} alt={t.preview + " " + project.label} fill sizes="(max-width: 620px) 82vw, 460px" />
-      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + project.label}>{t.zoom} <Arrow /></button>
+      <Image src={project.src} alt={t.preview + " " + label} fill sizes="(max-width: 620px) 82vw, 460px" />
+      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>{t.zoom} <Arrow /></button>
     </div>
-    <footer><strong>{project.label}</strong></footer>
+    <footer><strong>{label}</strong></footer>
   </article>;
 }
 
@@ -324,11 +329,11 @@ export default function LandingPages() {
         </div>
       </dialog>
 
-      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? zoomed.label : t.portfolio.pill} onClose={() => setZoomed(null)}>
+      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? (lang === "en" ? zoomed.labelEn : zoomed.label) : t.portfolio.pill} onClose={() => setZoomed(null)}>
         {zoomed && <div className="lp3-lightbox-inner">
           <button type="button" className="lp3-dialog-close" aria-label={t.portfolio.close} onClick={() => projectDialogRef.current?.close()}>×</button>
-          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + zoomed.label} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
-          <div className="lp3-lightbox-meta"><div><strong>{zoomed.label}</strong><p>{lang === "en" ? projectDescriptionsEn[zoomed.id] : zoomed.description}</p></div><a href={zoomed.url} target="_blank" rel="noreferrer">{t.portfolio.visit} <Arrow /></a></div>
+          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + (lang === "en" ? zoomed.labelEn : zoomed.label)} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
+          <div className="lp3-lightbox-meta"><div><strong>{lang === "en" ? zoomed.labelEn : zoomed.label}</strong><p>{lang === "en" ? zoomed.descriptionEn : zoomed.description}</p></div></div>
         </div>}
       </dialog>
 
@@ -374,8 +379,8 @@ export default function LandingPages() {
             <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.portfolio.text}</p>
           </div>
           <div className="lp3-portfolio lp3-reveal">
-            <Marquee direction="left" duration={56}>{projects.slice(0, 4).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} key={project.id} />)}</Marquee>
-            <Marquee direction="right" duration={60}>{projects.slice(4).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} key={project.id} />)}</Marquee>
+            <Marquee direction="left" duration={56}>{projects.slice(0, 6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
+            <Marquee direction="right" duration={60}>{projects.slice(6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
           </div>
         </section>
 
@@ -507,13 +512,15 @@ export default function LandingPages() {
             </div>
             <div className="lp3-faq-list">{faqList.map(([question, answer], index) => {
               const open = openFaq === index;
-              return <div className={open ? "lp3-faq-item is-open lp3-reveal" : "lp3-faq-item lp3-reveal"} style={{ "--d": index * 50 + "ms" } as CSSProperties} key={index}>
+              // O wrapper .lp3-reveal recebe "is-visible" via IntersectionObserver (classList).
+              // O estado aberto/fechado fica no filho para o React não sobrescrever essa classe ao re-renderizar.
+              return <div className="lp3-reveal" style={{ "--d": index * 50 + "ms" } as CSSProperties} key={index}><div className={open ? "lp3-faq-item is-open" : "lp3-faq-item"}>
                 <h3><button type="button" id={"lp3-faq-q" + index} aria-expanded={open} aria-controls={"lp3-faq-a" + index} onClick={() => {
                   setOpenFaq(open ? null : index);
                   if (!open) trackEvent("faq_open", { page_path: window.location.pathname, question: lpFaq[index][0] });
                 }}><span>{question}</span><i aria-hidden="true" /></button></h3>
                 <div className="lp3-faq-answer" id={"lp3-faq-a" + index} role="region" aria-labelledby={"lp3-faq-q" + index}><div><p>{answer}</p></div></div>
-              </div>;
+              </div></div>;
             })}</div>
           </div>
         </section>

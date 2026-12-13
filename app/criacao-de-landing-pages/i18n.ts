@@ -30,7 +30,6 @@ const pt = {
     zoomAria: "Ampliar projeto",
     preview: "Prévia do projeto",
     previewBig: "Prévia ampliada do projeto",
-    visit: "Visitar site",
     close: "Fechar projeto",
   },
   numbers: {
@@ -194,7 +193,6 @@ const en: Dict = {
     zoomAria: "Enlarge project",
     preview: "Preview of project",
     previewBig: "Enlarged preview of project",
-    visit: "Visit website",
     close: "Close project",
   },
   numbers: {
@@ -330,14 +328,3 @@ const en: Dict = {
 };
 
 export const dict: Record<Lang, Dict> = { pt, en };
-
-export const projectDescriptionsEn: Record<string, string> = {
-  smilo: "Corporate website for dental clinic software, presenting modules, scheduling, records, billing, plans and social proof.",
-  agencia: "Mentorship landing page with a sales narrative, offer presentation, proof and a conversion-oriented CTA.",
-  odontologia: "Dental landing page focused on professional positioning, treatments and generating new contacts.",
-  cruzeiro: "Corporate website integrated with a CRM, structured for content, relationships and the club's digital operation.",
-  higienizacao: "Upholstery cleaning service page with clear messaging, benefits and quote requests.",
-  barbearia: "Barbershop landing page presenting services, premium positioning and direct booking calls.",
-  eletricista: "Local service website for air conditioning and electrical work, with a clear offer, trust and fast WhatsApp contact.",
-  advocacia: "Law firm website focused on authority, practice areas, trust and easy contact.",
-};
