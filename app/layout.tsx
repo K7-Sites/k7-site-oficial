@@ -60,6 +60,7 @@ const jsonLd = {
       logo: "https://www.k7sites.com.br/k7-logo.png",
       email: "k7sites@gmail.com",
       telephone: "+5511992108602",
+      sameAs: ["https://www.instagram.com/k7_sites/"],
     },
   ],
 };

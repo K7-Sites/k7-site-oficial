@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import {
@@ -12,10 +12,7 @@ import {
 } from "@/components/k7-landing/landing-template";
 import { WhatsappWidget } from "@/components/k7-landing/whatsapp-widget";
 import { trackEvent } from "@/lib/analytics";
-import { homeDict, homeFaq, type HomeService } from "./home-content";
-import { LandingArt, SiteArt, StoreArt, SystemArt } from "./service-art";
-
-const serviceArt: Record<HomeService["id"], ReactNode> = { landing: <LandingArt />, site: <SiteArt />, store: <StoreArt />, system: <SystemArt /> };
+import { homeDict, homeFaq } from "./home-content";
 
 const whatsappText = {
   pt: "Olá! Vim pelo site da K7 Sites e gostaria de pedir um orçamento.",
@@ -139,7 +136,7 @@ export function HomeTemplate() {
             <div className="k7h-services">{h.services.cards.map(card => {
               const featured = card.id === "system";
               return <article className={"k7h-service" + (featured ? " is-featured" : "")} key={card.id}>
-                <div className="k7h-service-media">{serviceArt[card.id]}{card.badge && <span className="lp3-plan-badge">{card.badge}</span>}</div>
+                <div className="k7h-service-media"><Image className="k7h-service-img" src={card.image} alt={card.imageAlt} width={720} height={450} sizes="(max-width: 620px) calc(100vw - 54px), (max-width: 1040px) 46vw, 300px" />{card.badge && <span className="lp3-plan-badge">{card.badge}</span>}</div>
                 <div className="k7h-service-body">
                   <small>{card.tag}</small>
                   <h3>{card.name}</h3>

@@ -11,7 +11,7 @@
 @media (hover:hover){.k7h-service:hover{border-color:rgba(21,101,255,.3);box-shadow:0 24px 60px rgba(8,9,11,.08)}}
 .k7h-service.is-featured{color:#fff;border-color:rgba(21,101,255,.55);background:linear-gradient(170deg,#0d1424,#08090B 55%);box-shadow:0 30px 80px rgba(21,101,255,.22)}
 .k7h-service-media{position:relative;margin:8px 8px 0;border-radius:20px;overflow:hidden;background:#08090B;line-height:0}
-.k7h-art{display:block;width:100%;max-width:100%;height:auto}
+.k7h-service-img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:720/450;object-fit:cover}
 .k7h-service-media .lp3-plan-badge{top:12px;line-height:1.2}
 .k7h-service-body{flex:1;padding:22px 22px 24px;display:flex;flex-direction:column}
 .k7h-service-body small{color:var(--k7-blue);font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}

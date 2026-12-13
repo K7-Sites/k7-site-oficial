@@ -16,6 +16,8 @@ export type HomeService = {
   description: string;
   items: string[];
   price: string;
+  image: string;
+  imageAlt: string;
   href?: string;
   badge?: string;
 };
@@ -123,10 +125,10 @@ function buildPt(): HomeDict {
         extrasTitle: "Também cuidamos de",
         extras: ["SEO e posicionamento no Google", "Hospedagem com SSL e backups", "Manutenção mensal", "Sites one page"],
         cards: [
-          { id: "landing", name: "Landing page", tag: "Anúncios e campanhas", description: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em Google Ads e Meta Ads.", items: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pode ficar pronta em até 48h"], price: "Orçamento personalizado", href: "/criacao-de-landing-pages" },
-          { id: "site", name: "Site institucional", tag: "Presença e autoridade", description: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você, com páginas pensadas para o Google.", items: ["Páginas de serviços, sobre e contato", "Estrutura de SEO", "Pronto para crescer com novas páginas"], price: "Orçamento personalizado" },
-          { id: "store", name: "Loja virtual", tag: "Vendas on-line", description: "Catálogo de produtos organizado, com busca, ofertas em destaque e um caminho simples até a compra ou o atendimento.", items: ["Catálogo e busca de produtos", "Banners de oferta e categorias", "Atendimento integrado ao WhatsApp"], price: "Orçamento personalizado" },
-          { id: "system", name: "Sistemas sob medida", tag: "Gestão e automação", badge: "Diferencial K7", description: "Pare de controlar o negócio em planilhas e mensagens soltas. Sistemas web do jeito que a sua operação funciona.", items: ["CRM, agendamentos e painéis", "Login, permissões e acesso de qualquer lugar", "Integração com o seu site"], price: "Orçamento personalizado" },
+          { id: "landing", name: "Landing page", tag: "Anúncios e campanhas", description: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em Google Ads e Meta Ads.", items: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pode ficar pronta em até 48h"], price: "Orçamento personalizado", href: "/criacao-de-landing-pages", image: "/servicos/landing-page-celular.webp", imageAlt: "Mão segurando um celular com uma página aberta" },
+          { id: "site", name: "Site institucional", tag: "Presença e autoridade", description: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você, com páginas pensadas para o Google.", items: ["Páginas de serviços, sobre e contato", "Estrutura de SEO", "Pronto para crescer com novas páginas"], price: "Orçamento personalizado", image: "/servicos/site-institucional.webp", imageAlt: "Site aberto em um notebook sobre a mesa de trabalho" },
+          { id: "store", name: "Loja virtual", tag: "Vendas on-line", description: "Catálogo de produtos organizado, com busca, ofertas em destaque e um caminho simples até a compra ou o atendimento.", items: ["Catálogo e busca de produtos", "Banners de oferta e categorias", "Atendimento integrado ao WhatsApp"], price: "Orçamento personalizado", image: "/servicos/loja-virtual.webp", imageAlt: "Pessoa navegando em uma loja virtual com vitrine de produtos no notebook" },
+          { id: "system", name: "Sistemas sob medida", tag: "Gestão e automação", badge: "Diferencial K7", description: "Pare de controlar o negócio em planilhas e mensagens soltas. Sistemas web do jeito que a sua operação funciona.", items: ["CRM, agendamentos e painéis", "Login, permissões e acesso de qualquer lugar", "Integração com o seu site"], price: "Orçamento personalizado", image: "/servicos/sistemas-sob-medida.webp", imageAlt: "Notebook exibindo um painel de gestão com gráficos" },
         ],
       },
       niches: {
@@ -207,10 +209,10 @@ function buildEn(): HomeDict {
         extrasTitle: "We also handle",
         extras: ["SEO and Google ranking", "Hosting with SSL and backups", "Monthly maintenance", "One-page websites"],
         cards: [
-          { id: "landing", name: "Landing page", tag: "Ads and campaigns", description: "One page with a single goal: turning visitors into quote requests. Ideal if you invest in Google Ads and Meta Ads.", items: ["Conversion-focused structure", "Form and WhatsApp built in", "Can be ready in up to 48h"], price: "Custom quote", href: "/criacao-de-landing-pages" },
-          { id: "site", name: "Business website", tag: "Presence and authority", description: "Your whole business online: who you are, what you do and why choose you, with pages planned for Google.", items: ["Services, about and contact pages", "SEO structure", "Ready to grow with new pages"], price: "Custom quote" },
-          { id: "store", name: "Online store", tag: "Online sales", description: "An organized product catalog, with search, featured offers and a simple path to purchase or customer service.", items: ["Product catalog and search", "Offer banners and categories", "WhatsApp customer service built in"], price: "Custom quote" },
-          { id: "system", name: "Custom systems", tag: "Management and automation", badge: "K7 edge", description: "Stop running your business on spreadsheets and scattered messages. Web systems built the way your operation works.", items: ["CRM, scheduling and dashboards", "Login, permissions and access from anywhere", "Integration with your website"], price: "Custom quote" },
+          { id: "landing", name: "Landing page", tag: "Ads and campaigns", description: "One page with a single goal: turning visitors into quote requests. Ideal if you invest in Google Ads and Meta Ads.", items: ["Conversion-focused structure", "Form and WhatsApp built in", "Can be ready in up to 48h"], price: "Custom quote", href: "/criacao-de-landing-pages", image: "/servicos/landing-page-celular.webp", imageAlt: "Hand holding a phone with a page open" },
+          { id: "site", name: "Business website", tag: "Presence and authority", description: "Your whole business online: who you are, what you do and why choose you, with pages planned for Google.", items: ["Services, about and contact pages", "SEO structure", "Ready to grow with new pages"], price: "Custom quote", image: "/servicos/site-institucional.webp", imageAlt: "Website open on a laptop on a desk" },
+          { id: "store", name: "Online store", tag: "Online sales", description: "An organized product catalog, with search, featured offers and a simple path to purchase or customer service.", items: ["Product catalog and search", "Offer banners and categories", "WhatsApp customer service built in"], price: "Custom quote", image: "/servicos/loja-virtual.webp", imageAlt: "Person browsing an online store with a product showcase on a laptop" },
+          { id: "system", name: "Custom systems", tag: "Management and automation", badge: "K7 edge", description: "Stop running your business on spreadsheets and scattered messages. Web systems built the way your operation works.", items: ["CRM, scheduling and dashboards", "Login, permissions and access from anywhere", "Integration with your website"], price: "Custom quote", image: "/servicos/sistemas-sob-medida.webp", imageAlt: "Laptop showing a management dashboard with charts" },
         ],
       },
       niches: {

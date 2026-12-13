@@ -13,9 +13,9 @@ export const whatsappBase = "https://wa.me/5511992108602?text=";
 export const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
 const contactEmail = "k7sites@gmail.com";
 const contactPhone = "(11) 99210-8602";
-// URL oficial do Instagram da K7. Defina NEXT_PUBLIC_K7_INSTAGRAM_URL na Vercel (ou troque aqui)
-// para exibir o ícone ao lado do Google no rodapé de todas as páginas.
-const instagramUrl: string | null = process.env.NEXT_PUBLIC_K7_INSTAGRAM_URL || null;
+// URL oficial do Instagram da K7 (pode ser sobrescrita por NEXT_PUBLIC_K7_INSTAGRAM_URL na Vercel),
+// exibida ao lado do Google no rodapé de todas as páginas.
+const instagramUrl: string | null = process.env.NEXT_PUBLIC_K7_INSTAGRAM_URL || "https://www.instagram.com/k7_sites/";
 export const LANG_KEY = "k7-lp-lang";
 
 export type FaqItem = readonly [string, string];
