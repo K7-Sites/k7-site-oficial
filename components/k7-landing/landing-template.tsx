@@ -67,15 +67,66 @@ export const technologies = [
 
 const anatomyWeights = [0.92, 0.86, 0.64, 0.8, 0.58];
 
+/** Avaliações reais do Google, na ordem em que aparecem (as 4 primeiras são as escolhidas pelo Kassio). */
 export const testimonials = [
+  { name: "Quality higienização estofados", text: "Fez meu site e ficou muito mais muito bom. Rápido. Desempenho muito bom. Valor do serviço muito acessível, e otimo preço. Recomendo para quem quer um site profissional ou uma landingpag. Meu site antigo estava ate reprovado pela análise do google pagespeed. E esse novo site que foi criado por k7.sites esta aprovado e com boa reputação de nota. Kassio muito profissional. A melhor empresa que vi ate hoje com bom preço e qualidade superior. Top mesmo o trabalho. Obrigado" },
+  { name: "Breno Miguel", text: "Superou as expectativas, muito bom o trabalho e muita dedicação, sucesso. 🙌" },
+  { name: "Daniele Pedrosa", text: "Amei o site que criou pra mim! Exatamente da forma que solicitei. Excelente profissional!" },
+  { name: "Dauler Lage", text: "O trabalho da K7 Sites na criação da landing page do Memorial da Nação Celeste superou todas as expectativas. O layout ficou extremamente moderno, limpo e profissional, capturando com perfeição a identidade do Cruzeiro. O uso das cores, tipografia e navegação transmite grande emoção e profissionalismo. A navegação pelo celular é fluida, rápida e intuitiva. A estrutura para contar histórias, destaques do mês e linha do tempo histórica foi muito bem pensada para engajar o torcedor. Excelente suporte, atenção aos detalhes e compromisso com o resultado final. Recomendo de olhos fechados o trabalho da K7 para quem busca sites e landing pages de alta qualidade!" },
   { name: "Kaio Santos", text: "Excelente experiência com a K7 Sites! Desde o primeiro contato, demonstraram profissionalismo, atenção aos detalhes e muita dedicação para entregar um resultado de qualidade. O atendimento foi muito bom e o trabalho superou minhas expectativas. Dá para perceber o cuidado e o compromisso em cada etapa. Recomendo muito para quem procura um serviço profissional, confiável e de qualidade!" },
   { name: "Beatriz Araújo", text: "Atendimento excelente. Criou minha página voltada para odontologia e hoje prospecto ainda mais clientes através dela. Obrigada." },
   { name: "Alexandre Do Nascimento Ribeiro Pizatto", text: "Se pudesse dava nota 1000 pra vocês! Superaram minhas expectativas em todos sentidos, custei pra achar mas finalmente achei uma empresa séria!! Sucesso sempre." },
   { name: "Gabriel Rodrigues Da Luz", text: "Excelente trabalho, atendeu a demanda e me deu sugestões que foram eficazes no meu negócio." },
   { name: "Kaique Júnior Macedo", text: "Excelente experiência, criaram o site da minha lavanderia. Ótimos profissionais, só tenho a agradecer, Deus abençoe vocês." },
-  { name: "Daniele Pedrosa", text: "Amei o site que criou pra mim! Exatamente da forma que solicitei. Excelente profissional!" },
-  { name: "Breno Miguel", text: "Superou as expectativas, muito bom o trabalho e muita dedicação, sucesso." },
 ];
+
+/** Textos longos começam recolhidos para os cards manterem altura parecida. */
+const REVIEW_CLAMP = 260;
+
+function ReviewCard({ item, t }: { item: (typeof testimonials)[number]; t: Dict["reviews"] }) {
+  const [open, setOpen] = useState(false);
+  const long = item.text.length > REVIEW_CLAMP;
+  return <article className="lp3-review">
+    <span className="lp3-stars" aria-label={t.stars}>★★★★★</span>
+    <p lang="pt-BR" className={long && !open ? "is-clamped" : undefined}>“{item.text}”</p>
+    {long && <button type="button" className="lp3-review-more" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? t.less : t.more}</button>}
+    <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.source}</small></div></footer>
+  </article>;
+}
+
+/**
+ * Carrossel de avaliações sem rolagem automática: setas no desktop e arrastar
+ * com o dedo no celular (rolagem nativa com scroll-snap, acessível por teclado).
+ */
+export function ReviewsSlider({ t }: { t: Dict["reviews"] }) {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => setEdges({ start: track.scrollLeft <= 4, end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 4 });
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => { track.removeEventListener("scroll", update); removeEventListener("resize", update); };
+  }, []);
+  const go = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("li");
+    const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * .8;
+    track.scrollBy({ left: direction * step, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+  return <div className="lp3-reviews-slider">
+    <ul className="lp3-reviews" ref={trackRef} aria-label={t.region}>
+      {testimonials.map(item => <li key={item.name}><ReviewCard item={item} t={t} /></li>)}
+    </ul>
+    <div className="lp3-reviews-nav">
+      <button type="button" aria-label={t.prev} onClick={() => go(-1)} disabled={edges.start}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+      <button type="button" aria-label={t.next} onClick={() => go(1)} disabled={edges.end}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+    </div>
+  </div>;
+}
 
 export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -527,11 +578,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
             </a>
           </div>
           <div className="lp3-reveal">
-            <Marquee duration={70} className="lp3-reviews">{testimonials.map(item => <article className="lp3-review" key={item.name}>
-              <span className="lp3-stars" aria-label={t.reviews.stars}>★★★★★</span>
-              <p lang="pt-BR">“{item.text}”</p>
-              <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.reviews.source}</small></div></footer>
-            </article>)}</Marquee>
+            <ReviewsSlider t={t.reviews} />
           </div>
         </section>
 

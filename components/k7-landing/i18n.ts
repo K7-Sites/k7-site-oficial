@@ -107,6 +107,11 @@ const pt = {
     badge: "Avaliações reais no Google ↗",
     stars: "5 de 5 estrelas",
     source: "Avaliação no Google",
+    prev: "Avaliação anterior",
+    next: "Próxima avaliação",
+    more: "Ler mais",
+    less: "Ler menos",
+    region: "Avaliações de clientes",
   },
   faq: {
     pill: "Perguntas frequentes",
@@ -272,6 +277,11 @@ const en: Dict = {
     badge: "Real reviews on Google ↗",
     stars: "5 out of 5 stars",
     source: "Google review (in Portuguese)",
+    prev: "Previous review",
+    next: "Next review",
+    more: "Read more",
+    less: "Read less",
+    region: "Client reviews",
   },
   faq: {
     pill: "FAQ",
