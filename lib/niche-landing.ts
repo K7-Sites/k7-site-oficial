@@ -12,7 +12,7 @@ type Kind = "site" | "landing";
 type NicheText = { name: string; singular: string; audience: string; services: string[]; benefit: string; faqQuestion: string; faq: string };
 
 /** Versões em inglês dos dados de cada nicho (os textos em português vêm de lib/niche-pages). */
-const nicheEn: Record<string, NicheText> = {
+export const nicheEn: Record<string, NicheText> = {
   advogados: { name: "lawyers", singular: "law", audience: "law firms and legal professionals", services: ["Family Law", "Labor Law", "Corporate Law", "Legal services"], benefit: "authority, clarity and an ethical presentation of your practice", faqQuestion: "Are there specific rules for law firm websites?", faq: "Content must follow the Brazilian Bar Association (OAB) advertising rules, with no promises of results or improper client solicitation." },
   dentistas: { name: "dentists", singular: "dentistry", audience: "dental offices and clinics", services: ["General dentistry", "Orthodontics", "Dental implants", "Cosmetic dentistry"], benefit: "clinical credibility and easy appointment booking", faqQuestion: "Are there specific rules for dental websites?", faq: "Content must follow the dental council (CFO/CRO) rules, including advertising and the use of patient images." },
   "higienizacao-estofados": { name: "upholstery cleaning", singular: "upholstery cleaning", audience: "professional cleaning and sanitization companies", services: ["Sofas", "Mattresses", "Armchairs", "Car seats"], benefit: "quote requests and a clear presentation of local services", faqQuestion: "What can an upholstery cleaning page highlight?", faq: "We can highlight service areas and fabric types, without promising to remove every stain." },

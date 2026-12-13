@@ -33,17 +33,15 @@ Este arquivo define as regras permanentes para qualquer agente de código que tr
 - Domínio canônico: `https://www.k7sites.com.br`.
 - O domínio `https://k7sites.com.br` redireciona permanentemente para o domínio com `www`.
 - Rotas públicas atuais: `/` e `/criacao-de-landing-pages/`.
-- Na homepage, os itens `#servicos`, `#projetos`, `#processo`, `#sobre`, `#depoimentos`, `#investimento`, `#faq` e `#orcamento` são âncoras, não rotas.
+- Na homepage, os itens `#servicos`, `#nichos`, `#portfolio`, `#processo`, `#sobre`, `#depoimentos`, `#faq` e `#orcamento` são âncoras, não rotas.
 
 ### Arquivos principais
 
-- `app/page.tsx`: conteúdo, dados, seções e interações da homepage.
+- `app/page.tsx`: metadados e JSON-LD da homepage; a interface fica em `components/k7-home/` (mesmo layout v3 de `components/k7-landing/`).
 - `app/layout.tsx`: estrutura global, fontes, favicon, metadados, JSON-LD e GTM.
 - `app/globals.css`: identidade visual, layout, responsividade e animações.
 - `app/criacao-de-landing-pages/`: rota específica de criação de landing pages.
 - `components/site-preloader.tsx`: preloader do site.
-- `components/ui/image-stream.tsx`: carrossel animado de nichos.
-- `components/ui/home-projects-gallery.tsx`: galeria principal da homepage.
 - `lib/analytics.ts`: eventos enviados para `dataLayer`.
 - `app/robots.ts`: geração de `robots.txt`.
 - `app/sitemap.ts`: geração de `sitemap.xml`.

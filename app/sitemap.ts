@@ -6,7 +6,7 @@ const siteUrl = "https://www.k7sites.com.br";
 // Datas da última alteração relevante de conteúdo de cada página.
 // Atualize ao mudar o conteúdo da página correspondente.
 const lastModified = {
-  home: "2026-12-05",
+  home: "2026-12-13",
   landingPages: "2026-11-14",
   zonaNorte: "2026-11-18",
   nichePages: "2026-11-11",
