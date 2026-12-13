@@ -6,14 +6,18 @@ import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
-import { lpFaq } from "./content";
+import { lpFaq, lpFaqEn } from "./content";
+import { dict, projectDescriptionsEn, type Dict, type Lang } from "./i18n";
+import { WhatsappWidget } from "./whatsapp-widget";
 
-const whatsapp = "https://wa.me/5511992108602?text=" + encodeURIComponent("Olá! Vim pela página de Landing Pages da K7 Sites e gostaria de solicitar um orçamento.");
+const whatsappBase = "https://wa.me/5511992108602?text=";
+const whatsappText = { pt: "Olá! Vim pela página de Landing Pages da K7 Sites e gostaria de solicitar um orçamento.", en: "Hi! I came from the K7 Sites Landing Pages page and I'd like a quote." };
 const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
-
-const niches = ["advogados", "dentistas", "psicólogos", "barbearias", "clínicas de estética", "eletricistas", "contadores", "nutricionistas"];
-
-const differentials = ["Alta performance", "Design exclusivo", "SEO técnico", "Mobile-first", "Foco em conversão", "Suporte próximo", "Entrega ágil", "Segurança"];
+const contactEmail = "k7sites@gmail.com";
+const contactPhone = "(11) 99210-8602";
+// Preencha com a URL oficial do Instagram da K7 para exibir o ícone no rodapé.
+const instagramUrl: string | null = null;
+const LANG_KEY = "k7-lp-lang";
 
 type Project = { id: string; label: string; url: string; src: string; description: string };
 
@@ -28,51 +32,14 @@ const projects: Project[] = [
   { id: "advocacia", label: "Advocacia", url: "https://kassio07.github.io/Advogado/", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato." },
 ];
 
-const indicators = [
-  { value: 200, suffix: "+", label: "sites entregues" },
-  { value: 40, suffix: "+", label: "nichos atendidos" },
-  { value: 48, suffix: "h", label: "de entrega ágil, conforme escopo" },
-  { value: 100, suffix: "%", label: "responsivo e rápido" },
-];
+const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
 
-const plans = [
-  {
-    name: "Landing Page",
-    badge: "Foco desta página",
-    featured: true,
-    price: "R$ 399",
-    description: "Página única com um objetivo claro: transformar visitas em pedidos de orçamento. Ideal para anúncios, campanhas e lançamentos.",
-    items: ["Estrutura de conversão por seções", "WhatsApp e formulário integrados", "Pronta para Google Ads e Meta Ads"],
-    deadline: "Pode ficar pronta em até 48h, conforme o escopo",
-  },
-  {
-    name: "Site Institucional",
-    badge: "",
-    featured: false,
-    price: "R$ 699",
-    description: "Seu negócio completo na internet, com páginas de serviços, sobre e contato para passar autoridade.",
-    items: ["Páginas de serviços, sobre e contato", "Estrutura de SEO para o Google", "Pronto para crescer com novas páginas"],
-    deadline: "Prazo definido conforme o escopo",
-  },
-  {
-    name: "Projeto sob medida",
-    badge: "",
-    featured: false,
-    price: "",
-    description: "Sistemas, integrações e páginas com regras específicas da sua operação, planejados a partir do seu processo.",
-    items: ["Escopo desenhado para o seu negócio", "Integrações e automações", "Painel de gestão quando necessário"],
-    deadline: "Orçamento após avaliação",
-  },
-];
-
-const everyProject = ["Design exclusivo com a sua marca", "Textos organizados para conversão", "Carregamento rápido e ótima leitura no celular", "Boas práticas de SEO técnico"];
-
-const pillars = [
-  ["Diagnóstico e briefing", "Entendemos oferta, público, objetivo e concorrência antes de desenhar qualquer tela. É isso que define a ordem das seções.", "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4"],
-  ["Estratégia e copy", "Organizamos a mensagem para responder às dúvidas certas na hora certa e levar o visitante até o botão de contato.", "M4 6h16M4 12h10M4 18h7"],
-  ["Design exclusivo", "Hierarquia, contraste e identidade visual da sua marca guiando o olhar para o que importa, sem cara de template.", "M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.4-.9L12 3Z"],
-  ["Desenvolvimento rápido", "Código leve e imagens otimizadas para a página abrir rápido e não desperdiçar o clique que você pagou.", "M13 2 4 14h7l-1 8 9-12h-7l1-8Z"],
-  ["Responsividade e publicação", "Testamos em celular, tablet e computador, publicamos e aplicamos os ajustes previstos no escopo.", "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2"],
+const pillarIcons = [
+  "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4",
+  "M4 6h16M4 12h10M4 18h7",
+  "M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.4-.9L12 3Z",
+  "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
+  "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2",
 ];
 
 const technologies = [
@@ -80,13 +47,7 @@ const technologies = [
   ["CSS", "/technologies/css.svg"], ["Figma", "/technologies/figma.svg"], ["Vercel", "/technologies/vercel.svg"], ["Google", "/technologies/google.svg"], ["VS Code", "/technologies/visual-studio-code.svg"],
 ];
 
-const anatomy = [
-  ["Hero com proposta de valor", "Explicar em segundos o que você oferece", 0.92, "alta"],
-  ["Prova social", "Mostrar que outras pessoas já confiaram", 0.86, "alta"],
-  ["Benefícios e diferenciais", "Responder “por que escolher você?”", 0.64, "média"],
-  ["Oferta e investimento", "Deixar claro o que está incluso", 0.8, "alta"],
-  ["Perguntas frequentes", "Quebrar objeções antes do contato", 0.58, "média"],
-] as const;
+const anatomyWeights = [0.92, 0.86, 0.64, 0.8, 0.58];
 
 const testimonials = [
   { name: "Kaio Santos", text: "Excelente experiência com a K7 Sites! Desde o primeiro contato, demonstraram profissionalismo, atenção aos detalhes e muita dedicação para entregar um resultado de qualidade. O atendimento foi muito bom e o trabalho superou minhas expectativas. Dá para perceber o cuidado e o compromisso em cada etapa. Recomendo muito para quem procura um serviço profissional, confiável e de qualidade!" },
@@ -110,19 +71,32 @@ function Check() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
+function Star() {
+  return <span className="lp3-star" aria-hidden="true">✦</span>;
+}
+
+function FlagBR() {
+  return <svg className="lp3-flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="10" fill="#009c3b" /><path d="M14 3.2 24.6 10 14 16.8 3.4 10Z" fill="#ffdf00" /><circle cx="14" cy="10" r="4.2" fill="#002776" /></svg>;
+}
+
+function FlagUS() {
+  return <svg className="lp3-flag" viewBox="0 0 28 20" aria-hidden="true"><defs><clipPath id="lp3-us"><rect width="28" height="20" rx="10" /></clipPath></defs><g clipPath="url(#lp3-us)"><rect width="28" height="20" fill="#fff" />{[0, 2, 4, 6, 8, 10, 12].map(i => <rect key={i} y={i * 20 / 13} width="28" height={20 / 13} fill="#b22234" />)}<rect width="12" height={20 * 7 / 13} fill="#3c3b6e" /></g></svg>;
+}
+
 function Pill({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <p className={light ? "lp3-pill is-light" : "lp3-pill"}><span aria-hidden="true">↗</span>{children}</p>;
+  return <p className={light ? "lp3-pill is-light" : "lp3-pill"}><Star />{children}</p>;
 }
 
 function Cta({ children, location, onOpen, variant = "primary" }: { children: string; location: string; onOpen: () => void; variant?: "primary" | "dark" }) {
-  return <button type="button" className={"lp3-btn lp3-btn-" + variant} onClick={() => {
+  return <button type="button" className={"lp3-btn lp3-shiny lp3-btn-" + variant} onClick={() => {
     trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: location, link_text: children });
     onOpen();
-  }}>{children}<i aria-hidden="true"><Arrow /></i></button>;
+  }}><span className="lp3-btn-label">{children}</span><i aria-hidden="true"><Arrow /></i></button>;
 }
 
 /** Eyebrow da hero: digita e apaga os nichos, com cursor piscando. */
-function NicheTypewriter() {
+function NicheTypewriter({ t }: { t: Dict["hero"] }) {
+  const niches = t.niches;
   const [text, setText] = useState(niches[0]);
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -147,8 +121,8 @@ function NicheTypewriter() {
     };
     timer = window.setTimeout(tick, 2200);
     return () => window.clearTimeout(timer);
-  }, []);
-  return <><span className="lp3-sr">Landing pages para diversos nichos</span><span aria-hidden="true">Landing page para <b>{text}</b><i className="lp3-caret" /></span></>;
+  }, [niches]);
+  return <><span className="lp3-sr">{t.srNiches}</span><span aria-hidden="true">{t.eyebrow} <b>{text}</b><i className="lp3-caret" /></span></>;
 }
 
 /** Contador que termina exatamente no valor final; rótulo acessível fixo. */
@@ -190,24 +164,103 @@ function Marquee({ children, direction = "left", duration = 48, className = "" }
   </div>;
 }
 
-function ProjectCard({ project, onZoom }: { project: Project; onZoom: (project: Project) => void }) {
+function ProjectCard({ project, onZoom, t }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"] }) {
   return <article className="lp3-project">
     <div className="lp3-browser"><span aria-hidden="true"><i /><i /><i /></span><small>{project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</small></div>
     <div className="lp3-project-shot">
-      <Image src={project.src} alt={"Prévia do projeto " + project.label} fill sizes="(max-width: 620px) 82vw, 460px" />
-      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={"Ampliar projeto " + project.label}>Ampliar <Arrow /></button>
+      <Image src={project.src} alt={t.preview + " " + project.label} fill sizes="(max-width: 620px) 82vw, 460px" />
+      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + project.label}>{t.zoom} <Arrow /></button>
     </div>
     <footer><strong>{project.label}</strong></footer>
   </article>;
 }
 
+/** Seletor de idioma (PT/EN) do topo. */
+function LangSwitch({ lang, onChange, label }: { lang: Lang; onChange: (lang: Lang) => void; label: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (event: MouseEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  const options: [Lang, string, ReactNode][] = [["pt", "Português", <FlagBR key="br" />], ["en", "English", <FlagUS key="us" />]];
+  return <div className="lp3-lang" ref={ref}>
+    <button type="button" className="lp3-lang-btn" aria-haspopup="true" aria-expanded={open} aria-label={label + ": " + (lang === "pt" ? "Português" : "English")} onClick={() => setOpen(v => !v)}>
+      {lang === "pt" ? <FlagBR /> : <FlagUS />}
+      <svg className="lp3-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </button>
+    {open && <ul className="lp3-lang-menu" aria-label={label}>
+      {options.map(([value, name, flag]) => <li key={value}>
+        <button type="button" lang={value === "pt" ? "pt-BR" : "en"} aria-current={lang === value ? "true" : undefined} onClick={() => { onChange(value); setOpen(false); }}>{flag}<span>{name}</span>{lang === value && <Check />}</button>
+      </li>)}
+    </ul>}
+  </div>;
+}
+
+function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: () => void }) {
+  return <footer className="lp3-footer" aria-label={t.aria}>
+    <div className="lp3-footer-card">
+      <div className="lp3-footer-grid">
+        <div className="lp3-footer-brand">
+          <Link href="/" aria-label="K7 Sites"><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} /></Link>
+          <p>{t.tagline}</p>
+          <div className="lp3-footer-social">
+            {instagramUrl && <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label={t.instagram}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" /></svg></a>}
+            <a href={reviewsUrl} target="_blank" rel="noreferrer" aria-label={t.google}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.2c0-.6-.1-1.2-.2-1.8H12v3.4h4.8a4.2 4.2 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5ZM12 21c2.4 0 4.5-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21Zm-5-7.3a5.4 5.4 0 0 1 0-3.4V8H4a9 9 0 0 0 0 8l3-2.3ZM12 6.6c1.3 0 2.5.5 3.4 1.3L18 5.4A9 9 0 0 0 4 8l3 2.3c.7-2.1 2.7-3.7 5-3.7Z" fill="currentColor" /></svg></a>
+          </div>
+        </div>
+        <nav aria-label={t.nav}><p className="lp3-footer-title">{t.nav}</p>{t.navLinks.map(([label, href]) => href.startsWith("#") ? <a key={label} href={href}>{label}</a> : <Link key={label} href={href}>{label}</Link>)}</nav>
+        <nav aria-label={t.services}><p className="lp3-footer-title">{t.services}</p>{t.serviceLinks.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</nav>
+        <div className="lp3-footer-contact">
+          <p className="lp3-footer-title">{t.contact}</p>
+          <a href={"mailto:" + contactEmail}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>{contactEmail}</a>
+          <a href="https://wa.me/5511992108602" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>{contactPhone}</a>
+          <Cta location="footer" onOpen={onOpen} variant="dark">{cta}</Cta>
+        </div>
+      </div>
+      <div className="lp3-footer-bottom">
+        <span>© {new Date().getFullYear()} K7 Sites. {t.rights}</span>
+        <div>{t.legal.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<button type="button" onClick={() => window.dispatchEvent(new Event("k7:reopen-consent"))}>{t.consent}</button></div>
+      </div>
+    </div>
+  </footer>;
+}
+
 export default function LandingPages() {
+  const [lang, setLang] = useState<Lang>("pt");
+  const t = dict[lang];
+  const faqList = lang === "pt" ? lpFaq : lpFaqEn;
+  const whatsapp = whatsappBase + encodeURIComponent(whatsappText[lang]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState<Project | null>(null);
+  const [pastHero, setPastHero] = useState(false);
   const contactDialogRef = useRef<HTMLDialogElement>(null);
   const projectDialogRef = useRef<HTMLDialogElement>(null);
   const sentScroll = useRef({ half: false, almost: false });
+
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    try { localStorage.setItem(LANG_KEY, next); } catch { /* armazenamento indisponível */ }
+    trackEvent("change_language", { page_path: window.location.pathname, language: next });
+  };
+
+  useEffect(() => {
+    // Restaura a preferência após a hidratação (o HTML do servidor é sempre pt-BR).
+    const frame = requestAnimationFrame(() => {
+      try { if (localStorage.getItem(LANG_KEY) === "en") setLang("en"); } catch { /* armazenamento indisponível */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+    return () => { document.documentElement.lang = "pt-BR"; };
+  }, [lang]);
 
   const openContactDialog = () => {
     setMenuOpen(false);
@@ -239,7 +292,9 @@ export default function LandingPages() {
       const ratio = max > 0 ? y / max : 0;
       document.documentElement.style.setProperty("--lp3-scroll", String(ratio));
       document.body.classList.toggle("lp3-scrolled", y > 40);
-      document.body.classList.toggle("lp3-past-hero", y > innerHeight * .75);
+      const past = y > innerHeight * .75;
+      document.body.classList.toggle("lp3-past-hero", past);
+      setPastHero(past);
       document.body.classList.toggle("lp3-header-hidden", y > 320 && y > lastY + 4);
       if (y < lastY - 4) document.body.classList.remove("lp3-header-hidden");
       lastY = y;
@@ -258,226 +313,235 @@ export default function LandingPages() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const levelClass = (index: number) => anatomyWeights[index] >= .75 ? "is-high" : "is-mid";
 
-  return <main className="lp3-page" id="inicio">
-    <dialog ref={contactDialogRef} className="lp3-dialog" aria-label="Solicitar orçamento">
-      <div className="lp3-dialog-inner">
-        <button type="button" className="lp3-dialog-close" aria-label="Fechar formulário" onClick={() => contactDialogRef.current?.close()}>×</button>
-        <HeroLeadForm placement="lp-modal" />
+  return <>
+    <main className="lp3-page" id="inicio">
+      <dialog ref={contactDialogRef} className="lp3-dialog" aria-label={t.form.modalAria}>
+        <div className="lp3-dialog-inner">
+          <button type="button" className="lp3-dialog-close" aria-label={t.form.modalClose} onClick={() => contactDialogRef.current?.close()}>×</button>
+          <HeroLeadForm placement="lp-modal" locale={lang} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} />
+        </div>
+      </dialog>
+
+      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? zoomed.label : t.portfolio.pill} onClose={() => setZoomed(null)}>
+        {zoomed && <div className="lp3-lightbox-inner">
+          <button type="button" className="lp3-dialog-close" aria-label={t.portfolio.close} onClick={() => projectDialogRef.current?.close()}>×</button>
+          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + zoomed.label} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
+          <div className="lp3-lightbox-meta"><div><strong>{zoomed.label}</strong><p>{lang === "en" ? projectDescriptionsEn[zoomed.id] : zoomed.description}</p></div><a href={zoomed.url} target="_blank" rel="noreferrer">{t.portfolio.visit} <Arrow /></a></div>
+        </div>}
+      </dialog>
+
+      <div className="lp3-progress" aria-hidden="true" />
+
+      <header className="lp3-header">
+        <Link className="lp3-brand" href="/" aria-label={t.homeAria}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} priority /></Link>
+        <nav id="lp3-nav" className={menuOpen ? "lp3-nav is-open" : "lp3-nav"} aria-label={t.navAria}>
+          <a href="#portfolio" onClick={closeMenu}>{t.nav.portfolio}</a>
+          <a href="#investimento" onClick={closeMenu}>{t.nav.plans}</a>
+          <a href="#processo" onClick={closeMenu}>{t.nav.method}</a>
+          <a href="#sobre" onClick={closeMenu}>{t.nav.about}</a>
+          <a href="#depoimentos" onClick={closeMenu}>{t.nav.reviews}</a>
+          <a href="#faq" onClick={closeMenu}>{t.nav.faq}</a>
+        </nav>
+        <LangSwitch lang={lang} onChange={changeLang} label={t.langLabel} />
+        <Cta location="header" onOpen={openContactDialog}>{t.cta}</Cta>
+        <button className={menuOpen ? "lp3-menu is-open" : "lp3-menu"} type="button" aria-label={menuOpen ? t.menuClose : t.menuOpen} aria-expanded={menuOpen} aria-controls="lp3-nav" onClick={() => setMenuOpen(v => !v)}><span /><span /></button>
+      </header>
+
+      {/* HERO — fica fixa enquanto o portfólio sobe por cima (efeito cortina) */}
+      <section className="lp3-hero" aria-labelledby="lp3-hero-title">
+        <div className="lp3-hero-grid" aria-hidden="true" />
+        <div className="lp3-hero-glow" aria-hidden="true" />
+        <div className="lp3-towers is-left" aria-hidden="true"><div className="lp3-tower t1" /><div className="lp3-tower t2" /></div>
+        <div className="lp3-towers is-right" aria-hidden="true"><div className="lp3-tower t2" /><div className="lp3-tower t1" /></div>
+        <div className="lp3-hero-content">
+          <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
+          <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">{t.hero.l1}</span> <span className="lp3-line">{t.hero.l2}</span> <span className="lp3-muted">{t.hero.l3}</span></h1>
+          <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>
+          <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
+            <Cta location="hero" onOpen={openContactDialog}>{t.cta}</Cta>
+            <a className="lp3-btn lp3-btn-ghost" href="#portfolio"><span className="lp3-btn-label">{t.hero.secondary}</span><i aria-hidden="true"><Arrow /></i></a>
+          </div>
+        </div>
+      </section>
+
+      <div className="lp3-stack">
+        {/* PORTFÓLIO */}
+        <section className="lp3-section lp3-white lp3-curtain" id="portfolio" aria-labelledby="lp3-portfolio-title">
+          <div className="lp3-wrap lp3-split-head">
+            <div className="lp3-reveal"><Pill light>{t.portfolio.pill}</Pill><h2 id="lp3-portfolio-title">{t.portfolio.title} <span className="lp3-muted">{t.portfolio.muted}</span></h2></div>
+            <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.portfolio.text}</p>
+          </div>
+          <div className="lp3-portfolio lp3-reveal">
+            <Marquee direction="left" duration={56}>{projects.slice(0, 4).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} key={project.id} />)}</Marquee>
+            <Marquee direction="right" duration={60}>{projects.slice(4).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} key={project.id} />)}</Marquee>
+          </div>
+        </section>
+
+        {/* INDICADORES */}
+        <section className="lp3-section lp3-dark" aria-labelledby="lp3-numbers-title">
+          <div className="lp3-wrap">
+            <div className="lp3-center-head lp3-reveal"><Pill>{t.numbers.pill}</Pill><h2 id="lp3-numbers-title">{t.numbers.title} <span className="lp3-muted">{t.numbers.muted}</span></h2></div>
+            <div className="lp3-indicators">{indicators.map((item, index) => <Counter {...item} label={t.numbers.items[index]} key={item.value} />)}</div>
+          </div>
+        </section>
+
+        {/* FAIXA DE DIFERENCIAIS */}
+        <section className="lp3-strip" aria-label={t.stripAria}>
+          <Marquee duration={36}>{t.strip.map(item => <span className="lp3-strip-item" key={item}><Star />{item}</span>)}</Marquee>
+        </section>
+
+        {/* SERVIÇOS */}
+        <section className="lp3-section lp3-ice" id="investimento" aria-labelledby="lp3-plans-title">
+          <div className="lp3-wrap">
+            <div className="lp3-center-head lp3-reveal"><Pill light>{t.plans.pill}</Pill><h2 id="lp3-plans-title">{t.plans.title} <span className="lp3-muted">{t.plans.muted}</span></h2><p>{t.plans.text}</p></div>
+            <div className="lp3-plans">{t.plans.cards.map((plan, index) => {
+              const featured = index === 0;
+              return <article className={featured ? "lp3-plan is-featured lp3-reveal" : "lp3-plan lp3-reveal"} style={{ "--d": index * 90 + "ms" } as CSSProperties} key={index}>
+                {plan.badge && <span className="lp3-plan-badge">{plan.badge}</span>}
+                <h3>{plan.name}</h3>
+                <p className="lp3-plan-desc">{plan.description}</p>
+                <ul>{plan.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
+                <p className="lp3-plan-label">{t.plans.every}</p>
+                <ul className="is-muted">{t.plans.everyItems.map(item => <li key={item}><Check />{item}</li>)}</ul>
+                <p className="lp3-plan-deadline">{plan.deadline}</p>
+                <Cta location={"plan_" + index} onOpen={openContactDialog} variant={featured ? "primary" : "dark"}>{t.cta}</Cta>
+              </article>;
+            })}</div>
+            <p className="lp3-plans-note lp3-reveal">{t.plans.note}</p>
+          </div>
+        </section>
+
+        {/* METODOLOGIA */}
+        <section className="lp3-section lp3-dark" id="processo" aria-labelledby="lp3-method-title">
+          <div className="lp3-wrap">
+            <div className="lp3-split-head">
+              <div className="lp3-reveal"><Pill>{t.method.pill}</Pill><h2 id="lp3-method-title">{t.method.title} <span className="lp3-muted">{t.method.muted}</span></h2></div>
+              <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.method.text}</p>
+            </div>
+            <ol className="lp3-pillars">{t.method.pillars.map(([title, text], index) => <li className="lp3-pillar lp3-reveal" style={{ "--d": index * 80 + "ms" } as CSSProperties} key={index}>
+              <span className="lp3-pillar-n">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={pillarIcons[index]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </li>)}</ol>
+          </div>
+        </section>
+
+        {/* SOBRE */}
+        <section className="lp3-section lp3-white" id="sobre" aria-labelledby="lp3-about-title">
+          <div className="lp3-wrap lp3-about">
+            <div className="lp3-about-photo lp3-reveal">
+              <Image src="/kassio-kennedy/kassio-kennedy-desenvolvimento.jpg" alt={t.about.photoAlt} fill sizes="(max-width: 860px) 92vw, 520px" />
+              <div className="lp3-about-tech">
+                <Marquee duration={30}>{technologies.slice(0, 5).map(([name, icon]) => <span className="lp3-chip" key={name}><Image src={icon} alt="" width={16} height={16} />{name}</span>)}</Marquee>
+                <Marquee direction="right" duration={34}>{technologies.slice(5).map(([name, icon]) => <span className="lp3-chip" key={name}><Image src={icon} alt="" width={16} height={16} />{name}</span>)}</Marquee>
+              </div>
+            </div>
+            <div className="lp3-about-copy lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>
+              <Pill light>{t.about.pill}</Pill>
+              <h2 id="lp3-about-title">Kassio Kennedy</h2>
+              <p className="lp3-about-role">{t.about.role}</p>
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2a}<strong>{t.about.p2b}</strong>{t.about.p2c}<strong>{t.about.p2d}</strong>{t.about.p2e}</p>
+              <p>{t.about.p3}</p>
+              <div className="lp3-about-actions">
+                <Cta location="about" onOpen={openContactDialog} variant="dark">{t.about.cta}</Cta>
+                <a className="lp3-text-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { page_path: window.location.pathname, button_location: "about" })}>{t.about.whatsapp} <Arrow /></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ESTRUTURA DE CONVERSÃO */}
+        <section className="lp3-section lp3-dark" id="estrutura" aria-labelledby="lp3-anatomy-title">
+          <div className="lp3-wrap">
+            <div className="lp3-anatomy-head lp3-reveal"><Pill>{t.anatomy.pill}</Pill><h2 id="lp3-anatomy-title">{t.anatomy.title} <span className="lp3-muted">{t.anatomy.muted}</span></h2><p className="lp3-accent-line">{t.anatomy.accent}</p></div>
+            <div className="lp3-anatomy lp3-reveal">
+              <div className="lp3-anatomy-top"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>{t.anatomy.search}</span><em>{t.anatomy.example}</em></div>
+              <table>
+                <caption className="lp3-sr">{t.anatomy.caption}</caption>
+                <thead><tr>{t.anatomy.cols.map(col => <th scope="col" key={col}>{col}</th>)}</tr></thead>
+                <tbody>{t.anatomy.rows.map(([section, goal, level], index) => <tr key={index}>
+                  <th scope="row">{section}<span className="lp3-bar" aria-hidden="true"><i style={{ "--w": anatomyWeights[index], "--d": 300 + index * 120 + "ms" } as CSSProperties} /></span></th>
+                  <td>{goal}</td>
+                  <td><span className={"lp3-level " + levelClass(index)}>{level}</span></td>
+                </tr>)}</tbody>
+              </table>
+              <div className="lp3-anatomy-foot"><div><small>{t.anatomy.planned}</small><strong>{t.anatomy.plannedValue}</strong></div><div><small>{t.anatomy.next}</small><strong className="is-accent">{t.anatomy.nextValue}</strong></div></div>
+            </div>
+            <div className="lp3-anatomy-cards">
+              {t.anatomy.cards.map(([title, text], index) => <article className="lp3-reveal" style={{ "--d": index * 90 + "ms" } as CSSProperties} key={index}><small>{String(index + 1).padStart(2, "0")}</small><h3>{title}</h3><p>{text}</p></article>)}
+            </div>
+            <div className="lp3-anatomy-close lp3-reveal"><p>{t.anatomy.close1} <span>{t.anatomy.close2}</span></p><Cta location="anatomy" onOpen={openContactDialog}>{t.anatomy.cta}</Cta></div>
+          </div>
+        </section>
+
+        {/* DEPOIMENTOS */}
+        <section className="lp3-section lp3-white" id="depoimentos" aria-labelledby="lp3-reviews-title">
+          <div className="lp3-wrap lp3-split-head">
+            <div className="lp3-reveal"><Pill light>{t.reviews.pill}</Pill><h2 id="lp3-reviews-title">{t.reviews.title} <span className="lp3-muted">{t.reviews.muted}</span></h2></div>
+            <a className="lp3-google-badge lp3-reveal" href={reviewsUrl} target="_blank" rel="noreferrer" style={{ "--d": "120ms" } as CSSProperties}>
+              <span className="lp3-google-g"><Image src="/technologies/google.svg" alt="" width={26} height={26} /></span>
+              <span><b aria-label={t.reviews.stars}>★★★★★</b><small>{t.reviews.badge}</small></span>
+            </a>
+          </div>
+          <div className="lp3-reveal">
+            <Marquee duration={70} className="lp3-reviews">{testimonials.map(item => <article className="lp3-review" key={item.name}>
+              <span className="lp3-stars" aria-label={t.reviews.stars}>★★★★★</span>
+              <p lang="pt-BR">“{item.text}”</p>
+              <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.reviews.source}</small></div></footer>
+            </article>)}</Marquee>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="lp3-section lp3-ice" id="faq" aria-labelledby="lp3-faq-title">
+          <div className="lp3-wrap lp3-faq">
+            <div className="lp3-faq-head lp3-reveal">
+              <Pill light>{t.faq.pill}</Pill>
+              <h2 id="lp3-faq-title">{t.faq.title} <span className="lp3-muted">{t.faq.muted}</span></h2>
+              <p>{t.faq.text}</p>
+              <a className="lp3-btn lp3-shiny lp3-btn-dark" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { page_path: window.location.pathname, button_location: "faq" })}><span className="lp3-btn-label">{t.faq.cta}</span><i aria-hidden="true"><Arrow /></i></a>
+            </div>
+            <div className="lp3-faq-list">{faqList.map(([question, answer], index) => {
+              const open = openFaq === index;
+              return <div className={open ? "lp3-faq-item is-open lp3-reveal" : "lp3-faq-item lp3-reveal"} style={{ "--d": index * 50 + "ms" } as CSSProperties} key={index}>
+                <h3><button type="button" id={"lp3-faq-q" + index} aria-expanded={open} aria-controls={"lp3-faq-a" + index} onClick={() => {
+                  setOpenFaq(open ? null : index);
+                  if (!open) trackEvent("faq_open", { page_path: window.location.pathname, question: lpFaq[index][0] });
+                }}><span>{question}</span><i aria-hidden="true" /></button></h3>
+                <div className="lp3-faq-answer" id={"lp3-faq-a" + index} role="region" aria-labelledby={"lp3-faq-q" + index}><div><p>{answer}</p></div></div>
+              </div>;
+            })}</div>
+          </div>
+        </section>
+
+        {/* ORÇAMENTO */}
+        <section className="lp3-section lp3-white lp3-form-section" id="orcamento" aria-labelledby="lp3-form-title">
+          <div className="lp3-wrap">
+            <div className="lp3-form-card">
+              <div className="lp3-hero-grid" aria-hidden="true" />
+              <div className="lp3-form-copy lp3-reveal">
+                <Pill>{t.form.pill}</Pill>
+                <h2 id="lp3-form-title">{t.form.title} <span className="lp3-muted">{t.form.muted}</span></h2>
+                <p>{t.form.text}</p>
+                <ul>{t.form.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
+              </div>
+              <div className="lp3-form-shell lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}><HeroLeadForm placement="lp-contact" locale={lang} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} /></div>
+            </div>
+          </div>
+        </section>
+
+        <Footer t={t.footer} cta={t.cta} onOpen={openContactDialog} />
       </div>
-    </dialog>
 
-    <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? "Projeto " + zoomed.label : "Projeto"} onClose={() => setZoomed(null)}>
-      {zoomed && <div className="lp3-lightbox-inner">
-        <button type="button" className="lp3-dialog-close" aria-label="Fechar projeto" onClick={() => projectDialogRef.current?.close()}>×</button>
-        <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={"Prévia ampliada do projeto " + zoomed.label} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
-        <div className="lp3-lightbox-meta"><div><strong>{zoomed.label}</strong><p>{zoomed.description}</p></div><a href={zoomed.url} target="_blank" rel="noreferrer">Visitar site <Arrow /></a></div>
-      </div>}
-    </dialog>
-
-    <div className="lp3-progress" aria-hidden="true" />
-
-    <header className="lp3-header">
-      <Link className="lp3-brand" href="/" aria-label="K7 Sites — página inicial"><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} priority /></Link>
-      <nav id="lp3-nav" className={menuOpen ? "lp3-nav is-open" : "lp3-nav"} aria-label="Navegação da página">
-        <a href="#portfolio" onClick={closeMenu}>Projetos</a>
-        <a href="#investimento" onClick={closeMenu}>Investimento</a>
-        <a href="#processo" onClick={closeMenu}>Metodologia</a>
-        <a href="#sobre" onClick={closeMenu}>Sobre</a>
-        <a href="#depoimentos" onClick={closeMenu}>Depoimentos</a>
-        <a href="#faq" onClick={closeMenu}>Dúvidas</a>
-      </nav>
-      <Cta location="header" onOpen={openContactDialog}>Solicitar orçamento</Cta>
-      <button className={menuOpen ? "lp3-menu is-open" : "lp3-menu"} type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="lp3-nav" onClick={() => setMenuOpen(v => !v)}><span /><span /></button>
-    </header>
-
-    {/* HERO — fica fixa enquanto o portfólio sobe por cima (efeito cortina) */}
-    <section className="lp3-hero" aria-labelledby="lp3-hero-title">
-      <div className="lp3-hero-grid" aria-hidden="true" />
-      <div className="lp3-hero-glow" aria-hidden="true" />
-      <div className="lp3-towers is-left" aria-hidden="true"><div className="lp3-tower t1" /><div className="lp3-tower t2" /></div>
-      <div className="lp3-towers is-right" aria-hidden="true"><div className="lp3-tower t2" /><div className="lp3-tower t1" /></div>
-      <div className="lp3-hero-content">
-        <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter /></p>
-        <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">Criação de landing pages</span> <span className="lp3-line">que transformam visitas</span> <span className="lp3-muted">em clientes</span></h1>
-        <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>Páginas rápidas, pensadas para o celular e preparadas para anúncios e para o Google, com contato direto pelo WhatsApp ou formulário. A partir de R$ 399, com entrega em até 48 horas conforme o escopo.</p>
-        <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
-          <Cta location="hero" onOpen={openContactDialog}>Solicitar orçamento</Cta>
-          <a className="lp3-btn lp3-btn-ghost" href="#portfolio">Ver projetos<i aria-hidden="true"><Arrow /></i></a>
-        </div>
-      </div>
-    </section>
-
-    <div className="lp3-stack">
-      {/* PORTFÓLIO */}
-      <section className="lp3-section lp3-white lp3-curtain" id="portfolio" aria-labelledby="lp3-portfolio-title">
-        <div className="lp3-wrap lp3-split-head">
-          <div className="lp3-reveal"><Pill light>Portfólio</Pill><h2 id="lp3-portfolio-title">Projetos que já <span className="lp3-muted">colocamos no ar</span></h2></div>
-          <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>Landing pages e sites reais de diferentes segmentos. Cada um com identidade própria, mas todos com o mesmo objetivo: facilitar o próximo passo do cliente.</p>
-        </div>
-        <div className="lp3-portfolio lp3-reveal">
-          <Marquee direction="left" duration={56}>{projects.slice(0, 4).map(project => <ProjectCard project={project} onZoom={openProject} key={project.id} />)}</Marquee>
-          <Marquee direction="right" duration={60}>{projects.slice(4).map(project => <ProjectCard project={project} onZoom={openProject} key={project.id} />)}</Marquee>
-        </div>
-      </section>
-
-      {/* INDICADORES */}
-      <section className="lp3-section lp3-dark" aria-labelledby="lp3-numbers-title">
-        <div className="lp3-wrap">
-          <div className="lp3-center-head lp3-reveal"><Pill>Resultados</Pill><h2 id="lp3-numbers-title">Experiência que <span className="lp3-muted">sustenta cada entrega</span></h2></div>
-          <div className="lp3-indicators">{indicators.map(item => <Counter {...item} key={item.label} />)}</div>
-        </div>
-      </section>
-
-      {/* FAIXA DE DIFERENCIAIS */}
-      <section className="lp3-strip" aria-label="Diferenciais">
-        <Marquee duration={36}>{differentials.map(item => <span className="lp3-strip-item" key={item}><i aria-hidden="true">✦</i>{item}</span>)}</Marquee>
-      </section>
-
-      {/* INVESTIMENTO */}
-      <section className="lp3-section lp3-ice" id="investimento" aria-labelledby="lp3-plans-title">
-        <div className="lp3-wrap">
-          <div className="lp3-center-head lp3-reveal"><Pill light>Serviços</Pill><h2 id="lp3-plans-title">O formato certo <span className="lp3-muted">para cada momento do seu negócio</span></h2><p>Da landing page ao projeto sob medida. Cada proposta é montada conforme o escopo real, sem pacote engessado, e você recebe tudo explicado antes de começar.</p></div>
-          <div className="lp3-plans">{plans.map((plan, index) => <article className={plan.featured ? "lp3-plan is-featured lp3-reveal" : "lp3-plan lp3-reveal"} style={{ "--d": index * 90 + "ms" } as CSSProperties} key={plan.name}>
-            {plan.badge && <span className="lp3-plan-badge">{plan.badge}</span>}
-            <h3>{plan.name}</h3>
-            <p className="lp3-plan-desc">{plan.description}</p>
-            <p className="lp3-plan-price">{plan.price ? <><small>a partir de</small>{plan.price}</> : <><small>investimento</small>Sob consulta</>}</p>
-            <ul>{plan.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
-            <p className="lp3-plan-label">Em todo projeto</p>
-            <ul className="is-muted">{everyProject.map(item => <li key={item}><Check />{item}</li>)}</ul>
-            <p className="lp3-plan-deadline">{plan.deadline}</p>
-            <Cta location={"plan_" + plan.name} onOpen={openContactDialog} variant={plan.featured ? "primary" : "dark"}>Solicitar orçamento</Cta>
-          </article>)}</div>
-          <p className="lp3-plans-note lp3-reveal">Pagamento padrão: 50% para iniciar e 50% na conclusão.</p>
-        </div>
-      </section>
-
-      {/* METODOLOGIA */}
-      <section className="lp3-section lp3-dark" id="processo" aria-labelledby="lp3-method-title">
-        <div className="lp3-wrap">
-          <div className="lp3-split-head">
-            <div className="lp3-reveal"><Pill>Metodologia</Pill><h2 id="lp3-method-title">Uma página que vende <span className="lp3-muted">nasce de 5 pilares</span></h2></div>
-            <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>Sem esses pilares bem resolvidos, o anúncio leva o visitante até a página e ele vai embora sem chamar.</p>
-          </div>
-          <ol className="lp3-pillars">{pillars.map(([title, text, icon], index) => <li className="lp3-pillar lp3-reveal" style={{ "--d": index * 80 + "ms" } as CSSProperties} key={title}>
-            <span className="lp3-pillar-n">{String(index + 1).padStart(2, "0")}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </li>)}</ol>
-        </div>
-      </section>
-
-      {/* SOBRE */}
-      <section className="lp3-section lp3-white" id="sobre" aria-labelledby="lp3-about-title">
-        <div className="lp3-wrap lp3-about">
-          <div className="lp3-about-photo lp3-reveal">
-            <Image src="/kassio-kennedy/kassio-kennedy-desenvolvimento.jpg" alt="Kassio Kennedy, fundador da K7 Sites, em seu espaço de trabalho" fill sizes="(max-width: 860px) 92vw, 520px" />
-            <div className="lp3-about-tech">
-              <Marquee duration={30}>{technologies.slice(0, 5).map(([name, icon]) => <span className="lp3-chip" key={name}><Image src={icon} alt="" width={16} height={16} />{name}</span>)}</Marquee>
-              <Marquee direction="right" duration={34}>{technologies.slice(5).map(([name, icon]) => <span className="lp3-chip" key={name}><Image src={icon} alt="" width={16} height={16} />{name}</span>)}</Marquee>
-            </div>
-          </div>
-          <div className="lp3-about-copy lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>
-            <Pill light>Quem está por trás</Pill>
-            <h2 id="lp3-about-title">Kassio Kennedy</h2>
-            <p className="lp3-about-role">Fundador da K7 Sites · Engenheiro de Software</p>
-            <p>Crio landing pages e sites que unem estratégia, design e código para fazer pequenos negócios e profissionais serem levados a sério na internet.</p>
-            <p>Formado em <strong>Engenharia de Software</strong> e desenvolvedor web, já entreguei <strong>mais de 200 sites</strong> para mais de 40 nichos diferentes.</p>
-            <p>Você fala direto com quem desenvolve o seu projeto, do briefing à publicação, sem intermediários.</p>
-            <div className="lp3-about-actions">
-              <Cta location="about" onOpen={openContactDialog} variant="dark">Vamos conversar</Cta>
-              <a className="lp3-text-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { page_path: window.location.pathname, button_location: "about" })}>Chamar no WhatsApp <Arrow /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ANATOMIA DA PÁGINA */}
-      <section className="lp3-section lp3-dark" id="estrutura" aria-labelledby="lp3-anatomy-title">
-        <div className="lp3-wrap">
-          <div className="lp3-anatomy-head lp3-reveal"><Pill>Estrutura de conversão</Pill><h2 id="lp3-anatomy-title">E se cada seção da sua página <span className="lp3-muted">tivesse uma função clara?</span></h2><p className="lp3-accent-line">Tem. E é assim que planejamos antes de desenhar.</p></div>
-          <div className="lp3-anatomy lp3-reveal">
-            <div className="lp3-anatomy-top"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>landing page para clínica odontológica</span><em>exemplo</em></div>
-            <table>
-              <caption className="lp3-sr">Exemplo de estrutura de landing page, com o objetivo de cada seção e seu peso na decisão do visitante</caption>
-              <thead><tr><th scope="col">Seção</th><th scope="col">Objetivo</th><th scope="col">Peso na decisão</th></tr></thead>
-              <tbody>{anatomy.map(([section, goal, weight, level], index) => <tr key={section}>
-                <th scope="row">{section}<span className="lp3-bar" aria-hidden="true"><i style={{ "--w": weight, "--d": 300 + index * 120 + "ms" } as CSSProperties} /></span></th>
-                <td>{goal}</td>
-                <td><span className={"lp3-level is-" + (level === "alta" ? "high" : "mid")}>{level}</span></td>
-              </tr>)}</tbody>
-            </table>
-            <div className="lp3-anatomy-foot"><div><small>Seções planejadas</small><strong>5 etapas</strong></div><div><small>Próximo passo</small><strong className="is-accent">WhatsApp ou formulário ↗</strong></div></div>
-          </div>
-          <div className="lp3-anatomy-cards">
-            {[["Ordem de leitura", "Quem chega pelo anúncio precisa entender a oferta antes de rolar a página."], ["Objeções respondidas", "Preço, prazo e confiança aparecem antes de virarem motivo para desistir."], ["Contato sempre visível", "O botão certo no lugar certo, no celular e no computador."]].map(([title, text], index) => <article className="lp3-reveal" style={{ "--d": index * 90 + "ms" } as CSSProperties} key={title}><small>{String(index + 1).padStart(2, "0")}</small><h3>{title}</h3><p>{text}</p></article>)}
-          </div>
-          <div className="lp3-anatomy-close lp3-reveal"><p>Primeiro a estrutura, depois o visual. <span>É essa a diferença entre ter uma página e ter uma página que vende.</span></p><Cta location="anatomy" onOpen={openContactDialog}>Planejar minha página</Cta></div>
-        </div>
-      </section>
-
-      {/* DEPOIMENTOS */}
-      <section className="lp3-section lp3-white" id="depoimentos" aria-labelledby="lp3-reviews-title">
-        <div className="lp3-wrap lp3-split-head">
-          <div className="lp3-reveal"><Pill light>Depoimentos</Pill><h2 id="lp3-reviews-title">Veja o que dizem <span className="lp3-muted">nossos clientes</span></h2></div>
-          <a className="lp3-google-badge lp3-reveal" href={reviewsUrl} target="_blank" rel="noreferrer" style={{ "--d": "120ms" } as CSSProperties}>
-            <span className="lp3-google-g"><Image src="/technologies/google.svg" alt="" width={26} height={26} /></span>
-            <span><b aria-label="5 de 5 estrelas">★★★★★</b><small>Avaliações reais no Google ↗</small></span>
-          </a>
-        </div>
-        <div className="lp3-reveal">
-          <Marquee duration={70} className="lp3-reviews">{testimonials.map(item => <article className="lp3-review" key={item.name}>
-            <span className="lp3-stars" aria-label="5 de 5 estrelas">★★★★★</span>
-            <p>“{item.text}”</p>
-            <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>Avaliação no Google</small></div></footer>
-          </article>)}</Marquee>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="lp3-section lp3-ice" id="faq" aria-labelledby="lp3-faq-title">
-        <div className="lp3-wrap lp3-faq">
-          <div className="lp3-faq-head lp3-reveal">
-            <Pill light>Perguntas frequentes</Pill>
-            <h2 id="lp3-faq-title">Tire suas dúvidas <span className="lp3-muted">antes de começar</span></h2>
-            <p>As perguntas que mais aparecem antes de iniciar uma landing page. Não encontrou a sua?</p>
-            <a className="lp3-btn lp3-btn-dark" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { page_path: window.location.pathname, button_location: "faq" })}>Falar com a K7<i aria-hidden="true"><Arrow /></i></a>
-          </div>
-          <div className="lp3-faq-list">{lpFaq.map(([question, answer], index) => {
-            const open = openFaq === index;
-            return <div className={open ? "lp3-faq-item is-open lp3-reveal" : "lp3-faq-item lp3-reveal"} style={{ "--d": index * 50 + "ms" } as CSSProperties} key={question}>
-              <h3><button type="button" id={"lp3-faq-q" + index} aria-expanded={open} aria-controls={"lp3-faq-a" + index} onClick={() => {
-                setOpenFaq(open ? null : index);
-                if (!open) trackEvent("faq_open", { page_path: window.location.pathname, question });
-              }}><span>{question}</span><i aria-hidden="true" /></button></h3>
-              <div className="lp3-faq-answer" id={"lp3-faq-a" + index} role="region" aria-labelledby={"lp3-faq-q" + index}><div><p>{answer}</p></div></div>
-            </div>;
-          })}</div>
-        </div>
-      </section>
-
-      {/* ORÇAMENTO */}
-      <section className="lp3-section lp3-white lp3-form-section" id="orcamento" aria-labelledby="lp3-form-title">
-        <div className="lp3-wrap">
-          <div className="lp3-form-card">
-            <div className="lp3-hero-grid" aria-hidden="true" />
-            <div className="lp3-form-copy lp3-reveal">
-              <Pill>Orçamento personalizado</Pill>
-              <h2 id="lp3-form-title">Vamos tirar sua landing page <span className="lp3-muted">do papel?</span></h2>
-              <p>Conte em poucos passos o que você precisa. Retornamos com uma orientação clara sobre o melhor formato, o prazo e o investimento para o seu projeto.</p>
-              <ul><li><Check />Projetos a partir de R$ 399</li><li><Check />Atendimento 100% online para todo o Brasil</li><li><Check />Contato direto com quem desenvolve</li></ul>
-            </div>
-            <div className="lp3-form-shell lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}><HeroLeadForm placement="lp-contact" copy={{ kicker: "SOLICITAR ORÇAMENTO", title: "Conte sobre o seu projeto", description: "", submitLabel: "Quero meu orçamento" }} /></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <button type="button" className="lp3-mobile-cta" onClick={() => {
-      trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "mobile_fixed", link_text: "Solicitar orçamento" });
-      openContactDialog();
-    }}>Solicitar orçamento <Arrow /></button>
-  </main>;
+      <button type="button" className="lp3-mobile-cta" onClick={() => {
+        trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "mobile_fixed", link_text: t.mobileCta });
+        openContactDialog();
+      }}>{t.mobileCta} <Arrow /></button>
+      <WhatsappWidget t={t.whats} lift={pastHero} />
+    </main>
+  </>;
 }

@@ -21,7 +21,9 @@ export function LegalFooter() {
     return () => { observer.disconnect(); window.removeEventListener("resize", update); };
   }, [pathname]);
 
-  if (pathname?.replace(/\/$/, "") === "/mensagem-recebida-com-sucesso") return null;
+  // A página de landing pages tem rodapé próprio (bilíngue), renderizado na rota.
+  const path = pathname?.replace(/\/$/, "");
+  if (path === "/mensagem-recebida-com-sucesso" || path === "/criacao-de-landing-pages") return null;
 
   return (
     <footer ref={footerRef} className="k7-legal-footer" data-reveal={reveal ? "on" : undefined} aria-label="Rodapé da K7 Sites">
