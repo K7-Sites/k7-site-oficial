@@ -344,7 +344,7 @@
 .lp3-wa-card{max-height:calc(100dvh - 120px);overflow:auto;border-radius:26px;background:#fff;color:var(--k7-black);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .lp3-wa-card header{padding:16px 16px 16px 18px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0b1733,var(--k7-black));color:#fff}
 .lp3-wa-avatar{position:relative;width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:#0f1a33}
-.lp3-wa-avatar img{width:34px;height:auto}
+.lp3-wa-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .lp3-wa-avatar i{position:absolute;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--k7-black);border-radius:50%;background:#25d366}
 .lp3-wa-card header strong{display:block;font-family:var(--font-sora),sans-serif;font-size:15px}
 .lp3-wa-card header small{display:block;margin-top:2px;color:var(--k7-gray);font-size:12px}
@@ -359,7 +359,11 @@
 .lp3-wa-field input:focus{outline:none;border-color:var(--k7-blue);box-shadow:0 0 0 3px rgba(21,101,255,.15)}
 .lp3-wa-phone{display:flex;gap:10px}
 .lp3-wa-country{height:50px;padding:0 12px;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1px solid #e3e7ee;border-radius:14px;background:var(--k7-ice);color:var(--k7-graphite);font-size:14px;font-weight:700}
-.lp3-wa-country svg{width:24px;height:17px;border-radius:3px}
+.lp3-wa-country{position:relative;cursor:pointer;padding-right:30px}
+.lp3-wa-country::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);pointer-events:none}
+.lp3-wa-country select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.lp3-wa-country:focus-within{outline:2px solid var(--k7-blue);outline-offset:2px}
+.lp3-wa-dial{white-space:nowrap}
 .lp3-wa-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lp3-wa-consent{display:flex;align-items:flex-start;gap:10px;color:#5c626b;font-size:12px;line-height:1.5}
 .lp3-wa-consent input{width:16px;height:16px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--k7-blue)}

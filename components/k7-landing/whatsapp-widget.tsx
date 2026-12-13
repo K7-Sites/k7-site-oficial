@@ -6,20 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { formatPhone } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import { captureLeadAttribution, readLeadAttribution } from "@/lib/lead-attribution";
-import type { Dict } from "./i18n";
-
-const WHATSAPP_NUMBER = "5511992108602";
-
-function BrazilFlag() {
-  return <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#009c3b" /><path d="M14 3 25 10 14 17 3 10Z" fill="#ffdf00" /><circle cx="14" cy="10" r="4.3" fill="#002776" /></svg>;
-}
+import { isValidLeadPhone, phoneCountries } from "@/lib/phone-countries";
+import type { Dict, Lang } from "./i18n";
 
 /**
  * Botão flutuante do WhatsApp com "notificação" e mini-chat.
- * Registra o lead no CRM (mesma rota dos formulários da página) e,
- * em seguida, abre a conversa no WhatsApp oficial já com o nome preenchido.
+ * Registra o lead no CRM (mesma rota dos formulários da página) e leva à página de obrigado.
+ * O telefone aceita outros países (ex.: Austrália) pelo seletor de DDI.
  */
-export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: boolean; pagePath: string }) {
+export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; lift: boolean; pagePath: string; lang: Lang }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const submissionId = useRef<string | null>(null);
   const [seen, setSeen] = useState(false);
@@ -27,6 +22,7 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
   const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("BR");
   const [consent, setConsent] = useState(false);
 
   useEffect(() => { captureLeadAttribution(); }, []);
@@ -39,8 +35,11 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
     return () => dialog.removeEventListener("click", onBackdrop);
   }, []);
 
-  const phoneDigits = phone.replace(/\D/g, "");
-  const valid = name.trim().length >= 2 && /^[1-9][0-9]{9,10}$/.test(phoneDigits) && consent;
+  const dial = phoneCountries.find(item => item.iso === country)?.dial ?? "55";
+  const isBrazil = country === "BR";
+  // Brasil segue a máscara nacional já aceita pelo CRM; outros países vão como +DDI número.
+  const fullPhone = isBrazil ? phone : "+" + dial + " " + phone.replace(/\D/g, "");
+  const valid = name.trim().length >= 2 && isValidLeadPhone(fullPhone) && consent;
 
   const open = () => {
     setSeen(true);
@@ -53,7 +52,7 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
     event.preventDefault();
     if (pending) return;
     const form = event.currentTarget;
-    if (!/^[1-9][0-9]{9,10}$/.test(phoneDigits)) { setError(t.errorPhone); return; }
+    if (!isValidLeadPhone(fullPhone)) { setError(t.errorPhone); return; }
     if (!consent) { setError(t.errorConsent); return; }
     if (!form.reportValidity()) return;
     setPending(true);
@@ -66,13 +65,13 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
-          phone,
+          phone: fullPhone,
           service: "outros",
           service_id: null,
           website: values.get("website"),
           submission_id: submissionId.current,
           project_type: "WhatsApp flutuante",
-          project_message: "Lead do botão flutuante de WhatsApp da página " + pagePath + ".",
+          project_message: "Lead do botão flutuante de WhatsApp da página " + pagePath + ". Telefone: " + fullPhone + (isBrazil ? "" : " (" + country + ")") + ".",
           ...readLeadAttribution(),
         }),
       });
@@ -82,8 +81,7 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
       }
       trackEvent("form_contato_enviado", { page_path: window.location.pathname, form_placement: "lp-whatsapp-float" });
       submissionId.current = null;
-      const text = t.message.replace("{name}", name.trim());
-      window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`);
+      window.location.assign("/mensagem-recebida-com-sucesso?origem=" + encodeURIComponent(window.location.pathname));
     } catch (caught) {
       setError(caught instanceof Error && caught.message !== "Failed to fetch" ? caught.message : t.errorGeneric);
       setPending(false);
@@ -99,7 +97,7 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
     <dialog ref={dialogRef} className="lp3-wa-dialog" aria-labelledby="lp3-wa-title">
       <div className="lp3-wa-card">
         <header>
-          <span className="lp3-wa-avatar"><Image src="/k7-preloader-logo.png" alt="" width={40} height={41} /><i aria-hidden="true" /></span>
+          <span className="lp3-wa-avatar"><Image src="/kassio-kennedy/kassio-perfil-whatsapp.webp" alt={t.avatarAlt} width={48} height={48} /><i aria-hidden="true" /></span>
           <div><strong id="lp3-wa-title">{t.title}</strong><small><b>{t.status}</b> · {t.statusNote}</small></div>
           <button type="button" className="lp3-wa-close" onClick={() => dialogRef.current?.close()} aria-label={t.close}>×</button>
         </header>
@@ -110,10 +108,16 @@ export function WhatsappWidget({ t, lift, pagePath }: { t: Dict["whats"]; lift: 
             <input name="name" type="text" required minLength={2} maxLength={255} autoComplete="name" placeholder={t.name} value={name} onChange={e => setName(e.currentTarget.value)} />
           </label>
           <div className="lp3-wa-phone">
-            <span className="lp3-wa-country" title={t.country}><BrazilFlag /><span aria-hidden="true">+55</span><span className="lp3-sr">{t.country}</span></span>
+            <label className="lp3-wa-country">
+              <span className="lp3-sr">{t.country}</span>
+              <select name="country" value={country} onChange={e => { setCountry(e.currentTarget.value); setPhone(""); setError(""); }}>
+                {phoneCountries.map(item => <option key={item.iso} value={item.iso}>{item.iso} +{item.dial} · {lang === "en" ? item.en : item.pt}</option>)}
+              </select>
+              <span className="lp3-wa-dial" aria-hidden="true">{country} +{dial}</span>
+            </label>
             <label className="lp3-wa-field">
-              <span className="lp3-sr">{t.phoneLabel}</span>
-              <input name="phone" type="tel" required inputMode="tel" autoComplete="tel-national" placeholder={t.phone} maxLength={15} value={phone} onChange={e => setPhone(formatPhone(e.currentTarget.value))} />
+              <span className="lp3-sr">{isBrazil ? t.phoneLabel : t.phoneIntl}</span>
+              <input name="phone" type="tel" required inputMode="tel" autoComplete="tel-national" placeholder={isBrazil ? t.phone : t.phoneIntl} maxLength={isBrazil ? 15 : 18} value={phone} onChange={e => setPhone(isBrazil ? formatPhone(e.currentTarget.value) : e.currentTarget.value.replace(/[^\d ]/g, ""))} />
             </label>
           </div>
           <div className="lp3-wa-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

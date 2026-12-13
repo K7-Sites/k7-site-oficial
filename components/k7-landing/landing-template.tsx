@@ -563,7 +563,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "mobile_fixed", link_text: t.mobileCta });
         openContactDialog();
       }}>{t.mobileCta} <Arrow /></button>
-      <WhatsappWidget t={t.whats} lift={pastHero} pagePath={pagePath} />
+      <WhatsappWidget t={t.whats} lift={pastHero} pagePath={pagePath} lang={lang} />
     </main>
   </>;
 }

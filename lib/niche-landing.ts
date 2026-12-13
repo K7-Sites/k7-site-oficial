@@ -83,7 +83,6 @@ function buildDict(lang: Lang, kind: Kind, text: NicheText): Dict {
     d.form.title = site ? "Vamos criar o site" : "Vamos criar a landing page";
     d.form.muted = `do seu negócio de ${text.singular}?`;
     d.form.items = [site ? "Sites a partir de R$ 699" : "Landing pages a partir de R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = `Olá! Sou {name} e vim pela página de ${site ? "sites" : "landing pages"} para ${text.name} da K7 Sites. Gostaria de um orçamento.`;
     d.footer.tagline = `${capitalize(site ? "sites" : "landing pages")} para ${text.name}, rápidos, bonitos e feitos para gerar contatos. Atendimento 100% online para todo o Brasil.`;
   } else {
     d.hero.srNiches = `${site ? "Websites" : "Landing pages"} for ${text.name}: ${text.services.join(", ")}`;
@@ -100,7 +99,6 @@ function buildDict(lang: Lang, kind: Kind, text: NicheText): Dict {
     d.form.title = site ? "Shall we build the website" : "Shall we build the landing page";
     d.form.muted = `for your ${text.singular} business?`;
     d.form.items = [site ? "Websites starting at R$ 699" : "Landing pages starting at R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = `Hi! I'm {name} and I came from the K7 Sites page about ${site ? "websites" : "landing pages"} for ${text.name}. I'd like a quote.`;
     d.footer.tagline = `${site ? "Websites" : "Landing pages"} for ${text.name}: fast, beautiful and built to generate leads. 100% online service across Brazil.`;
   }
   return d;
