@@ -46,6 +46,21 @@ export type TumbleDeckShowcaseProps = {
   heightFraction?: number;
   className?: string;
   ariaLabel?: string;
+  labels?: Partial<TumbleDeckLabels>;
+};
+
+export type TumbleDeckLabels = {
+  button: string;
+  hintIdle: string;
+  hintActive: string;
+  item: string;
+};
+
+const defaultLabels: TumbleDeckLabels = {
+  button: "Próximo mockup. Clique, arraste, role ou use as setas para folhear.",
+  hintIdle: "Clique ou arraste para folhear",
+  hintActive: "Role, arraste ou use as setas · Esc libera a página",
+  item: "Mockup",
 };
 
 // #region pose
@@ -99,7 +114,9 @@ export function TumbleDeckShowcase({
   heightFraction = 0.42,
   className,
   ariaLabel = "Mockups de sites",
+  labels,
 }: TumbleDeckShowcaseProps) {
+  const l = { ...defaultLabels, ...labels };
   const rootRef = React.useRef<HTMLDivElement>(null);
   const sceneRef = React.useRef<HTMLDivElement>(null);
   const cardRefs = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -318,7 +335,7 @@ export function TumbleDeckShowcase({
     <div
       ref={rootRef}
       role="button"
-      aria-label="Próximo mockup. Clique, arraste, role ou use as setas para folhear."
+      aria-label={l.button}
       tabIndex={0}
       onKeyDown={onKey}
       onFocus={() => engage(true)}
@@ -355,10 +372,10 @@ export function TumbleDeckShowcase({
       </div>
     </div>
       <p className="td-hint" aria-hidden="true">
-        {engaged ? "Role, arraste ou use as setas · Esc libera a página" : "Clique ou arraste para folhear"}
+        {engaged ? l.hintActive : l.hintIdle}
       </p>
       <span className="sr-only" aria-live="polite">
-        {`Mockup ${current + 1} de ${n}${cards[current]?.alt ? `: ${cards[current].alt}` : ""}.`}
+        {`${l.item} ${current + 1} / ${n}${cards[current]?.alt ? `: ${cards[current].alt}` : ""}.`}
       </span>
     </div>
   );

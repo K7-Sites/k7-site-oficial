@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import CriacaoDeSitesNaZonaNorte from "./criacao-de-sites-na-zona-norte";
+import { LandingTemplate } from "@/components/k7-landing/landing-template";
+import "@/components/k7-landing/landing-template.css";
+import { zonaNorteContent, zonaNorteFaq } from "./content";
 
 const canonical = "https://www.k7sites.com.br/criacao-de-sites-na-zona-norte";
 const home = "https://www.k7sites.com.br/";
@@ -47,48 +49,7 @@ export const metadata: Metadata = {
   },
 };
 
-const faq = [
-  {
-    question: "Quanto custa criar um site na Zona Norte de São Paulo?",
-    answer:
-      "O investimento depende do tipo de página, da quantidade de conteúdo, das funcionalidades e das integrações necessárias. A K7 Sites apresenta uma proposta personalizada após entender o seu projeto.",
-  },
-  {
-    question: "A K7 Sites atende empresas de Santana, Tucuruvi e Jaçanã?",
-    answer:
-      "Sim. Atendemos online empresas e profissionais de Santana, Tucuruvi, Jaçanã e de outros bairros da Zona Norte de São Paulo, além de clientes de outras regiões do Brasil.",
-  },
-  {
-    question: "Meu site vai aparecer no Google?",
-    answer:
-      "O projeto é desenvolvido com boas práticas de SEO técnico, como estrutura semântica, títulos e conteúdo relevante, para facilitar a indexação. A posição nos resultados depende também da concorrência, da autoridade do domínio e da evolução do conteúdo; não há garantia de primeira posição.",
-  },
-  {
-    question: "Qual é a diferença entre site institucional e landing page?",
-    answer:
-      "O site institucional apresenta a empresa, seus serviços e diferentes informações em uma estrutura mais ampla. A landing page concentra o conteúdo em uma oferta ou objetivo específico, como solicitar um orçamento.",
-  },
-  {
-    question: "Preciso comparecer presencialmente para contratar?",
-    answer:
-      "Não. O atendimento da K7 Sites é 100% online. O briefing, a apresentação da proposta, o acompanhamento e as aprovações podem ser feitos a distância.",
-  },
-  {
-    question: "O site pode ter botão de WhatsApp e formulário de contato?",
-    answer:
-      "Sim. Podemos incluir botões de WhatsApp, formulários e chamadas para ação de acordo com as necessidades e o escopo aprovado para o projeto.",
-  },
-  {
-    question: "Em quanto tempo o site fica pronto?",
-    answer:
-      "O prazo é definido na proposta conforme o escopo, a aprovação do layout e o envio dos materiais necessários. Projetos mais simples podem ter entrega ágil, mas o prazo não é igual para todos os trabalhos.",
-  },
-  {
-    question: "Vocês também gerenciam campanhas de Google Ads?",
-    answer:
-      "A K7 Sites desenvolve sites e landing pages que podem receber visitantes de anúncios, mas não realiza a gestão das campanhas de mídia paga.",
-  },
-];
+const faq = zonaNorteFaq.map(([question, answer]) => ({ question, answer }));
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -157,7 +118,7 @@ export default function CriacaoDeSitesZonaNortePage() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <CriacaoDeSitesNaZonaNorte faq={faq} />
+      <LandingTemplate content={zonaNorteContent} />
     </>
   );
 }

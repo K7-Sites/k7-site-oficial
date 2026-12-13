@@ -2,6 +2,10 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { pages as nichePages } from "@/lib/niche-pages";
+
+// A home e as páginas no layout de landing page (components/k7-landing) têm rodapé próprio, bilíngue.
+const ownFooterPaths = new Set(["", "/mensagem-recebida-com-sucesso", "/criacao-de-landing-pages", "/criacao-de-sites-na-zona-norte", ...nichePages.map(([slug]) => "/" + slug)]);
 
 export function LegalFooter() {
   const pathname = usePathname();
@@ -21,7 +25,8 @@ export function LegalFooter() {
     return () => { observer.disconnect(); window.removeEventListener("resize", update); };
   }, [pathname]);
 
-  if (pathname?.replace(/\/$/, "") === "/mensagem-recebida-com-sucesso") return null;
+  const path = pathname?.replace(/\/$/, "");
+  if (path !== undefined && ownFooterPaths.has(path)) return null;
 
   return (
     <footer ref={footerRef} className="k7-legal-footer" data-reveal={reveal ? "on" : undefined} aria-label="Rodapé da K7 Sites">
