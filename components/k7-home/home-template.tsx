@@ -2,17 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import {
   Arrow, Check, Counter, Cta, Footer, LangSwitch, Marquee, NicheTypewriter, Pill, ProjectCard, Star,
-  indicators, pillarIcons, projects, reviewsUrl, technologies, testimonials, useLp3Page, whatsappBase,
+  indicators, pillarIcons, projects, reviewsUrl, ReviewsSlider, technologies, useLp3Page, whatsappBase,
   type Project,
 } from "@/components/k7-landing/landing-template";
 import { WhatsappWidget } from "@/components/k7-landing/whatsapp-widget";
 import { trackEvent } from "@/lib/analytics";
-import { homeDict, homeFaq } from "./home-content";
+import { homeDict, homeFaq, type HomeService } from "./home-content";
+import { LandingArt, SiteArt, StoreArt, SystemArt } from "./service-art";
+
+const serviceArt: Record<HomeService["id"], ReactNode> = { landing: <LandingArt />, site: <SiteArt />, store: <StoreArt />, system: <SystemArt /> };
 
 const whatsappText = {
   pt: "Olá! Vim pelo site da K7 Sites e gostaria de pedir um orçamento.",
@@ -113,11 +116,7 @@ export function HomeTemplate() {
             </a>
           </div>
           <div className="lp3-reveal">
-            <Marquee duration={70} className="lp3-reviews">{testimonials.map(item => <article className="lp3-review" key={item.name}>
-              <span className="lp3-stars" aria-label={t.reviews.stars}>★★★★★</span>
-              <p lang="pt-BR">“{item.text}”</p>
-              <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.reviews.source}</small></div></footer>
-            </article>)}</Marquee>
+            <ReviewsSlider t={t.reviews} />
           </div>
         </section>
 
@@ -137,25 +136,24 @@ export function HomeTemplate() {
         <section className="lp3-section lp3-ice" id="servicos" aria-labelledby="k7h-services-title">
           <div className="lp3-wrap">
             <div className="lp3-center-head lp3-reveal"><Pill light>{h.services.pill}</Pill><h2 id="k7h-services-title">{h.services.title} <span className="lp3-muted">{h.services.muted}</span></h2><p>{h.services.text}</p></div>
-            <div className="k7h-services">{h.services.cards.map((card, index) => {
+            <div className="k7h-services">{h.services.cards.map(card => {
               const featured = card.id === "system";
-              return <article className={"k7h-service lp3-reveal" + (featured ? " is-featured" : "")} style={{ "--d": index * 90 + "ms" } as CSSProperties} key={card.id}>
-                <div className="k7h-service-media"><Image src={card.image} alt={card.imageAlt} fill sizes="(max-width: 620px) 92vw, (max-width: 1040px) 46vw, 300px" />{card.badge && <span className="lp3-plan-badge">{card.badge}</span>}</div>
+              return <article className={"k7h-service" + (featured ? " is-featured" : "")} key={card.id}>
+                <div className="k7h-service-media">{serviceArt[card.id]}{card.badge && <span className="lp3-plan-badge">{card.badge}</span>}</div>
                 <div className="k7h-service-body">
                   <small>{card.tag}</small>
                   <h3>{card.name}</h3>
                   <p>{card.description}</p>
                   <ul>{card.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
                   <p className="k7h-service-price">{card.price}</p>
-                  <button type="button" className={"lp3-btn k7h-service-cta " + (featured ? "lp3-btn-primary" : "lp3-btn-dark")} aria-label={t.cta + ": " + card.name} onClick={() => {
-                    trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "service_" + card.id, link_text: t.cta });
+                  <button type="button" className={"lp3-btn k7h-service-cta " + (featured ? "lp3-btn-primary" : "lp3-btn-dark")} aria-label={h.services.cta + ": " + card.name} onClick={() => {
+                    trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "service_" + card.id, link_text: h.services.cta });
                     openContactDialog();
-                  }}><span className="lp3-btn-label">{t.cta}</span><i aria-hidden="true"><Arrow /></i></button>
+                  }}><span className="lp3-btn-label">{h.services.cta}</span><i aria-hidden="true"><Arrow /></i></button>
                   {card.href && <Link className="lp3-text-link k7h-service-more" href={card.href}>{h.services.more} <Arrow /></Link>}
                 </div>
               </article>;
             })}</div>
-            <p className="k7h-swipe-hint" aria-hidden="true">{h.services.swipe}</p>
             <div className="k7h-extras lp3-reveal"><p>{h.services.extrasTitle}</p><ul>{h.services.extras.map(item => <li key={item}><Star />{item}</li>)}</ul></div>
             <p className="lp3-plans-note lp3-reveal">{t.plans.note}</p>
           </div>

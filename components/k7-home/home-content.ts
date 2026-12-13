@@ -16,8 +16,6 @@ export type HomeService = {
   description: string;
   items: string[];
   price: string;
-  image: string;
-  imageAlt: string;
   href?: string;
   badge?: string;
 };
@@ -27,7 +25,7 @@ export type HomeNiche = { key: string; title: string; text: string; image: strin
 type HomeExtra = {
   nav: { services: string; niches: string; portfolio: string; method: string; about: string; faq: string };
   services: {
-    pill: string; title: string; muted: string; text: string; more: string; swipe: string; extrasTitle: string; extras: string[];
+    pill: string; title: string; muted: string; text: string; more: string; cta: string; extrasTitle: string; extras: string[];
     cards: HomeService[];
   };
   niches: {
@@ -39,13 +37,6 @@ type HomeExtra = {
 };
 
 export type HomeDict = Dict & { home: HomeExtra };
-
-const serviceImages = {
-  landing: "/servicos/landing-pages.webp",
-  site: "/servicos/sites-institucionais.webp",
-  store: "/projetos-k7/loja-informatica.webp",
-  system: "/servicos/sistemas-sob-medida.webp",
-};
 
 /** Um card por nicho: link principal para o site e secundário para a landing page do nicho. */
 function nicheItems(lang: Lang): HomeNiche[] {
@@ -128,14 +119,14 @@ function buildPt(): HomeDict {
         muted: "para vender na internet",
         text: "Da primeira página ao sistema que organiza a operação. Cada proposta é montada conforme o escopo real e explicada antes de começar.",
         more: "Conhecer o serviço",
-        swipe: "Deslize para ver todos os serviços →",
+        cta: "Pedir orçamento",
         extrasTitle: "Também cuidamos de",
         extras: ["SEO e posicionamento no Google", "Hospedagem com SSL e backups", "Manutenção mensal", "Sites one page"],
         cards: [
-          { id: "landing", name: "Landing page", tag: "Anúncios e campanhas", description: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em Google Ads e Meta Ads.", items: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pode ficar pronta em até 48h"], price: "A partir de R$ 399", image: serviceImages.landing, imageAlt: "Pessoa navegando em uma landing page no notebook", href: "/criacao-de-landing-pages" },
-          { id: "site", name: "Site institucional", tag: "Presença e autoridade", description: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você, com páginas pensadas para o Google.", items: ["Páginas de serviços, sobre e contato", "Estrutura de SEO", "Pronto para crescer com novas páginas"], price: "A partir de R$ 699", image: serviceImages.site, imageAlt: "Site institucional aberto em um notebook sobre a mesa de trabalho" },
-          { id: "store", name: "Loja virtual", tag: "Vendas on-line", description: "Catálogo de produtos organizado, com busca, ofertas em destaque e um caminho simples até a compra ou o atendimento.", items: ["Catálogo e busca de produtos", "Banners de oferta e categorias", "Atendimento integrado ao WhatsApp"], price: "Orçamento após avaliação", image: serviceImages.store, imageAlt: "Site de vendas de uma loja de informática desenvolvido pela K7 Sites" },
-          { id: "system", name: "Sistemas sob medida", tag: "Gestão e automação", badge: "Diferencial K7", description: "Pare de controlar o negócio em planilhas e mensagens soltas. Sistemas web do jeito que a sua operação funciona.", items: ["CRM, agendamentos e painéis", "Login, permissões e acesso de qualquer lugar", "Integração com o seu site"], price: "Orçamento após avaliação", image: serviceImages.system, imageAlt: "Notebook exibindo um painel de sistema com gráficos" },
+          { id: "landing", name: "Landing page", tag: "Anúncios e campanhas", description: "Uma página com um único objetivo: transformar o visitante em pedido de orçamento. Ideal para quem investe em Google Ads e Meta Ads.", items: ["Estrutura focada em conversão", "Formulário e WhatsApp integrados", "Pode ficar pronta em até 48h"], price: "A partir de R$ 399", href: "/criacao-de-landing-pages" },
+          { id: "site", name: "Site institucional", tag: "Presença e autoridade", description: "Seu negócio completo na internet: quem você é, o que faz e por que escolher você, com páginas pensadas para o Google.", items: ["Páginas de serviços, sobre e contato", "Estrutura de SEO", "Pronto para crescer com novas páginas"], price: "A partir de R$ 699" },
+          { id: "store", name: "Loja virtual", tag: "Vendas on-line", description: "Catálogo de produtos organizado, com busca, ofertas em destaque e um caminho simples até a compra ou o atendimento.", items: ["Catálogo e busca de produtos", "Banners de oferta e categorias", "Atendimento integrado ao WhatsApp"], price: "Orçamento após avaliação" },
+          { id: "system", name: "Sistemas sob medida", tag: "Gestão e automação", badge: "Diferencial K7", description: "Pare de controlar o negócio em planilhas e mensagens soltas. Sistemas web do jeito que a sua operação funciona.", items: ["CRM, agendamentos e painéis", "Login, permissões e acesso de qualquer lugar", "Integração com o seu site"], price: "Orçamento após avaliação" },
         ],
       },
       niches: {
@@ -212,14 +203,14 @@ function buildEn(): HomeDict {
         muted: "to sell online",
         text: "From the first page to the system that runs your operation. Every proposal is built on the real scope and explained before we start.",
         more: "Learn more",
-        swipe: "Swipe to see all services →",
+        cta: "Get a quote",
         extrasTitle: "We also handle",
         extras: ["SEO and Google ranking", "Hosting with SSL and backups", "Monthly maintenance", "One-page websites"],
         cards: [
-          { id: "landing", name: "Landing page", tag: "Ads and campaigns", description: "One page with a single goal: turning visitors into quote requests. Ideal if you invest in Google Ads and Meta Ads.", items: ["Conversion-focused structure", "Form and WhatsApp built in", "Can be ready in up to 48h"], price: "From R$ 399", image: serviceImages.landing, imageAlt: "Person browsing a landing page on a laptop", href: "/criacao-de-landing-pages" },
-          { id: "site", name: "Business website", tag: "Presence and authority", description: "Your whole business online: who you are, what you do and why choose you, with pages planned for Google.", items: ["Services, about and contact pages", "SEO structure", "Ready to grow with new pages"], price: "From R$ 699", image: serviceImages.site, imageAlt: "Business website open on a laptop on a desk" },
-          { id: "store", name: "Online store", tag: "Online sales", description: "An organized product catalog, with search, featured offers and a simple path to purchase or customer service.", items: ["Product catalog and search", "Offer banners and categories", "WhatsApp customer service built in"], price: "Quote after assessment", image: serviceImages.store, imageAlt: "Sales website for a computer store built by K7 Sites" },
-          { id: "system", name: "Custom systems", tag: "Management and automation", badge: "K7 edge", description: "Stop running your business on spreadsheets and scattered messages. Web systems built the way your operation works.", items: ["CRM, scheduling and dashboards", "Login, permissions and access from anywhere", "Integration with your website"], price: "Quote after assessment", image: serviceImages.system, imageAlt: "Laptop showing a system dashboard with charts" },
+          { id: "landing", name: "Landing page", tag: "Ads and campaigns", description: "One page with a single goal: turning visitors into quote requests. Ideal if you invest in Google Ads and Meta Ads.", items: ["Conversion-focused structure", "Form and WhatsApp built in", "Can be ready in up to 48h"], price: "From R$ 399", href: "/criacao-de-landing-pages" },
+          { id: "site", name: "Business website", tag: "Presence and authority", description: "Your whole business online: who you are, what you do and why choose you, with pages planned for Google.", items: ["Services, about and contact pages", "SEO structure", "Ready to grow with new pages"], price: "From R$ 699" },
+          { id: "store", name: "Online store", tag: "Online sales", description: "An organized product catalog, with search, featured offers and a simple path to purchase or customer service.", items: ["Product catalog and search", "Offer banners and categories", "WhatsApp customer service built in"], price: "Quote after assessment" },
+          { id: "system", name: "Custom systems", tag: "Management and automation", badge: "K7 edge", description: "Stop running your business on spreadsheets and scattered messages. Web systems built the way your operation works.", items: ["CRM, scheduling and dashboards", "Login, permissions and access from anywhere", "Integration with your website"], price: "Quote after assessment" },
         ],
       },
       niches: {
