@@ -147,11 +147,15 @@ export function HomeTemplate() {
                   <p>{card.description}</p>
                   <ul>{card.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
                   <p className="k7h-service-price">{card.price}</p>
-                  <Cta location={"service_" + card.id} onOpen={openContactDialog} variant={featured ? "primary" : "dark"}>{t.cta}</Cta>
+                  <button type="button" className={"lp3-btn k7h-service-cta " + (featured ? "lp3-btn-primary" : "lp3-btn-dark")} aria-label={t.cta + ": " + card.name} onClick={() => {
+                    trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "service_" + card.id, link_text: t.cta });
+                    openContactDialog();
+                  }}><span className="lp3-btn-label">{t.cta}</span><i aria-hidden="true"><Arrow /></i></button>
                   {card.href && <Link className="lp3-text-link k7h-service-more" href={card.href}>{h.services.more} <Arrow /></Link>}
                 </div>
               </article>;
             })}</div>
+            <p className="k7h-swipe-hint" aria-hidden="true">{h.services.swipe}</p>
             <div className="k7h-extras lp3-reveal"><p>{h.services.extrasTitle}</p><ul>{h.services.extras.map(item => <li key={item}><Star />{item}</li>)}</ul></div>
             <p className="lp3-plans-note lp3-reveal">{t.plans.note}</p>
           </div>
@@ -176,16 +180,15 @@ export function HomeTemplate() {
                   </div>
                 </div>
               </li>)}
-              <li className="k7h-niche is-local lp3-reveal" style={{ "--d": "240ms" } as CSSProperties}>
+              <li className="k7h-niche is-other lp3-reveal" style={{ "--d": "240ms" } as CSSProperties}>
                 <div className="k7h-niche-body">
-                  <svg className="k7h-niche-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>
-                  <h3><Link href="/criacao-de-sites-na-zona-norte" className="k7h-niche-link">{h.niches.localTitle}</Link></h3>
-                  <p>{h.niches.localText}</p>
-                  <div className="k7h-niche-actions"><span className="k7h-niche-cta" aria-hidden="true">{h.niches.localCta} <Arrow /></span></div>
+                  <span className="k7h-niche-icon" aria-hidden="true"><Star /></span>
+                  <h3>{h.niches.otherTitle}</h3>
+                  <p>{h.niches.otherText}</p>
+                  <div className="k7h-niche-actions"><Cta location="niches" onOpen={openContactDialog}>{t.cta}</Cta></div>
                 </div>
               </li>
             </ul>
-            <div className="lp3-anatomy-close lp3-reveal"><p>{h.niches.otherTitle} <span>{h.niches.otherText}</span></p><Cta location="niches" onOpen={openContactDialog}>{t.cta}</Cta></div>
           </div>
         </section>
 

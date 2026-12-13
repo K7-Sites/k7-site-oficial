@@ -27,12 +27,12 @@ export type HomeNiche = { key: string; title: string; text: string; image: strin
 type HomeExtra = {
   nav: { services: string; niches: string; portfolio: string; method: string; about: string; faq: string };
   services: {
-    pill: string; title: string; muted: string; text: string; more: string; extrasTitle: string; extras: string[];
+    pill: string; title: string; muted: string; text: string; more: string; swipe: string; extrasTitle: string; extras: string[];
     cards: HomeService[];
   };
   niches: {
     pill: string; title: string; muted: string; text: string; site: string; landing: string;
-    localTitle: string; localText: string; localCta: string; otherTitle: string; otherText: string;
+    otherTitle: string; otherText: string;
     items: HomeNiche[];
   };
   proof: { pill: string; title: string; muted: string; text: string };
@@ -79,7 +79,7 @@ function buildPt(): HomeDict {
     l1: "Criação de sites",
     l2: "que fazem seu negócio",
     l3: "ser encontrado e escolhido",
-    text: "Landing pages, sites institucionais, lojas virtuais e sistemas sob medida para empresas e profissionais de todo o Brasil. Projeto exclusivo, rápido no celular e preparado para o Google, com atendimento direto de quem desenvolve.",
+    text: "Landing pages, sites institucionais, lojas virtuais e sistemas sob medida para empresas e profissionais de qualquer lugar do Brasil e do mundo. Projeto exclusivo, rápido no celular e preparado para o Google, com atendimento direto de quem desenvolve.",
     secondary: "Ver projetos",
   };
   d.numbers = { ...d.numbers, title: "Números de quem", muted: "entrega todos os dias" };
@@ -106,16 +106,15 @@ function buildPt(): HomeDict {
     ...d.form,
     title: "Vamos tirar o seu projeto",
     muted: "do papel?",
-    items: ["Landing pages a partir de R$ 399 e sites a partir de R$ 699", "Atendimento 100% online para todo o Brasil", "Contato direto com quem desenvolve"],
+    items: ["Landing pages a partir de R$ 399 e sites a partir de R$ 699", "Atendimento 100% online, no Brasil e no exterior", "Contato direto com quem desenvolve"],
   };
   d.footer = {
     ...d.footer,
-    tagline: "Criação de sites, landing pages, lojas virtuais e sistemas sob medida. Atendimento 100% online para todo o Brasil.",
+    tagline: "Criação de sites, landing pages, lojas virtuais e sistemas sob medida. Atendimento 100% online para clientes no Brasil e no exterior.",
     navLinks: [["Serviços", "#servicos"], ["Nichos atendidos", "#nichos"], ["Projetos", "#portfolio"], ["Metodologia", "#processo"], ["Sobre", "#sobre"], ["Perguntas frequentes", "#faq"]],
     serviceLinks: [
       ["Criação de landing pages", "/criacao-de-landing-pages"],
       ...sitePages.map(([slug, key]): [string, string] => ["Sites para " + niches[key].name, "/" + slug]),
-      ["Sites na Zona Norte de SP", "/criacao-de-sites-na-zona-norte"],
     ],
   };
   return {
@@ -129,6 +128,7 @@ function buildPt(): HomeDict {
         muted: "para vender na internet",
         text: "Da primeira página ao sistema que organiza a operação. Cada proposta é montada conforme o escopo real e explicada antes de começar.",
         more: "Conhecer o serviço",
+        swipe: "Deslize para ver todos os serviços →",
         extrasTitle: "Também cuidamos de",
         extras: ["SEO e posicionamento no Google", "Hospedagem com SSL e backups", "Manutenção mensal", "Sites one page"],
         cards: [
@@ -145,9 +145,6 @@ function buildPt(): HomeDict {
         text: "Cada área tem um público, regras e dúvidas próprias. Veja como planejamos sites e landing pages para o seu tipo de negócio.",
         site: "Ver página",
         landing: "Landing page",
-        localTitle: "Sites na Zona Norte de SP",
-        localText: "Para empresas de Santana, Tucuruvi, Jaçanã e de toda a Zona Norte de São Paulo.",
-        localCta: "Ver página",
         otherTitle: "Seu segmento não está aqui?",
         otherText: "Já atendemos mais de 40 nichos. Conte sobre o seu negócio e indicamos o melhor formato.",
         items: nicheItems("pt"),
@@ -166,7 +163,7 @@ function buildEn(): HomeDict {
     l1: "Website design",
     l2: "that gets your business",
     l3: "found and chosen",
-    text: "Landing pages, business websites, online stores and custom systems for companies and professionals across Brazil. A unique project, fast on mobile and ready for Google, with direct contact with the developer.",
+    text: "Landing pages, business websites, online stores and custom systems for companies and professionals anywhere in Brazil and around the world. A unique project, fast on mobile and ready for Google, with direct contact with the developer.",
     secondary: "See projects",
   };
   d.numbers = { ...d.numbers, title: "The numbers behind", muted: "every delivery" };
@@ -193,16 +190,15 @@ function buildEn(): HomeDict {
     ...d.form,
     title: "Shall we bring your project",
     muted: "to life?",
-    items: ["Landing pages from R$ 399 and websites from R$ 699", "100% online service across Brazil", "Direct contact with the developer"],
+    items: ["Landing pages from R$ 399 and websites from R$ 699", "100% online service, in Brazil and abroad", "Direct contact with the developer"],
   };
   d.footer = {
     ...d.footer,
-    tagline: "Websites, landing pages, online stores and custom systems. 100% online service across Brazil.",
+    tagline: "Websites, landing pages, online stores and custom systems. 100% online service for clients in Brazil and abroad.",
     navLinks: [["Services", "#servicos"], ["Industries", "#nichos"], ["Projects", "#portfolio"], ["Method", "#processo"], ["About", "#sobre"], ["FAQ", "#faq"]],
     serviceLinks: [
       ["Landing page design", "/criacao-de-landing-pages"],
       ...sitePages.map(([slug, key]): [string, string] => ["Websites for " + nicheEn[key].name, "/" + slug]),
-      ["Websites in North São Paulo", "/criacao-de-sites-na-zona-norte"],
     ],
   };
   return {
@@ -216,6 +212,7 @@ function buildEn(): HomeDict {
         muted: "to sell online",
         text: "From the first page to the system that runs your operation. Every proposal is built on the real scope and explained before we start.",
         more: "Learn more",
+        swipe: "Swipe to see all services →",
         extrasTitle: "We also handle",
         extras: ["SEO and Google ranking", "Hosting with SSL and backups", "Monthly maintenance", "One-page websites"],
         cards: [
@@ -232,9 +229,6 @@ function buildEn(): HomeDict {
         text: "Every field has its own audience, rules and questions. See how we plan websites and landing pages for your type of business.",
         site: "View page",
         landing: "Landing page",
-        localTitle: "Websites in North São Paulo",
-        localText: "For businesses in Santana, Tucuruvi, Jaçanã and all of São Paulo's North Zone.",
-        localCta: "View page",
         otherTitle: "Don't see your industry?",
         otherText: "We have served more than 40 industries. Tell us about your business and we'll suggest the best format.",
         items: nicheItems("en"),

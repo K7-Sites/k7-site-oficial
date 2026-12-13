@@ -2,8 +2,8 @@
    Homepage — seções próprias da home no layout v3 (serviços e nichos).
    Todo o resto vem de components/k7-landing/landing-template.css.
    ========================================================================= */
-.k7h-skip{position:fixed;z-index:300;top:-80px;left:16px;padding:12px 18px;border-radius:12px;background:var(--k7-blue);color:#fff;font-weight:700;transition:top .2s}
-.k7h-skip:focus{top:16px}
+.k7h-skip{position:fixed;z-index:300;top:16px;left:16px;padding:12px 18px;border-radius:12px;background:var(--k7-blue);color:#fff;font-weight:700;transform:translateY(-200%);opacity:0;pointer-events:none}
+.k7h-skip:focus{transform:none;opacity:1;pointer-events:auto}
 
 /* ---------- Serviços ---------- */
 .k7h-services{margin-top:60px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -26,7 +26,9 @@
 .k7h-service.is-featured li svg{color:var(--k7-cyan)}
 .k7h-service-price{margin:auto 0 0;padding-top:22px;border-top:0;color:var(--k7-blue);font-family:var(--font-sora),sans-serif;font-size:15px;font-weight:700}
 .k7h-service.is-featured .k7h-service-price{color:var(--k7-cyan)}
-.k7h-service .lp3-btn{width:100%;margin-top:14px}
+.k7h-service-cta{width:100%;margin-top:14px;white-space:nowrap}
+.k7h-service-cta .lp3-btn-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.k7h-swipe-hint{display:none}
 .k7h-service-more{margin-top:16px;align-self:center}
 .k7h-extras{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap}
 .k7h-extras>p{margin:0;color:var(--k7-gray);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -54,17 +56,26 @@
 .k7h-niche:hover .k7h-niche-cta svg{transform:translate(2px,-2px)}
 .k7h-niche-secondary{position:relative;z-index:2;padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:var(--k7-silver);font-size:11.5px;font-weight:700;transition:border-color .2s,color .2s,background-color .2s}
 .k7h-niche-secondary:hover{border-color:var(--k7-blue);background:rgba(21,101,255,.16);color:#fff}
-.k7h-niche.is-local{background:radial-gradient(80% 70% at 100% 0%,rgba(21,101,255,.35),transparent 70%),#0a0f1c}
-.k7h-niche.is-local .k7h-niche-body{padding-top:28px}
-.k7h-niche-icon{width:40px;height:40px;margin-bottom:18px;padding:9px;border:1px solid rgba(0,168,255,.35);border-radius:50%;color:var(--k7-cyan)}
-#nichos .lp3-anatomy-close{margin-top:54px}
+.k7h-niche.is-other{background:radial-gradient(80% 70% at 100% 0%,rgba(21,101,255,.35),transparent 70%),#0a0f1c}
+.k7h-niche.is-other .k7h-niche-body{padding:28px 22px 24px}
+.k7h-niche.is-other .lp3-btn{width:100%;height:52px;padding-left:18px;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+.k7h-niche-icon{width:44px;height:44px;margin-bottom:18px;display:grid;place-items:center;border:1px solid rgba(0,168,255,.35);border-radius:50%}
 
 @media (max-width:1040px){
   .k7h-services,.k7h-niches{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
-  .k7h-services,.k7h-niches{grid-template-columns:1fr}
-  .k7h-services{gap:28px}
+  .k7h-niches{grid-template-columns:1fr}
+  /* Serviços viram carrossel horizontal com snap: menos rolagem e cards sem quebra */
+  .k7h-services{margin:44px calc(-1 * clamp(18px,4vw,48px)) 0;padding:6px clamp(18px,4vw,48px) 18px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,4vw,48px);overscroll-behavior-x:contain;scrollbar-width:none}
+  .k7h-services::-webkit-scrollbar{display:none}
+  .k7h-service{flex:0 0 min(84vw,340px);scroll-snap-align:start}
+  .k7h-service.lp3-reveal{transform:none}
+  .k7h-service-media{aspect-ratio:16/9}
+  .k7h-service-body{padding:18px 18px 20px}
+  .k7h-service-cta{height:50px;padding-left:18px;font-size:11px;letter-spacing:.04em}
+  .k7h-service-cta i{width:34px;height:34px}
+  .k7h-swipe-hint{display:block;margin:4px 0 0;color:var(--k7-gray);font-size:12px;font-weight:700;text-align:center}
   .k7h-extras{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
