@@ -89,7 +89,6 @@ function buildDict(lang: Lang, kind: Kind, text: NicheText, copy: NicheCopy): Di
     d.anatomy.search = `${site ? "site" : "landing page"} para ${text.name}`;
     d.form.title = site ? "Vamos criar o site" : "Vamos criar a landing page";
     d.form.muted = "do seu negócio?";
-    d.form.items = [site ? "Sites a partir de R$ 699" : "Landing pages a partir de R$ 399", ...d.form.items.slice(1)];
   } else {
     d.hero.srNiches = `${site ? "Websites" : "Landing pages"} for ${text.name}: ${text.services.join(", ")}`;
     d.hero.eyebrow = `${site ? "Website" : "Landing page"} for ${text.name} ·`;
@@ -99,7 +98,6 @@ function buildDict(lang: Lang, kind: Kind, text: NicheText, copy: NicheCopy): Di
     d.anatomy.search = `${site ? "website" : "landing page"} for ${text.name}`;
     d.form.title = site ? "Shall we build the website" : "Shall we build the landing page";
     d.form.muted = "for your business?";
-    d.form.items = [site ? "Websites starting at R$ 699" : "Landing pages starting at R$ 399", ...d.form.items.slice(1)];
   }
   applyCopy(d, copy);
   return d;

@@ -102,11 +102,9 @@ Este arquivo define as regras permanentes para qualquer agente de código que tr
 - Link base do WhatsApp: `https://wa.me/5511992108602`.
 - E-mail: `k7sites@gmail.com`.
 - Avaliações do Google: `https://share.google/pDIhvdTpTxOyWEIOe`.
-- Landing page: a partir de `R$ 399,00`.
-- Site institucional: a partir de `R$ 699,00`.
-- Projeto sob medida: orçamento após avaliação.
+- Preços: não são exibidos no site (decisão de 13/12/2026). Todo serviço leva o visitante ao contato para entender o projeto e receber um orçamento personalizado. Valores internos de referência: landing page a partir de R$ 399,00 e site institucional a partir de R$ 699,00.
 - Condição padrão sugerida: 50% antes do início e 50% na conclusão.
-- Oferta atual da hero: site ou landing page em até 48 horas, a partir de R$ 399,00.
+- Oferta atual da hero: site ou landing page em até 48 horas, conforme o escopo.
 - Indicadores atuais: 200+ sites, 40+ nichos, 48h de entrega ágil e 100% responsivo e rápido.
 
 ### Regras de conteúdo

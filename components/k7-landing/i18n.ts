@@ -18,7 +18,7 @@ const pt = {
     l1: "Criação de landing pages",
     l2: "que transformam visitas",
     l3: "em clientes",
-    text: "Páginas rápidas, pensadas para o celular e preparadas para anúncios e para o Google, com contato direto pelo WhatsApp ou formulário. A partir de R$ 399, com entrega em até 48 horas conforme o escopo.",
+    text: "Páginas rápidas, pensadas para o celular e preparadas para anúncios e para o Google, com contato direto pelo WhatsApp ou formulário. Entrega em até 48 horas, conforme o escopo.",
     secondary: "Ver projetos",
   },
   portfolio: {
@@ -109,8 +109,6 @@ const pt = {
     source: "Avaliação no Google",
     prev: "Avaliação anterior",
     next: "Próxima avaliação",
-    more: "Ler mais",
-    less: "Ler menos",
     region: "Avaliações de clientes",
   },
   faq: {
@@ -125,7 +123,7 @@ const pt = {
     title: "Vamos tirar sua landing page",
     muted: "do papel?",
     text: "Conte em poucos passos o que você precisa. Retornamos com uma orientação clara sobre o melhor formato, o prazo e o investimento para o seu projeto.",
-    items: ["Projetos a partir de R$ 399", "Atendimento 100% online para todo o Brasil", "Contato direto com quem desenvolve"],
+    items: ["Orçamento personalizado para o seu projeto", "Atendimento 100% online para todo o Brasil", "Contato direto com quem desenvolve"],
     cardKicker: "SOLICITAR ORÇAMENTO",
     cardTitle: "Conte sobre o seu projeto",
     submit: "Quero meu orçamento",
@@ -188,7 +186,7 @@ const en: Dict = {
     l1: "Landing page design",
     l2: "that turns visitors",
     l3: "into clients",
-    text: "Fast, mobile-first pages ready for ads and for Google, with direct contact through WhatsApp or a form. Starting at R$ 399, delivered in up to 48 hours depending on scope.",
+    text: "Fast, mobile-first pages ready for ads and for Google, with direct contact through WhatsApp or a form. Delivered in up to 48 hours, depending on scope.",
     secondary: "See projects",
   },
   portfolio: {
@@ -279,8 +277,6 @@ const en: Dict = {
     source: "Google review (in Portuguese)",
     prev: "Previous review",
     next: "Next review",
-    more: "Read more",
-    less: "Read less",
     region: "Client reviews",
   },
   faq: {
@@ -295,7 +291,7 @@ const en: Dict = {
     title: "Ready to launch",
     muted: "your landing page?",
     text: "Tell us what you need in a few steps. We'll get back with clear guidance on the best format, timeline and investment for your project.",
-    items: ["Projects starting at R$ 399", "100% online service across Brazil", "Direct contact with the developer"],
+    items: ["A custom quote for your project", "100% online service across Brazil", "Direct contact with the developer"],
     cardKicker: "REQUEST A QUOTE",
     cardTitle: "Tell us about your project",
     submit: "Get my quote",

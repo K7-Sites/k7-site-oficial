@@ -13,8 +13,9 @@ export const whatsappBase = "https://wa.me/5511992108602?text=";
 export const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
 const contactEmail = "k7sites@gmail.com";
 const contactPhone = "(11) 99210-8602";
-// Preencha com a URL oficial do Instagram da K7 para exibir o ícone no rodapé.
-const instagramUrl: string | null = null;
+// URL oficial do Instagram da K7. Defina NEXT_PUBLIC_K7_INSTAGRAM_URL na Vercel (ou troque aqui)
+// para exibir o ícone ao lado do Google no rodapé de todas as páginas.
+const instagramUrl: string | null = process.env.NEXT_PUBLIC_K7_INSTAGRAM_URL || null;
 export const LANG_KEY = "k7-lp-lang";
 
 export type FaqItem = readonly [string, string];
@@ -80,17 +81,15 @@ export const testimonials = [
   { name: "Kaique Júnior Macedo", text: "Excelente experiência, criaram o site da minha lavanderia. Ótimos profissionais, só tenho a agradecer, Deus abençoe vocês." },
 ];
 
-/** Textos longos começam recolhidos para os cards manterem altura parecida. */
-const REVIEW_CLAMP = 260;
+function UserIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor" /><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="currentColor" /></svg>;
+}
 
 function ReviewCard({ item, t }: { item: (typeof testimonials)[number]; t: Dict["reviews"] }) {
-  const [open, setOpen] = useState(false);
-  const long = item.text.length > REVIEW_CLAMP;
   return <article className="lp3-review">
     <span className="lp3-stars" aria-label={t.stars}>★★★★★</span>
-    <p lang="pt-BR" className={long && !open ? "is-clamped" : undefined}>“{item.text}”</p>
-    {long && <button type="button" className="lp3-review-more" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? t.less : t.more}</button>}
-    <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.source}</small></div></footer>
+    <p lang="pt-BR">“{item.text}”</p>
+    <footer><span className="lp3-avatar" aria-hidden="true"><UserIcon /></span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.source}</small></div></footer>
   </article>;
 }
 

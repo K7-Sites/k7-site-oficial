@@ -4,7 +4,7 @@
 export const lpFaq: ReadonlyArray<readonly [string, string]> = [
   ["O que é uma Landing Page?", "É uma página criada para apresentar uma oferta, serviço ou empresa com clareza e conduzir o visitante a uma ação específica, como pedir um orçamento pelo WhatsApp."],
   ["Qual a diferença entre site e Landing Page?", "A Landing Page concentra a comunicação em um objetivo principal. Um site institucional costuma reunir várias páginas e informações mais amplas sobre a empresa."],
-  ["Quanto custa uma Landing Page?", "Os projetos de Landing Page da K7 Sites começam em R$ 399,00. O valor final depende do conteúdo, das funcionalidades e das integrações necessárias."],
+  ["Quanto custa uma Landing Page?", "O valor depende do conteúdo, das funcionalidades e das integrações necessárias. Conte sobre o seu projeto pelo formulário ou pelo WhatsApp e receba um orçamento personalizado."],
   ["Quanto tempo demora para ficar pronta?", "O prazo é definido conforme o escopo e começa após aprovação, pagamento inicial e envio dos materiais. Dependendo do projeto, a entrega pode ocorrer em até 48 horas, sem transformar esse prazo em garantia para todo escopo."],
   ["A página funciona no celular?", "Sim. A experiência é planejada para celular, tablet e computador, com atenção especial à leitura, velocidade e aos botões de contato."],
   ["Uma Landing Page pode aparecer no Google?", "Sim. A página pode ser preparada para indexação e boas práticas de SEO. O posicionamento depende também da qualidade do conteúdo, concorrência, autoridade do domínio e evolução da estratégia."],
@@ -17,7 +17,7 @@ export const lpFaq: ReadonlyArray<readonly [string, string]> = [
 export const lpFaqEn: ReadonlyArray<readonly [string, string]> = [
   ["What is a Landing Page?", "It is a page built to present an offer, service or business clearly and lead the visitor to one specific action, such as requesting a quote on WhatsApp."],
   ["What's the difference between a website and a Landing Page?", "A Landing Page focuses the message on one main goal. A business website usually brings together several pages and broader information about the company."],
-  ["How much does a Landing Page cost?", "K7 Sites Landing Page projects start at R$ 399.00. The final price depends on the content, features and integrations needed."],
+  ["How much does a Landing Page cost?", "The price depends on the content, features and integrations needed. Tell us about your project through the form or WhatsApp and get a custom quote."],
   ["How long does it take?", "The timeline is set according to scope and starts after approval, the initial payment and receipt of materials. Depending on the project, delivery can happen in up to 48 hours, without making that a guarantee for every scope."],
   ["Does the page work on mobile?", "Yes. The experience is planned for phone, tablet and desktop, with special attention to readability, speed and contact buttons."],
   ["Can a Landing Page show up on Google?", "Yes. The page can be prepared for indexing and SEO best practices. Ranking also depends on content quality, competition, domain authority and how the strategy evolves."],

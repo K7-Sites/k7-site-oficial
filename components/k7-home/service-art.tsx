@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 const C = { blue: "#1565FF", dark: "#07379B", cyan: "#00A8FF", silver: "#D9DDE3", gray: "#9CA1A8", ink: "#0d1424", panel: "#111a2e", line: "#24304a" };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
-  return <svg className="k7h-art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  return <svg className="k7h-art" viewBox="0 0 320 200" width="320" height="200" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id={id + "-bg"} cx="78%" cy="10%" r="95%"><stop offset="0" stopColor={C.dark} /><stop offset=".55" stopColor="#0a1122" /><stop offset="1" stopColor="#08090B" /></radialGradient>
       <linearGradient id={id + "-btn"} x1="0" x2="1"><stop offset="0" stopColor={C.blue} /><stop offset="1" stopColor={C.cyan} /></linearGradient>
