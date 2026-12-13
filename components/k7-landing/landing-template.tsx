@@ -6,18 +6,30 @@ import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
-import { lpFaq, lpFaqEn } from "./content";
-import { dict, type Dict, type Lang } from "./i18n";
+import type { Dict, Lang } from "./i18n";
 import { WhatsappWidget } from "./whatsapp-widget";
 
 const whatsappBase = "https://wa.me/5511992108602?text=";
-const whatsappText = { pt: "Olá! Vim pela página de Landing Pages da K7 Sites e gostaria de solicitar um orçamento.", en: "Hi! I came from the K7 Sites Landing Pages page and I'd like a quote." };
 const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
 const contactEmail = "k7sites@gmail.com";
 const contactPhone = "(11) 99210-8602";
 // Preencha com a URL oficial do Instagram da K7 para exibir o ícone no rodapé.
 const instagramUrl: string | null = null;
 const LANG_KEY = "k7-lp-lang";
+
+export type FaqItem = readonly [string, string];
+
+export type LandingContent = {
+  /** Caminho da página (ex.: "/site-para-advogados"), usado no CRM e na análise. */
+  pagePath: string;
+  dict: Record<Lang, Dict>;
+  faq: Record<Lang, readonly FaqItem[]>;
+  whatsappText: Record<Lang, string>;
+  /** Contexto enviado ao CRM pelos formulários (produto e nicho). */
+  leadContext?: { slug: string; product: string; niche: string };
+  /** Projetos do nicho que aparecem primeiro no portfólio. */
+  featuredProjects?: string[];
+};
 
 type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
 
@@ -211,7 +223,7 @@ function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: ()
     <div className="lp3-footer-card">
       <div className="lp3-footer-grid">
         <div className="lp3-footer-brand">
-          <Link href="/" aria-label="K7 Sites"><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} /></Link>
+          <a href="#inicio" aria-label={t.top}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} /></a>
           <p>{t.tagline}</p>
           <div className="lp3-footer-social">
             {instagramUrl && <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label={t.instagram}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" /></svg></a>}
@@ -235,11 +247,14 @@ function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: ()
   </footer>;
 }
 
-export default function LandingPages() {
+export function LandingTemplate({ content }: { content: LandingContent }) {
+  const { dict, pagePath, leadContext, featuredProjects = [] } = content;
   const [lang, setLang] = useState<Lang>("pt");
   const t = dict[lang];
-  const faqList = lang === "pt" ? lpFaq : lpFaqEn;
-  const whatsapp = whatsappBase + encodeURIComponent(whatsappText[lang]);
+  const faqList = content.faq[lang];
+  const faqPt = content.faq.pt;
+  const whatsapp = whatsappBase + encodeURIComponent(content.whatsappText[lang]);
+  const ordered = [...projects.filter(p => featuredProjects.includes(p.id)), ...projects.filter(p => !featuredProjects.includes(p.id))];
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState<Project | null>(null);
@@ -325,7 +340,7 @@ export default function LandingPages() {
       <dialog ref={contactDialogRef} className="lp3-dialog" aria-label={t.form.modalAria}>
         <div className="lp3-dialog-inner">
           <button type="button" className="lp3-dialog-close" aria-label={t.form.modalClose} onClick={() => contactDialogRef.current?.close()}>×</button>
-          <HeroLeadForm placement="lp-modal" locale={lang} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} />
+          <HeroLeadForm placement="lp-modal" locale={lang} leadContext={leadContext} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} />
         </div>
       </dialog>
 
@@ -340,7 +355,7 @@ export default function LandingPages() {
       <div className="lp3-progress" aria-hidden="true" />
 
       <header className="lp3-header">
-        <Link className="lp3-brand" href="/" aria-label={t.homeAria}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} priority /></Link>
+        <a className="lp3-brand" href="#inicio" aria-label={t.homeAria}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} priority /></a>
         <nav id="lp3-nav" className={menuOpen ? "lp3-nav is-open" : "lp3-nav"} aria-label={t.navAria}>
           <a href="#portfolio" onClick={closeMenu}>{t.nav.portfolio}</a>
           <a href="#investimento" onClick={closeMenu}>{t.nav.plans}</a>
@@ -379,8 +394,8 @@ export default function LandingPages() {
             <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.portfolio.text}</p>
           </div>
           <div className="lp3-portfolio lp3-reveal">
-            <Marquee direction="left" duration={56}>{projects.slice(0, 6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
-            <Marquee direction="right" duration={60}>{projects.slice(6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
+            <Marquee direction="left" duration={56}>{ordered.slice(0, 6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
+            <Marquee direction="right" duration={60}>{ordered.slice(6).map(project => <ProjectCard project={project} onZoom={openProject} t={t.portfolio} lang={lang} key={project.id} />)}</Marquee>
           </div>
         </section>
 
@@ -517,7 +532,7 @@ export default function LandingPages() {
               return <div className="lp3-reveal" style={{ "--d": index * 50 + "ms" } as CSSProperties} key={index}><div className={open ? "lp3-faq-item is-open" : "lp3-faq-item"}>
                 <h3><button type="button" id={"lp3-faq-q" + index} aria-expanded={open} aria-controls={"lp3-faq-a" + index} onClick={() => {
                   setOpenFaq(open ? null : index);
-                  if (!open) trackEvent("faq_open", { page_path: window.location.pathname, question: lpFaq[index][0] });
+                  if (!open) trackEvent("faq_open", { page_path: window.location.pathname, question: faqPt[index]?.[0] ?? "" });
                 }}><span>{question}</span><i aria-hidden="true" /></button></h3>
                 <div className="lp3-faq-answer" id={"lp3-faq-a" + index} role="region" aria-labelledby={"lp3-faq-q" + index}><div><p>{answer}</p></div></div>
               </div></div>;
@@ -536,7 +551,7 @@ export default function LandingPages() {
                 <p>{t.form.text}</p>
                 <ul>{t.form.items.map(item => <li key={item}><Check />{item}</li>)}</ul>
               </div>
-              <div className="lp3-form-shell lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}><HeroLeadForm placement="lp-contact" locale={lang} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} /></div>
+              <div className="lp3-form-shell lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}><HeroLeadForm placement="lp-contact" locale={lang} leadContext={leadContext} copy={{ kicker: t.form.cardKicker, title: t.form.cardTitle, description: "", submitLabel: t.form.submit }} /></div>
             </div>
           </div>
         </section>
@@ -548,7 +563,7 @@ export default function LandingPages() {
         trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "mobile_fixed", link_text: t.mobileCta });
         openContactDialog();
       }}>{t.mobileCta} <Arrow /></button>
-      <WhatsappWidget t={t.whats} lift={pastHero} />
+      <WhatsappWidget t={t.whats} lift={pastHero} pagePath={pagePath} />
     </main>
   </>;
 }

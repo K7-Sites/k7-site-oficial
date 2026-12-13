@@ -9,7 +9,7 @@ const pt = {
   navAria: "Navegação da página",
   menuOpen: "Abrir menu",
   menuClose: "Fechar menu",
-  homeAria: "K7 Sites — página inicial",
+  homeAria: "K7 Sites — voltar ao topo",
   cta: "Solicitar orçamento",
   hero: {
     srNiches: "Landing pages para diversos nichos",
@@ -153,8 +153,9 @@ const pt = {
     nav: "Navegação",
     services: "Serviços",
     contact: "Contato",
-    navLinks: [["Início", "/"], ["Projetos", "#portfolio"], ["Metodologia", "#processo"], ["Sobre", "#sobre"], ["Depoimentos", "#depoimentos"], ["Perguntas frequentes", "#faq"]],
-    serviceLinks: [["Landing Pages", "/criacao-de-landing-pages"], ["Sites institucionais", "/#servicos"], ["Sistemas sob medida", "/#servicos"], ["Sites na Zona Norte de SP", "/criacao-de-sites-na-zona-norte"]],
+    navLinks: [["Início", "#inicio"], ["Projetos", "#portfolio"], ["Metodologia", "#processo"], ["Sobre", "#sobre"], ["Depoimentos", "#depoimentos"], ["Perguntas frequentes", "#faq"]],
+    serviceLinks: [["Landing Pages", "/criacao-de-landing-pages"], ["Sites para advogados", "/site-para-advogados"], ["Sites para dentistas", "/site-para-dentistas"], ["Sites para psicólogos", "/site-para-psicologos"], ["Sites na Zona Norte de SP", "/criacao-de-sites-na-zona-norte"]],
+    top: "K7 Sites — voltar ao topo",
     rights: "Todos os direitos reservados.",
     legal: [["Política de Privacidade", "/politica-de-privacidade"], ["Termos de Serviço", "/termos-de-servico"], ["Reembolso e Cancelamento", "/politica-de-reembolso"]],
     consent: "Rever consentimento",
@@ -172,7 +173,7 @@ const en: Dict = {
   navAria: "Page navigation",
   menuOpen: "Open menu",
   menuClose: "Close menu",
-  homeAria: "K7 Sites — home page",
+  homeAria: "K7 Sites — back to top",
   cta: "Request a quote",
   hero: {
     srNiches: "Landing pages for many niches",
@@ -316,8 +317,9 @@ const en: Dict = {
     nav: "Navigation",
     services: "Services",
     contact: "Contact",
-    navLinks: [["Home", "/"], ["Projects", "#portfolio"], ["Method", "#processo"], ["About", "#sobre"], ["Reviews", "#depoimentos"], ["FAQ", "#faq"]],
-    serviceLinks: [["Landing Pages", "/criacao-de-landing-pages"], ["Business websites", "/#servicos"], ["Custom systems", "/#servicos"], ["Websites in North São Paulo", "/criacao-de-sites-na-zona-norte"]],
+    navLinks: [["Top", "#inicio"], ["Projects", "#portfolio"], ["Method", "#processo"], ["About", "#sobre"], ["Reviews", "#depoimentos"], ["FAQ", "#faq"]],
+    serviceLinks: [["Landing Pages", "/criacao-de-landing-pages"], ["Websites for lawyers", "/site-para-advogados"], ["Websites for dentists", "/site-para-dentistas"], ["Websites for psychologists", "/site-para-psicologos"], ["Websites in North São Paulo", "/criacao-de-sites-na-zona-norte"]],
+    top: "K7 Sites — back to top",
     rights: "All rights reserved.",
     legal: [["Privacy Policy", "/politica-de-privacidade"], ["Terms of Service", "/termos-de-servico"], ["Refunds and Cancellation", "/politica-de-reembolso"]],
     consent: "Review consent",
@@ -327,4 +329,5 @@ const en: Dict = {
   mobileCta: "Request a quote",
 };
 
+/** Textos base da página de landing pages; as páginas de nicho partem deles. */
 export const dict: Record<Lang, Dict> = { pt, en };
