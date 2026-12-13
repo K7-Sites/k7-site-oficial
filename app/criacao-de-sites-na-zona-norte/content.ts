@@ -45,8 +45,7 @@ function build(lang: "pt" | "en"): Dict {
     d.faq.text = "As perguntas que mais aparecem antes de criar um site para empresas da Zona Norte. Não encontrou a sua?";
     d.form.title = "Vamos criar o site da sua empresa";
     d.form.muted = "na Zona Norte de SP?";
-    d.form.items = ["Sites a partir de R$ 699 e landing pages a partir de R$ 399", ...d.form.items.slice(1)];
-    d.footer.tagline = "Sites e landing pages para empresas da Zona Norte de São Paulo e de todo o Brasil, com atendimento 100% online.";
+        d.footer.tagline = "Sites e landing pages para empresas da Zona Norte de São Paulo e de todo o Brasil, com atendimento 100% online.";
   } else {
     d.stripAria = "Neighborhoods served in North São Paulo";
     d.hero.srNiches = "Websites for businesses in " + neighborhoods.join(", ");
@@ -60,8 +59,7 @@ function build(lang: "pt" | "en"): Dict {
     d.faq.text = "The most common questions before creating a website for a North São Paulo business. Didn't find yours?";
     d.form.title = "Shall we build your company's website";
     d.form.muted = "in North São Paulo?";
-    d.form.items = ["Websites from R$ 699 and landing pages from R$ 399", ...d.form.items.slice(1)];
-    d.footer.tagline = "Websites and landing pages for businesses in North São Paulo and across Brazil, with 100% online service.";
+        d.footer.tagline = "Websites and landing pages for businesses in North São Paulo and across Brazil, with 100% online service.";
   }
   return d;
 }

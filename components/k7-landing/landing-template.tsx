@@ -2,20 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import type { Dict, Lang } from "./i18n";
 import { WhatsappWidget } from "./whatsapp-widget";
 
-const whatsappBase = "https://wa.me/5511992108602?text=";
-const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
+export const whatsappBase = "https://wa.me/5511992108602?text=";
+export const reviewsUrl = "https://share.google/pDIhvdTpTxOyWEIOe";
 const contactEmail = "k7sites@gmail.com";
 const contactPhone = "(11) 99210-8602";
-// Preencha com a URL oficial do Instagram da K7 para exibir o ícone no rodapé.
-const instagramUrl: string | null = null;
-const LANG_KEY = "k7-lp-lang";
+// URL oficial do Instagram da K7 (pode ser sobrescrita por NEXT_PUBLIC_K7_INSTAGRAM_URL na Vercel),
+// exibida ao lado do Google no rodapé de todas as páginas.
+const instagramUrl: string | null = process.env.NEXT_PUBLIC_K7_INSTAGRAM_URL || "https://www.instagram.com/k7_sites/";
+export const LANG_KEY = "k7-lp-lang";
 
 export type FaqItem = readonly [string, string];
 
@@ -33,10 +34,10 @@ export type LandingContent = {
   heroMockup?: { image?: string; screenshot?: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
 };
 
-type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
+export type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
 
 /** Portfólio exibido apenas como imagem (sem link externo): o visitante pode só ampliar. */
-const projects: Project[] = [
+export const projects: Project[] = [
   { id: "informatica", label: "Site para loja de informática", labelEn: "Computer store website", src: "/projetos-k7/loja-informatica.webp", description: "Site de vendas para loja de computadores, com busca de produtos, banners de oferta, garantia, frete e atendimento direto com vendedor.", descriptionEn: "Sales website for a computer store, with product search, offer banners, warranty, shipping and direct contact with a salesperson." },
   { id: "ingles", label: "Site para curso de inglês", labelEn: "English school website", src: "/projetos-k7/curso-ingles.webp", description: "Site para escola de idiomas com chamada clara para encontrar o curso, apresentação dos idiomas e foco em matrículas.", descriptionEn: "Language school website with a clear call to find the right course, language presentation and a focus on enrollments." },
   { id: "higienizacao", label: "Higienização de estofados", labelEn: "Upholstery cleaning", src: "/projetos-k7/higienizacao-estofados.webp", description: "Página de serviços para higienização de estofados com comunicação objetiva, benefícios e solicitação de orçamento.", descriptionEn: "Upholstery cleaning service page with clear messaging, benefits and quote requests." },
@@ -50,9 +51,9 @@ const projects: Project[] = [
   { id: "advocacia", label: "Advocacia", labelEn: "Law firm", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato.", descriptionEn: "Law firm website focused on authority, practice areas, trust and easy contact." },
 ];
 
-const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
+export const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
 
-const pillarIcons = [
+export const pillarIcons = [
   "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4",
   "M4 6h16M4 12h10M4 18h7",
   "M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.4-.9L12 3Z",
@@ -60,36 +61,85 @@ const pillarIcons = [
   "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2",
 ];
 
-const technologies = [
+export const technologies = [
   ["Next.js", "/technologies/nextjs.svg"], ["TypeScript", "/technologies/typescript.svg"], ["JavaScript", "/technologies/javascript.svg"], ["Node.js", "/technologies/nodejs.svg"], ["PHP", "/technologies/php.svg"],
   ["CSS", "/technologies/css.svg"], ["Figma", "/technologies/figma.svg"], ["Vercel", "/technologies/vercel.svg"], ["Google", "/technologies/google.svg"], ["VS Code", "/technologies/visual-studio-code.svg"],
 ];
 
 const anatomyWeights = [0.92, 0.86, 0.64, 0.8, 0.58];
 
-const testimonials = [
+/** Avaliações reais do Google, na ordem em que aparecem (as 4 primeiras são as escolhidas pelo Kassio). */
+export const testimonials = [
+  { name: "Quality higienização estofados", text: "Fez meu site e ficou muito mais muito bom. Rápido. Desempenho muito bom. Valor do serviço muito acessível, e otimo preço. Recomendo para quem quer um site profissional ou uma landingpag. Meu site antigo estava ate reprovado pela análise do google pagespeed. E esse novo site que foi criado por k7.sites esta aprovado e com boa reputação de nota. Kassio muito profissional. A melhor empresa que vi ate hoje com bom preço e qualidade superior. Top mesmo o trabalho. Obrigado" },
+  { name: "Breno Miguel", text: "Superou as expectativas, muito bom o trabalho e muita dedicação, sucesso. 🙌" },
+  { name: "Daniele Pedrosa", text: "Amei o site que criou pra mim! Exatamente da forma que solicitei. Excelente profissional!" },
+  { name: "Dauler Lage", text: "O trabalho da K7 Sites na criação da landing page do Memorial da Nação Celeste superou todas as expectativas. O layout ficou extremamente moderno, limpo e profissional, capturando com perfeição a identidade do Cruzeiro. O uso das cores, tipografia e navegação transmite grande emoção e profissionalismo. A navegação pelo celular é fluida, rápida e intuitiva. A estrutura para contar histórias, destaques do mês e linha do tempo histórica foi muito bem pensada para engajar o torcedor. Excelente suporte, atenção aos detalhes e compromisso com o resultado final. Recomendo de olhos fechados o trabalho da K7 para quem busca sites e landing pages de alta qualidade!" },
   { name: "Kaio Santos", text: "Excelente experiência com a K7 Sites! Desde o primeiro contato, demonstraram profissionalismo, atenção aos detalhes e muita dedicação para entregar um resultado de qualidade. O atendimento foi muito bom e o trabalho superou minhas expectativas. Dá para perceber o cuidado e o compromisso em cada etapa. Recomendo muito para quem procura um serviço profissional, confiável e de qualidade!" },
   { name: "Beatriz Araújo", text: "Atendimento excelente. Criou minha página voltada para odontologia e hoje prospecto ainda mais clientes através dela. Obrigada." },
   { name: "Alexandre Do Nascimento Ribeiro Pizatto", text: "Se pudesse dava nota 1000 pra vocês! Superaram minhas expectativas em todos sentidos, custei pra achar mas finalmente achei uma empresa séria!! Sucesso sempre." },
   { name: "Gabriel Rodrigues Da Luz", text: "Excelente trabalho, atendeu a demanda e me deu sugestões que foram eficazes no meu negócio." },
   { name: "Kaique Júnior Macedo", text: "Excelente experiência, criaram o site da minha lavanderia. Ótimos profissionais, só tenho a agradecer, Deus abençoe vocês." },
-  { name: "Daniele Pedrosa", text: "Amei o site que criou pra mim! Exatamente da forma que solicitei. Excelente profissional!" },
-  { name: "Breno Miguel", text: "Superou as expectativas, muito bom o trabalho e muita dedicação, sucesso." },
 ];
 
-function prefersReducedMotion() {
+function UserIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor" /><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="currentColor" /></svg>;
+}
+
+function ReviewCard({ item, t }: { item: (typeof testimonials)[number]; t: Dict["reviews"] }) {
+  return <article className="lp3-review">
+    <span className="lp3-stars" aria-label={t.stars}>★★★★★</span>
+    <p lang="pt-BR">“{item.text}”</p>
+    <footer><span className="lp3-avatar" aria-hidden="true"><UserIcon /></span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.source}</small></div></footer>
+  </article>;
+}
+
+/**
+ * Carrossel de avaliações sem rolagem automática: setas no desktop e arrastar
+ * com o dedo no celular (rolagem nativa com scroll-snap, acessível por teclado).
+ */
+export function ReviewsSlider({ t }: { t: Dict["reviews"] }) {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => setEdges({ start: track.scrollLeft <= 4, end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 4 });
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => { track.removeEventListener("scroll", update); removeEventListener("resize", update); };
+  }, []);
+  const go = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("li");
+    const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * .8;
+    track.scrollBy({ left: direction * step, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+  return <div className="lp3-reviews-slider">
+    <ul className="lp3-reviews" ref={trackRef} aria-label={t.region}>
+      {testimonials.map(item => <li key={item.name}><ReviewCard item={item} t={t} /></li>)}
+    </ul>
+    <div className="lp3-reviews-nav">
+      <button type="button" aria-label={t.prev} onClick={() => go(-1)} disabled={edges.start}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+      <button type="button" aria-label={t.next} onClick={() => go(1)} disabled={edges.end}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+    </div>
+  </div>;
+}
+
+export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function Arrow() {
+export function Arrow() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-function Check() {
+export function Check() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-function Star() {
+export function Star() {
   return <span className="lp3-star" aria-hidden="true">✦</span>;
 }
 
@@ -101,11 +151,11 @@ function FlagUS() {
   return <svg className="lp3-flag" viewBox="0 0 28 20" aria-hidden="true"><defs><clipPath id="lp3-us"><rect width="28" height="20" rx="10" /></clipPath></defs><g clipPath="url(#lp3-us)"><rect width="28" height="20" fill="#fff" />{[0, 2, 4, 6, 8, 10, 12].map(i => <rect key={i} y={i * 20 / 13} width="28" height={20 / 13} fill="#b22234" />)}<rect width="12" height={20 * 7 / 13} fill="#3c3b6e" /></g></svg>;
 }
 
-function Pill({ children, light = false }: { children: ReactNode; light?: boolean }) {
+export function Pill({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return <p className={light ? "lp3-pill is-light" : "lp3-pill"}><Star />{children}</p>;
 }
 
-function Cta({ children, location, onOpen, variant = "primary" }: { children: string; location: string; onOpen: () => void; variant?: "primary" | "dark" }) {
+export function Cta({ children, location, onOpen, variant = "primary" }: { children: string; location: string; onOpen: () => void; variant?: "primary" | "dark" }) {
   return <button type="button" className={"lp3-btn lp3-shiny lp3-btn-" + variant} onClick={() => {
     trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: location, link_text: children });
     onOpen();
@@ -113,7 +163,7 @@ function Cta({ children, location, onOpen, variant = "primary" }: { children: st
 }
 
 /** Eyebrow da hero: digita e apaga os nichos, com cursor piscando. */
-function NicheTypewriter({ t }: { t: Dict["hero"] }) {
+export function NicheTypewriter({ t }: { t: Dict["hero"] }) {
   const niches = t.niches;
   const [text, setText] = useState(niches[0]);
   useEffect(() => {
@@ -144,7 +194,7 @@ function NicheTypewriter({ t }: { t: Dict["hero"] }) {
 }
 
 /** Contador que termina exatamente no valor final; rótulo acessível fixo. */
-function Counter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+export function Counter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const ref = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(value);
   useEffect(() => {
@@ -173,7 +223,7 @@ function Counter({ value, suffix, label }: { value: number; suffix: string; labe
 }
 
 /** Faixa infinita: a primeira cópia é acessível, a segunda é decorativa e inerte. */
-function Marquee({ children, direction = "left", duration = 48, className = "" }: { children: ReactNode; direction?: "left" | "right"; duration?: number; className?: string }) {
+export function Marquee({ children, direction = "left", duration = 48, className = "" }: { children: ReactNode; direction?: "left" | "right"; duration?: number; className?: string }) {
   return <div className={"lp3-marquee " + className} style={{ "--lp3-duration": duration + "s" } as CSSProperties}>
     <div className={"lp3-marquee-track is-" + direction}>
       <div className="lp3-marquee-group">{children}</div>
@@ -182,7 +232,7 @@ function Marquee({ children, direction = "left", duration = 48, className = "" }
   </div>;
 }
 
-function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
+export function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
   const label = lang === "en" ? project.labelEn : project.label;
   return <article className="lp3-project">
     <div className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></div>
@@ -195,7 +245,7 @@ function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (
 }
 
 /** Seletor de idioma (PT/EN) do topo. */
-function LangSwitch({ lang, onChange, label }: { lang: Lang; onChange: (lang: Lang) => void; label: string }) {
+export function LangSwitch({ lang, onChange, label }: { lang: Lang; onChange: (lang: Lang) => void; label: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -220,7 +270,7 @@ function LangSwitch({ lang, onChange, label }: { lang: Lang; onChange: (lang: La
   </div>;
 }
 
-function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: () => void }) {
+export function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: () => void }) {
   return <footer className="lp3-footer" aria-label={t.aria}>
     <div className="lp3-footer-card">
       <div className="lp3-footer-grid">
@@ -249,21 +299,16 @@ function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: ()
   </footer>;
 }
 
-export function LandingTemplate({ content }: { content: LandingContent }) {
-  const { dict, pagePath, leadContext, featuredProjects = [], heroMockup } = content;
+/**
+ * Comportamento comum das páginas no layout v3 (landing pages, nichos e home):
+ * idioma PT/EN, revelação no scroll, fechamento dos diálogos pelo backdrop,
+ * header que some ao rolar, barra de progresso e eventos de scroll.
+ */
+export function useLp3Page(refs: RefObject<HTMLDialogElement | null>[]) {
   const [lang, setLang] = useState<Lang>("pt");
-  const t = dict[lang];
-  const faqList = content.faq[lang];
-  const faqPt = content.faq.pt;
-  const whatsapp = whatsappBase + encodeURIComponent(content.whatsappText[lang]);
-  const ordered = [...projects.filter(p => featuredProjects.includes(p.id)), ...projects.filter(p => !featuredProjects.includes(p.id))];
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [zoomed, setZoomed] = useState<Project | null>(null);
   const [pastHero, setPastHero] = useState(false);
-  const contactDialogRef = useRef<HTMLDialogElement>(null);
-  const projectDialogRef = useRef<HTMLDialogElement>(null);
   const sentScroll = useRef({ half: false, almost: false });
+  const dialogRefs = useRef(refs);
 
   const changeLang = (next: Lang) => {
     setLang(next);
@@ -284,16 +329,6 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
     return () => { document.documentElement.lang = "pt-BR"; };
   }, [lang]);
 
-  const openContactDialog = () => {
-    setMenuOpen(false);
-    contactDialogRef.current?.showModal();
-  };
-  const openProject = (project: Project) => {
-    setZoomed(project);
-    projectDialogRef.current?.showModal();
-    trackEvent("project_zoom", { page_path: window.location.pathname, project: project.label });
-  };
-
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
@@ -301,7 +336,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
     document.querySelectorAll(".lp3-reveal").forEach(el => observer.observe(el));
 
     // Clique no backdrop fecha os diálogos (Esc e botão × já são nativos/visíveis).
-    const dialogs = [contactDialogRef.current, projectDialogRef.current].filter((d): d is HTMLDialogElement => Boolean(d));
+    const dialogs = dialogRefs.current.map(ref => ref.current).filter((d): d is HTMLDialogElement => Boolean(d));
     const onBackdrop = (event: MouseEvent) => { const target = event.target; if (target instanceof HTMLDialogElement) target.close(); };
     dialogs.forEach(dialog => dialog.addEventListener("click", onBackdrop));
 
@@ -333,6 +368,33 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       document.body.classList.remove("lp3-scrolled", "lp3-header-hidden", "lp3-past-hero");
     };
   }, []);
+
+  return { lang, changeLang, pastHero };
+}
+
+export function LandingTemplate({ content }: { content: LandingContent }) {
+  const { dict, pagePath, leadContext, featuredProjects = [], heroMockup } = content;
+  const contactDialogRef = useRef<HTMLDialogElement>(null);
+  const projectDialogRef = useRef<HTMLDialogElement>(null);
+  const { lang, changeLang, pastHero } = useLp3Page([contactDialogRef, projectDialogRef]);
+  const t = dict[lang];
+  const faqList = content.faq[lang];
+  const faqPt = content.faq.pt;
+  const whatsapp = whatsappBase + encodeURIComponent(content.whatsappText[lang]);
+  const ordered = [...projects.filter(p => featuredProjects.includes(p.id)), ...projects.filter(p => !featuredProjects.includes(p.id))];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState<Project | null>(null);
+
+  const openContactDialog = () => {
+    setMenuOpen(false);
+    contactDialogRef.current?.showModal();
+  };
+  const openProject = (project: Project) => {
+    setZoomed(project);
+    projectDialogRef.current?.showModal();
+    trackEvent("project_zoom", { page_path: window.location.pathname, project: project.label });
+  };
 
   const closeMenu = () => setMenuOpen(false);
   const levelClass = (index: number) => anatomyWeights[index] >= .75 ? "is-high" : "is-mid";
@@ -515,11 +577,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
             </a>
           </div>
           <div className="lp3-reveal">
-            <Marquee duration={70} className="lp3-reviews">{testimonials.map(item => <article className="lp3-review" key={item.name}>
-              <span className="lp3-stars" aria-label={t.reviews.stars}>★★★★★</span>
-              <p lang="pt-BR">“{item.text}”</p>
-              <footer><span className="lp3-avatar" aria-hidden="true">{item.name.charAt(0)}</span><div><a href={reviewsUrl} target="_blank" rel="noreferrer">{item.name}</a><small>{t.reviews.source}</small></div></footer>
-            </article>)}</Marquee>
+            <ReviewsSlider t={t.reviews} />
           </div>
         </section>
 

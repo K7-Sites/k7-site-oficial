@@ -15,8 +15,8 @@ const canonical = "https://www.k7sites.com.br/criacao-de-landing-pages";
 const siteUrl = "https://www.k7sites.com.br/";
 
 export const metadata: Metadata = {
-  title: "Criação de Landing Page Profissional a partir de R$ 399 | K7 Sites",
-  description: "Criação de landing pages profissionais, rápidas e responsivas para empresas e prestadores de serviço. Projetos personalizados a partir de R$ 399, com foco em apresentação, SEO e contato pelo WhatsApp.",
+  title: "Criação de Landing Page Profissional | K7 Sites",
+  description: "Criação de landing pages profissionais, rápidas e responsivas para empresas e prestadores de serviço. Projetos personalizados, com foco em apresentação, SEO e contato pelo WhatsApp.",
   keywords: [
     "criação de landing page",
     "criação de landing pages",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Criação de Landing Page Profissional | K7 Sites",
-    description: "Landing pages profissionais e responsivas a partir de R$ 399 para empresas e prestadores de serviço.",
+    description: "Landing pages profissionais e responsivas para empresas e prestadores de serviço.",
     images: ["/og.jpg"],
   },
 };
@@ -102,14 +102,6 @@ const jsonLd = {
         url: siteUrl,
         email: "k7sites@gmail.com",
         telephone: "+5511992108602",
-      },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "BRL",
-        price: "399",
-        url: canonical,
-        availability: "https://schema.org/InStock",
-        description: "Landing pages a partir de R$ 399,00; valor final conforme o escopo do projeto.",
       },
     },
     {

@@ -3,16 +3,15 @@
 import Image from "next/image";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
-import { formatPhone } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import { captureLeadAttribution, readLeadAttribution } from "@/lib/lead-attribution";
-import { isValidLeadPhone, phoneCountries } from "@/lib/phone-countries";
+import { formatNationalPhone, isCompletePhone, isValidLeadPhone, phoneCountries } from "@/lib/phone-countries";
 import type { Dict, Lang } from "./i18n";
 
 /**
  * Botão flutuante do WhatsApp com "notificação" e mini-chat.
  * Registra o lead no CRM (mesma rota dos formulários da página) e leva à página de obrigado.
- * O telefone aceita outros países (ex.: Austrália) pelo seletor de DDI.
+ * O telefone aceita outros países (ex.: Austrália) pelo seletor de DDI, com a máscara do país escolhido.
  */
 export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; lift: boolean; pagePath: string; lang: Lang }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -35,11 +34,13 @@ export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; 
     return () => dialog.removeEventListener("click", onBackdrop);
   }, []);
 
-  const dial = phoneCountries.find(item => item.iso === country)?.dial ?? "55";
+  const countryInfo = phoneCountries.find(item => item.iso === country) ?? phoneCountries[0];
+  const dial = countryInfo.dial;
   const isBrazil = country === "BR";
-  // Brasil segue a máscara nacional já aceita pelo CRM; outros países vão como +DDI número.
-  const fullPhone = isBrazil ? phone : "+" + dial + " " + phone.replace(/\D/g, "");
-  const valid = name.trim().length >= 2 && isValidLeadPhone(fullPhone) && consent;
+  // Brasil segue a máscara nacional já aceita pelo CRM; outros países vão como +DDI número formatado.
+  const fullPhone = isBrazil ? phone : "+" + dial + " " + phone;
+  const phoneOk = isCompletePhone(phone, countryInfo) && isValidLeadPhone(fullPhone);
+  const valid = name.trim().length >= 2 && phoneOk && consent;
 
   const open = () => {
     setSeen(true);
@@ -52,7 +53,7 @@ export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; 
     event.preventDefault();
     if (pending) return;
     const form = event.currentTarget;
-    if (!isValidLeadPhone(fullPhone)) { setError(t.errorPhone); return; }
+    if (!phoneOk) { setError(t.errorPhone); return; }
     if (!consent) { setError(t.errorConsent); return; }
     if (!form.reportValidity()) return;
     setPending(true);
@@ -117,7 +118,7 @@ export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; 
             </label>
             <label className="lp3-wa-field">
               <span className="lp3-sr">{isBrazil ? t.phoneLabel : t.phoneIntl}</span>
-              <input name="phone" type="tel" required inputMode="tel" autoComplete="tel-national" placeholder={isBrazil ? t.phone : t.phoneIntl} maxLength={isBrazil ? 15 : 18} value={phone} onChange={e => setPhone(isBrazil ? formatPhone(e.currentTarget.value) : e.currentTarget.value.replace(/[^\d ]/g, ""))} />
+              <input name="phone" type="tel" required inputMode="tel" autoComplete="tel-national" placeholder={countryInfo.example} maxLength={24} value={phone} onChange={e => setPhone(formatNationalPhone(e.currentTarget.value, countryInfo))} />
             </label>
           </div>
           <div className="lp3-wa-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

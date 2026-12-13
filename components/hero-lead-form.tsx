@@ -15,6 +15,9 @@ export function formatPhone(value: string): string {
 
 type ServiceOption = { value: string; label: string; service_id: number | null };
 
+/** Os nomes dos serviços vêm do CRM em português; no inglês usamos estes rótulos. */
+const serviceLabelsEn: Record<string, string> = { "landing-page": "Landing page", site: "Website", sistema: "Custom system", outros: "Other service / I want a quote" };
+
 type LeadFormCopy = {
   kicker: string;
   title: string;
@@ -157,8 +160,8 @@ export function HeroLeadForm({ placement = "hero", copy = defaultCopy, leadConte
             }}
           >
             <option value="" disabled>{tx.servicePh}</option>
-            {leadContext && !services.some(item => item.value === "outros") && <option value="outros">{leadContext.product} para {leadContext.niche}</option>}
-            {services.map(({value, label}) => <option key={value} value={value}>{label}</option>)}
+            {leadContext && !services.some(item => item.value === "outros") && <option value="outros">{locale === "en" ? tx.other : leadContext.product + " para " + leadContext.niche}</option>}
+            {services.map(({value, label}) => <option key={value} value={value}>{locale === "en" ? serviceLabelsEn[value] ?? label : label}</option>)}
             {servicesError && <option value="outros">{tx.other}</option>}
           </select>
           {servicesError && <span role="status">{tx.servicesError}<button type="button" className="k7-service-retry" onClick={() => { setServicesError(false); setRetryServices(value => value + 1); }}>{tx.retry}</button>.</span>}
