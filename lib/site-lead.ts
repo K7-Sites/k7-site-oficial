@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidLeadPhone } from "@/lib/phone-countries";
 
 export async function submitSiteLead(request: NextRequest, origin?: "criacao-LP") {
   const token = process.env.K7_GESTAO_LEAD_TOKEN;
@@ -24,7 +25,7 @@ export async function submitSiteLead(request: NextRequest, origin?: "criacao-LP"
   }
   const services = ["landing-page", "site", "sistema", "outros"];
   if (typeof data.name !== "string" || data.name.trim().length < 2 || data.name.length > 255 ||
-      typeof data.phone !== "string" || !/^(?:55)?[1-9][0-9]{9,10}$/.test(data.phone.replace(/\D/g, "")) ||
+      typeof data.phone !== "string" || data.phone.length > 25 || !isValidLeadPhone(data.phone) ||
       !services.includes(String(data.service)) ||
       (data.service !== "outros" && (!Number.isSafeInteger(data.service_id) || Number(data.service_id) <= 0)) || typeof data.submission_id !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.submission_id)) {

@@ -29,6 +29,8 @@ export type LandingContent = {
   leadContext?: { slug: string; product: string; niche: string };
   /** Projetos do nicho que aparecem primeiro no portfólio. */
   featuredProjects?: string[];
+  /** Mockup exibido na hero no lugar do parágrafo (páginas de nicho). */
+  heroMockup?: { image?: string; screenshot?: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
 };
 
 type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
@@ -248,7 +250,7 @@ function Footer({ t, cta, onOpen }: { t: Dict["footer"]; cta: string; onOpen: ()
 }
 
 export function LandingTemplate({ content }: { content: LandingContent }) {
-  const { dict, pagePath, leadContext, featuredProjects = [] } = content;
+  const { dict, pagePath, leadContext, featuredProjects = [], heroMockup } = content;
   const [lang, setLang] = useState<Lang>("pt");
   const t = dict[lang];
   const faqList = content.faq[lang];
@@ -370,7 +372,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       </header>
 
       {/* HERO — fica fixa enquanto o portfólio sobe por cima (efeito cortina) */}
-      <section className="lp3-hero" aria-labelledby="lp3-hero-title">
+      <section className={heroMockup ? "lp3-hero has-mockup" : "lp3-hero"} aria-labelledby="lp3-hero-title">
         <div className="lp3-hero-grid" aria-hidden="true" />
         <div className="lp3-hero-glow" aria-hidden="true" />
         <div className="lp3-towers is-left" aria-hidden="true"><div className="lp3-tower t1" /><div className="lp3-tower t2" /></div>
@@ -378,7 +380,12 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         <div className="lp3-hero-content">
           <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
           <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">{t.hero.l1}</span> <span className="lp3-line">{t.hero.l2}</span> <span className="lp3-muted">{t.hero.l3}</span></h1>
-          <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>
+          {heroMockup ? <figure className="lp3-hero-mockup lp3-anim-up" style={{ animationDelay: "240ms" }}>
+            {heroMockup.image
+              ? <Image src={heroMockup.image} alt={heroMockup.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 46vw" priority />
+              : heroMockup.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={heroMockup.screenshot} alt={heroMockup.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 40vw" priority /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
+            <figcaption>{heroMockup.caption[lang]}</figcaption>
+          </figure> : <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>}
           <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
             <Cta location="hero" onOpen={openContactDialog}>{t.cta}</Cta>
             <a className="lp3-btn lp3-btn-ghost" href="#portfolio"><span className="lp3-btn-label">{t.hero.secondary}</span><i aria-hidden="true"><Arrow /></i></a>
@@ -563,7 +570,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         trackEvent("click_cta_service", { page_path: window.location.pathname, button_location: "mobile_fixed", link_text: t.mobileCta });
         openContactDialog();
       }}>{t.mobileCta} <Arrow /></button>
-      <WhatsappWidget t={t.whats} lift={pastHero} pagePath={pagePath} />
+      <WhatsappWidget t={t.whats} lift={pastHero} pagePath={pagePath} lang={lang} />
     </main>
   </>;
 }

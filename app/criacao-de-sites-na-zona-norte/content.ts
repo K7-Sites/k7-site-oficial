@@ -46,7 +46,6 @@ function build(lang: "pt" | "en"): Dict {
     d.form.title = "Vamos criar o site da sua empresa";
     d.form.muted = "na Zona Norte de SP?";
     d.form.items = ["Sites a partir de R$ 699 e landing pages a partir de R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = "Olá! Sou {name} e vim pela página de criação de sites na Zona Norte da K7 Sites. Gostaria de um orçamento.";
     d.footer.tagline = "Sites e landing pages para empresas da Zona Norte de São Paulo e de todo o Brasil, com atendimento 100% online.";
   } else {
     d.stripAria = "Neighborhoods served in North São Paulo";
@@ -62,7 +61,6 @@ function build(lang: "pt" | "en"): Dict {
     d.form.title = "Shall we build your company's website";
     d.form.muted = "in North São Paulo?";
     d.form.items = ["Websites from R$ 699 and landing pages from R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = "Hi! I'm {name} and I came from the K7 Sites page about websites in North São Paulo. I'd like a quote.";
     d.footer.tagline = "Websites and landing pages for businesses in North São Paulo and across Brazil, with 100% online service.";
   }
   return d;

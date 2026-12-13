@@ -5,6 +5,7 @@
 import { dict as baseDict, type Dict, type Lang } from "@/components/k7-landing/i18n";
 import type { FaqItem, LandingContent } from "@/components/k7-landing/landing-template";
 import { faqs } from "@/lib/faqs";
+import { nicheCopy, nicheHero, type NicheCopy } from "@/lib/niche-copy";
 import { niches, type Niche } from "@/lib/niche-pages";
 
 type Kind = "site" | "landing";
@@ -58,11 +59,22 @@ export function nicheFaqPt(nicheKey: string, niche: Niche): FaqItem[] {
   return [...faqs.map(([question, answer]): FaqItem => [question, answer]), [nicheFaqQuestionPt[nicheKey] ?? `Existe algum cuidado específico para ${niche.singular}?`, niche.faq]];
 }
 
-function capitalize(text: string) {
-  return text.charAt(0).toUpperCase() + text.slice(1);
+function applyCopy(d: Dict, c: NicheCopy) {
+  d.hero.l3 = c.l3;
+  d.portfolio.text = c.portfolio;
+  d.strip = c.strip;
+  d.plans.text = c.plans;
+  d.method.text = c.method;
+  // Mantém o peso de cada linha (alta/média) do texto base e troca seção e objetivo.
+  d.anatomy.rows = d.anatomy.rows.map((row, index) => [c.anatomyRows[index][0], c.anatomyRows[index][1], row[2]]);
+  d.anatomy.cards = c.anatomyCards;
+  d.faq.text = c.faq;
+  d.form.text = c.form;
+  d.about.p1 = c.about;
+  d.footer.tagline = c.tagline;
 }
 
-function buildDict(lang: Lang, kind: Kind, text: NicheText): Dict {
+function buildDict(lang: Lang, kind: Kind, text: NicheText, copy: NicheCopy): Dict {
   const d: Dict = structuredClone(baseDict[lang]);
   const site = kind === "site";
   const featuredCard = site ? 1 : 0;
@@ -74,35 +86,22 @@ function buildDict(lang: Lang, kind: Kind, text: NicheText): Dict {
     d.hero.niches = text.services;
     d.hero.l1 = site ? "Criação de sites" : "Criação de landing pages";
     d.hero.l2 = `para ${text.name}`;
-    d.hero.l3 = site ? "que passam confiança" : "que geram contatos";
-    d.hero.text = site
-      ? `Sites institucionais profissionais para ${text.audience}, com foco em ${text.benefit}. Responsivos, preparados para o Google e com contato direto pelo WhatsApp. A partir de R$ 699.`
-      : `Landing pages para ${text.audience}, com foco em ${text.benefit}. Rápidas no celular, prontas para anúncios e com contato direto pelo WhatsApp. A partir de R$ 399, com entrega em até 48 horas conforme o escopo.`;
     d.anatomy.search = `${site ? "site" : "landing page"} para ${text.name}`;
-    d.faq.text = `As perguntas que mais aparecem antes de criar ${site ? "um site" : "uma landing page"} para ${text.name}. Não encontrou a sua?`;
     d.form.title = site ? "Vamos criar o site" : "Vamos criar a landing page";
-    d.form.muted = `do seu negócio de ${text.singular}?`;
+    d.form.muted = "do seu negócio?";
     d.form.items = [site ? "Sites a partir de R$ 699" : "Landing pages a partir de R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = `Olá! Sou {name} e vim pela página de ${site ? "sites" : "landing pages"} para ${text.name} da K7 Sites. Gostaria de um orçamento.`;
-    d.footer.tagline = `${capitalize(site ? "sites" : "landing pages")} para ${text.name}, rápidos, bonitos e feitos para gerar contatos. Atendimento 100% online para todo o Brasil.`;
   } else {
     d.hero.srNiches = `${site ? "Websites" : "Landing pages"} for ${text.name}: ${text.services.join(", ")}`;
     d.hero.eyebrow = `${site ? "Website" : "Landing page"} for ${text.name} ·`;
     d.hero.niches = text.services;
     d.hero.l1 = site ? "Website design" : "Landing page design";
     d.hero.l2 = `for ${text.name}`;
-    d.hero.l3 = site ? "that builds trust" : "that brings leads";
-    d.hero.text = site
-      ? `Professional business websites for ${text.audience}, focused on ${text.benefit}. Responsive, ready for Google and with direct WhatsApp contact. Starting at R$ 699.`
-      : `Landing pages for ${text.audience}, focused on ${text.benefit}. Fast on mobile, ready for ads and with direct WhatsApp contact. Starting at R$ 399, delivered in up to 48 hours depending on scope.`;
     d.anatomy.search = `${site ? "website" : "landing page"} for ${text.name}`;
-    d.faq.text = `The most common questions before creating a ${site ? "website" : "landing page"} for ${text.name}. Didn't find yours?`;
     d.form.title = site ? "Shall we build the website" : "Shall we build the landing page";
-    d.form.muted = `for your ${text.singular} business?`;
+    d.form.muted = "for your business?";
     d.form.items = [site ? "Websites starting at R$ 699" : "Landing pages starting at R$ 399", ...d.form.items.slice(1)];
-    d.whats.message = `Hi! I'm {name} and I came from the K7 Sites page about ${site ? "websites" : "landing pages"} for ${text.name}. I'd like a quote.`;
-    d.footer.tagline = `${site ? "Websites" : "Landing pages"} for ${text.name}: fast, beautiful and built to generate leads. 100% online service across Brazil.`;
   }
+  applyCopy(d, copy);
   return d;
 }
 
@@ -111,9 +110,11 @@ export function buildNicheLanding(slug: string, nicheKey: string, kind: Kind): L
   const en = nicheEn[nicheKey];
   const pt: NicheText = { name: niche.name, singular: niche.singular, audience: niche.audience, services: niche.services, benefit: niche.benefit, faqQuestion: "", faq: niche.faq };
   const site = kind === "site";
+  const copy = nicheCopy[nicheKey];
+  const hero = nicheHero[nicheKey];
   return {
     pagePath: "/" + slug,
-    dict: { pt: buildDict("pt", kind, pt), en: buildDict("en", kind, en) },
+    dict: { pt: buildDict("pt", kind, pt, copy.pt), en: buildDict("en", kind, en, copy.en) },
     faq: { pt: nicheFaqPt(nicheKey, niche), en: [...faqsEn, [en.faqQuestion, en.faq]] },
     whatsappText: {
       pt: `Olá! Vim pela página de ${site ? "sites" : "landing pages"} para ${niche.name} da K7 Sites e gostaria de solicitar um orçamento.`,
@@ -121,5 +122,10 @@ export function buildNicheLanding(slug: string, nicheKey: string, kind: Kind): L
     },
     leadContext: { slug, product: site ? "Site" : "Landing page", niche: niche.name },
     featuredProjects: featuredByNiche[nicheKey] ?? [],
+    heroMockup: {
+      ...hero,
+      alt: { pt: copy.pt.mockupAlt, en: copy.en.mockupAlt },
+      caption: hero.image ? { pt: "Exemplo ilustrativo", en: "Illustrative example" } : { pt: "Projeto desenvolvido pela K7 Sites", en: "Project built by K7 Sites" },
+    },
   };
 }
