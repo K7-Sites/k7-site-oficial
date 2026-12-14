@@ -71,6 +71,7 @@ export function WhatsappWidget({ t, lift, pagePath, lang }: { t: Dict["whats"]; 
           service_id: null,
           website: values.get("website"),
           submission_id: submissionId.current,
+          page_path: window.location.pathname,
           project_type: "WhatsApp flutuante",
           project_message: "Lead do botão flutuante de WhatsApp da página " + pagePath + ". Telefone: " + fullPhone + (isBrazil ? "" : " (" + country + ")") + ".",
           ...readLeadAttribution(),
