@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import {
-  Arrow, Check, Counter, Cta, Footer, LangSwitch, Marquee, NicheTypewriter, Pill, ProjectCard, Star,
+  Arrow, Check, Counter, Cta, Footer, LangSwitch, Marquee, NicheTypewriter, Pill, ProjectCard, Star, TypedTitle,
   indicators, pillarIcons, projects, reviewsUrl, ReviewsSlider, technologies, useLp3Page, whatsappBase,
   type Project,
 } from "@/components/k7-landing/landing-template";
@@ -93,7 +93,7 @@ export function HomeTemplate() {
         <div className="lp3-towers is-right" aria-hidden="true"><div className="lp3-tower t2" /><div className="lp3-tower t1" /></div>
         <div className="lp3-hero-content">
           <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
-          <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">{t.hero.l1}</span> <span className="lp3-line">{t.hero.l2}</span> <span className="lp3-muted">{t.hero.l3}</span></h1>
+          <TypedTitle key={lang} id="lp3-hero-title" parts={[{ text: t.hero.l1, className: "lp3-line" }, { text: t.hero.l2, className: "lp3-line" }, { text: t.hero.l3, className: "lp3-muted" }]} />
           <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>
           <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
             <Cta location="hero" onOpen={openContactDialog}>{t.cta}</Cta>

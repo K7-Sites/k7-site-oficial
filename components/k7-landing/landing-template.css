@@ -529,6 +529,15 @@
   .lp3-past-hero .lp3-mobile-cta{opacity:1;pointer-events:auto;transform:none}
 }
 
+/* Título principal digitando (TypedTitle): letras já ocupam o espaço final, só a opacidade muda */
+.lp3-typed{--lp3-type-start:350ms}
+.lp3-ch{position:relative;animation:lp3-type-in 0s linear calc(var(--lp3-type-start) + var(--i) * var(--lp3-type-speed)) both}
+.lp3-ch::after{content:"";position:absolute;top:.1em;bottom:.06em;right:-.06em;width:.06em;min-width:2px;border-radius:2px;background:var(--k7-blue);box-shadow:0 0 12px rgba(21,101,255,.65);opacity:0;pointer-events:none;animation:lp3-type-caret var(--lp3-type-speed) linear calc(var(--lp3-type-start) + var(--i) * var(--lp3-type-speed))}
+.lp3-ch.is-last::after{animation:lp3-type-caret-end 2.4s linear calc(var(--lp3-type-start) + var(--i) * var(--lp3-type-speed))}
+@keyframes lp3-type-in{from{opacity:0}to{opacity:1}}
+@keyframes lp3-type-caret{0%,100%{opacity:1}}
+@keyframes lp3-type-caret-end{0%,24%,50%,74%{opacity:1}25%,49%,75%,100%{opacity:0}}
+
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion:reduce){
   .lp3-page *,.lp3-page *::before,.lp3-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -536,6 +545,6 @@
   .lp3-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin}
   .lp3-marquee-group[aria-hidden="true"]{display:none}
   .lp3-bar i{transform:scaleX(var(--w,1))!important}
-  .lp3-caret{display:none}
+  .lp3-caret,.lp3-ch::after{display:none}
   .lp3-wa-badge{opacity:1!important}
 }

@@ -193,6 +193,31 @@ export function NicheTypewriter({ t }: { t: Dict["hero"] }) {
   return <><span className="lp3-sr">{t.srNiches}</span><span aria-hidden="true">{t.eyebrow} <b>{text}</b><i className="lp3-caret" /></span></>;
 }
 
+/**
+ * Título principal com efeito de digitação feito só com CSS.
+ * Todas as letras já vêm no HTML (SEO) e ocupam o espaço final desde o início
+ * (sem CLS): a animação apenas revela cada letra em sequência, com cursor azul
+ * que acompanha a digitação e some ao terminar. Leitores de tela recebem o
+ * título inteiro pelo aria-label, e em prefers-reduced-motion o título já
+ * aparece pronto (as animações são desligadas no bloco de movimento reduzido).
+ */
+export function TypedTitle({ id, parts }: { id?: string; parts: readonly { text: string; className: string }[] }) {
+  const full = parts.map(part => part.text).join(" ");
+  const total = parts.reduce((sum, part) => sum + Array.from(part.text).length, 0);
+  // ~40–55 ms por letra; títulos longos aceleram um pouco para não passar de ~3 s.
+  const speed = Math.round(Math.min(55, Math.max(30, 3000 / Math.max(total, 1))));
+  let index = 0;
+  return <h1 id={id} className="lp3-typed" aria-label={full} style={{ "--lp3-type-speed": `${speed}ms` } as CSSProperties}>
+    {parts.map((part, partIndex) => <span key={partIndex}>
+      {partIndex > 0 && " "}
+      <span className={part.className}>{Array.from(part.text).map((char, charIndex) => {
+        const i = index++;
+        return <span key={charIndex} className={i === total - 1 ? "lp3-ch is-last" : "lp3-ch"} style={{ "--i": i } as CSSProperties}>{char}</span>;
+      })}</span>
+    </span>)}
+  </h1>;
+}
+
 /** Contador que termina exatamente no valor final; rótulo acessível fixo. */
 export function Counter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -441,7 +466,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         <div className="lp3-towers is-right" aria-hidden="true"><div className="lp3-tower t2" /><div className="lp3-tower t1" /></div>
         <div className="lp3-hero-content">
           <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
-          <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">{t.hero.l1}</span> <span className="lp3-line">{t.hero.l2}</span> <span className="lp3-muted">{t.hero.l3}</span></h1>
+          <TypedTitle key={lang} id="lp3-hero-title" parts={[{ text: t.hero.l1, className: "lp3-line" }, { text: t.hero.l2, className: "lp3-line" }, { text: t.hero.l3, className: "lp3-muted" }]} />
           {heroMockup ? <figure className="lp3-hero-mockup lp3-anim-up" style={{ animationDelay: "240ms" }}>
             {heroMockup.image
               ? <Image src={heroMockup.image} alt={heroMockup.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 46vw" priority />
