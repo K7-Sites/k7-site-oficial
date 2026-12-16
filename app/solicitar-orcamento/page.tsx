@@ -27,7 +27,7 @@ export default function RequestQuotePage() {
       <main id="conteudo" className={styles.content}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>K7 SITES · LANDING PAGES PERSONALIZADAS</p>
-          <h1>Seu serviço merece <span>mais que uma visita.</span></h1>
+          <h1 className="k7-title-fade">Seu serviço merece <span>mais que uma visita.</span></h1>
           <p className={styles.description}>Apresente seu negócio com clareza, transmita confiança e facilite o próximo contato pelo WhatsApp.</p>
         </header>
         <section className={styles.form} aria-label="Solicitar orçamento de projeto">

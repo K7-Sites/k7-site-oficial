@@ -37,7 +37,7 @@ export default async function MessageReceivedPage({ searchParams }: { searchPara
           priority
         />
 
-        <h1>
+        <h1 className="k7-title-fade">
           <span>Mensagem recebida</span>
           <svg className={styles.check} viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
