@@ -38,7 +38,6 @@ export type LandingContent = {
     image?: string;
     screenshot?: string;
     alt: Record<Lang, string>;
-    caption: Record<Lang, string>;
     pill: Record<Lang, string>;
     title: Record<Lang, string>;
     muted: Record<Lang, string>;
@@ -503,7 +502,6 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
               {intro.image
                 ? <Image src={intro.image} alt={intro.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 52vw" />
                 : intro.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={intro.screenshot} alt={intro.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 46vw" /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
-              <figcaption>{intro.caption[lang]}</figcaption>
             </figure>
           </div>
         </section>}

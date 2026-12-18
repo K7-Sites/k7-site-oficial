@@ -123,7 +123,6 @@ export function buildNicheLanding(slug: string, nicheKey: string, kind: Kind): L
     intro: {
       ...hero,
       alt: { pt: copy.pt.mockupAlt, en: copy.en.mockupAlt },
-      caption: hero.image ? { pt: "Exemplo ilustrativo", en: "Illustrative example" } : { pt: "Projeto desenvolvido pela K7 Sites", en: "Project built by K7 Sites" },
       pill: { pt: `${site ? "Sites" : "Landing pages"} para ${niche.name}`, en: `${site ? "Websites" : "Landing pages"} for ${en.name}` },
       title: { pt: copy.pt.introTitle, en: copy.en.introTitle },
       muted: { pt: copy.pt.introMuted, en: copy.en.introMuted },
