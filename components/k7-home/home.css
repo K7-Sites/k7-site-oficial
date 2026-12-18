@@ -73,3 +73,8 @@
 @media (prefers-reduced-motion:reduce){
   .k7h-niche-media img,.k7h-niche-cta svg{transition:none}
 }
+
+/* ---------- Hero: título com 3 serviços e subtítulo mais compacto (só na home) ---------- */
+.k7h-page .lp3-hero h1{font-size:clamp(34px,5vw,72px)}
+.k7h-page .lp3-hero-text{max-width:620px;margin-top:22px;font-size:clamp(14px,1.05vw,15.5px);line-height:1.65}
+@media (max-width:620px){.k7h-page .lp3-hero-text{font-size:14px;line-height:1.6}}
