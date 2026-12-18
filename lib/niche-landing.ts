@@ -37,9 +37,9 @@ const nicheFaqQuestionPt: Record<string, string> = {
 const featuredByNiche: Record<string, string[]> = {
   advogados: ["advocacia"],
   dentistas: ["odontologia", "smilo"],
-  "higienizacao-estofados": ["higienizacao"],
+  "higienizacao-estofados": ["higienizacao", "ns-clean"],
   barbearias: ["barbearia"],
-  eletricistas: ["eletricista"],
+  eletricistas: ["eletricista", "henriques-marques"],
 };
 
 const faqsEn: FaqItem[] = [
