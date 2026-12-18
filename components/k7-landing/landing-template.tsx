@@ -264,19 +264,25 @@ export function Counter({ value, suffix, label }: { value: number; suffix: strin
   </article>;
 }
 
-/** Faixa infinita: a primeira cópia é acessível, a segunda é decorativa e inerte. */
+/** Faixa infinita: a primeira cópia é acessível; a segunda só fecha o loop visual (fora do leitor de tela e do Tab).*/
 export function Marquee({ children, direction = "left", duration = 48, className = "" }: { children: ReactNode; direction?: "left" | "right"; duration?: number; className?: string }) {
+  // A cópia que fecha o loop fica fora do leitor de tela e do Tab, mas continua
+  // respondendo ao mouse/toque (com `inert` os cards copiados não tinham hover nem clique).
+  const cloneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    cloneRef.current?.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [tabindex]").forEach(el => el.setAttribute("tabindex", "-1"));
+  });
   return <div className={"lp3-marquee " + className} style={{ "--lp3-duration": duration + "s" } as CSSProperties}>
     <div className={"lp3-marquee-track is-" + direction}>
       <div className="lp3-marquee-group">{children}</div>
-      <div className="lp3-marquee-group" aria-hidden="true" inert>{children}</div>
+      <div className="lp3-marquee-group" aria-hidden="true" ref={cloneRef}>{children}</div>
     </div>
   </div>;
 }
 
 export function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
   const label = lang === "en" ? project.labelEn : project.label;
-  // O card inteiro abre o modal; o selo "Ampliar" fica só como indicação visual.
+  // O card inteiro abre o modal; o selo "Ver projeto" fica só como indicação visual.
   return <article className="lp3-project">
     <button type="button" className="lp3-project-open" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>
       <span className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></span>
