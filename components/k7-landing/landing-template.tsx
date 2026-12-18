@@ -30,8 +30,21 @@ export type LandingContent = {
   leadContext?: { slug: string; product: string; niche: string };
   /** Projetos do nicho que aparecem primeiro no portfólio. */
   featuredProjects?: string[];
-  /** Mockup exibido na hero no lugar do parágrafo (páginas de nicho). */
-  heroMockup?: { image?: string; screenshot?: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
+  /**
+   * Seção de apresentação logo abaixo da hero (páginas de nicho): texto à esquerda e
+   * mockup à direita. Quando existe, a hero mostra só o título e os botões.
+   */
+  intro?: {
+    image?: string;
+    screenshot?: string;
+    alt: Record<Lang, string>;
+    caption: Record<Lang, string>;
+    pill: Record<Lang, string>;
+    title: Record<Lang, string>;
+    muted: Record<Lang, string>;
+    text: Record<Lang, string>;
+    items: Record<Lang, readonly string[]>;
+  };
 };
 
 export type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
@@ -398,7 +411,7 @@ export function useLp3Page(refs: RefObject<HTMLDialogElement | null>[]) {
 }
 
 export function LandingTemplate({ content }: { content: LandingContent }) {
-  const { dict, pagePath, leadContext, featuredProjects = [], heroMockup } = content;
+  const { dict, pagePath, leadContext, featuredProjects = [], intro } = content;
   const contactDialogRef = useRef<HTMLDialogElement>(null);
   const projectDialogRef = useRef<HTMLDialogElement>(null);
   const { lang, changeLang, pastHero } = useLp3Page([contactDialogRef, projectDialogRef]);
@@ -459,7 +472,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       </header>
 
       {/* HERO — fica fixa enquanto o portfólio sobe por cima (efeito cortina) */}
-      <section className={heroMockup ? "lp3-hero has-mockup" : "lp3-hero"} aria-labelledby="lp3-hero-title">
+      <section className="lp3-hero" aria-labelledby="lp3-hero-title">
         <div className="lp3-hero-grid" aria-hidden="true" />
         <div className="lp3-hero-glow" aria-hidden="true" />
         <div className="lp3-towers is-left" aria-hidden="true"><div className="lp3-tower t1" /><div className="lp3-tower t2" /></div>
@@ -467,12 +480,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         <div className="lp3-hero-content">
           <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
           <TypedTitle key={lang} id="lp3-hero-title" parts={[{ text: t.hero.l1, className: "lp3-line" }, { text: t.hero.l2, className: "lp3-line" }, { text: t.hero.l3, className: "lp3-muted" }]} />
-          {heroMockup ? <figure className="lp3-hero-mockup lp3-anim-up" style={{ animationDelay: "240ms" }}>
-            {heroMockup.image
-              ? <Image src={heroMockup.image} alt={heroMockup.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 46vw" priority />
-              : heroMockup.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={heroMockup.screenshot} alt={heroMockup.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 40vw" priority /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
-            <figcaption>{heroMockup.caption[lang]}</figcaption>
-          </figure> : <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>}
+          {!intro && <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>}
           <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
             <Cta location="hero" onOpen={openContactDialog}>{t.cta}</Cta>
             <a className="lp3-btn lp3-btn-ghost" href="#portfolio"><span className="lp3-btn-label">{t.hero.secondary}</span><i aria-hidden="true"><Arrow /></i></a>
@@ -481,8 +489,27 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       </section>
 
       <div className="lp3-stack">
+        {/* APRESENTAÇÃO DO NICHO — texto à esquerda e mockup à direita */}
+        {intro && <section className="lp3-section lp3-white lp3-curtain lp3-intro" aria-labelledby="lp3-intro-title">
+          <div className="lp3-wrap lp3-intro-grid">
+            <div className="lp3-intro-copy lp3-reveal">
+              <Pill light>{intro.pill[lang]}</Pill>
+              <h2 id="lp3-intro-title">{intro.title[lang]} <span className="lp3-muted">{intro.muted[lang]}</span></h2>
+              <p>{intro.text[lang]}</p>
+              <ul>{intro.items[lang].map(item => <li key={item}><Check />{item}</li>)}</ul>
+              <Cta location="intro" onOpen={openContactDialog}>{t.cta}</Cta>
+            </div>
+            <figure className="lp3-intro-mockup lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>
+              {intro.image
+                ? <Image src={intro.image} alt={intro.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 52vw" />
+                : intro.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={intro.screenshot} alt={intro.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 46vw" /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
+              <figcaption>{intro.caption[lang]}</figcaption>
+            </figure>
+          </div>
+        </section>}
+
         {/* PORTFÓLIO */}
-        <section className="lp3-section lp3-white lp3-curtain" id="portfolio" aria-labelledby="lp3-portfolio-title">
+        <section className={intro ? "lp3-section lp3-white" : "lp3-section lp3-white lp3-curtain"} id="portfolio" aria-labelledby="lp3-portfolio-title">
           <div className="lp3-wrap lp3-split-head">
             <div className="lp3-reveal"><Pill light>{t.portfolio.pill}</Pill><h2 id="lp3-portfolio-title">{t.portfolio.title} <span className="lp3-muted">{t.portfolio.muted}</span></h2></div>
             <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.portfolio.text}</p>

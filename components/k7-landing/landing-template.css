@@ -110,26 +110,27 @@
 .lp3-hero h1 .lp3-line,.lp3-hero h1 .lp3-muted{display:block}
 .lp3-hero-text{max-width:680px;margin:26px auto 0;color:#aeb6c2;font-size:clamp(15px,1.3vw,17px);line-height:1.75}
 .lp3-hero-actions{margin-top:36px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-/* Hero com mockup (páginas de nicho): texto à esquerda e mockup à direita no desktop */
-.lp3-hero.has-mockup .lp3-hero-content{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto auto;column-gap:clamp(28px,4vw,64px);align-items:center;text-align:left}
-.lp3-hero.has-mockup .lp3-hero-eyebrow{grid-column:1;justify-self:start;align-self:end;margin:0}
-.lp3-hero.has-mockup h1{grid-column:1;font-size:clamp(34px,4.3vw,64px)}
-.lp3-hero.has-mockup .lp3-hero-actions{grid-column:1;justify-content:flex-start;align-self:start}
-.lp3-hero-mockup{grid-column:2;grid-row:1/span 3;margin:0;position:relative}
-.lp3-hero-mockup>img{display:block;width:100%;height:auto;max-height:min(62svh,560px);object-fit:contain;border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
-.lp3-hero-mockup figcaption{margin-top:12px;color:rgba(217,221,227,.55);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
-.lp3-laptop{width:min(100%,640px);margin-inline:auto;filter:drop-shadow(0 40px 70px rgba(0,0,0,.6))}
+/* ---------- Apresentação do nicho (abaixo da hero): texto à esquerda e mockup à direita ---------- */
+.lp3-intro-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lp3-intro-copy h2{margin:20px 0 0;font-size:clamp(32px,3.6vw,52px)}
+.lp3-intro-copy>p:not(.lp3-pill){max-width:520px;margin:20px 0 0;color:#4b5058;font-size:16px;line-height:1.75}
+.lp3-intro-copy ul{margin:26px 0 32px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;list-style:none}
+.lp3-intro-copy li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;font-weight:600;line-height:1.45}
+.lp3-intro-copy li svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--k7-blue)}
+.lp3-intro-mockup{margin:0}
+.lp3-intro-mockup>img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 40px 90px rgba(8,9,11,.18),0 0 0 1px rgba(8,9,11,.06)}
+.lp3-intro-mockup figcaption{margin-top:14px;color:#8a9099;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.lp3-laptop{width:min(100%,640px);margin-inline:auto;filter:drop-shadow(0 34px 50px rgba(8,9,11,.28))}
 .lp3-laptop-screen{padding:10px 10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:16px 16px 4px 4px;background:#0c0f16}
 .lp3-laptop-screen img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top;border-radius:6px}
 .lp3-laptop-base{height:14px;margin:0 -7%;border-radius:0 0 14px 14px;background:linear-gradient(to bottom,#c9ced6,#8d939c);position:relative}
 .lp3-laptop-base::before{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#7a8089}
 @media (max-width:860px){
-  .lp3-hero.has-mockup{position:relative}
-  .lp3-hero.has-mockup .lp3-hero-content{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .lp3-hero.has-mockup .lp3-hero-eyebrow{align-self:center}
-  .lp3-hero.has-mockup .lp3-hero-actions{align-self:stretch;justify-content:center}
-  .lp3-hero-mockup{width:100%;margin-top:28px}
-  .lp3-hero-mockup>img{max-height:none}
+  .lp3-intro-grid{grid-template-columns:1fr;gap:40px}
+  .lp3-intro-copy ul{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .lp3-intro-copy .lp3-btn{width:100%;justify-content:center}
 }
 
 /* ---------- Portfólio ---------- */
