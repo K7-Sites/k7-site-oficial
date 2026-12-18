@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CookieConsent } from "@/components/cookie-consent";
 import { LegalFooter } from "@/components/legal-footer";
+import { SafeBrowsingSeal } from "@/components/safe-browsing-seal";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
@@ -84,6 +85,7 @@ export default function RootLayout({
         <ScrollProgress />
         <div className="k7-site-content">{children}</div>
         <LegalFooter />
+        <SafeBrowsingSeal />
         <CookieConsent />
 
       </body>
