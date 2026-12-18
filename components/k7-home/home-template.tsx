@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
@@ -11,12 +11,41 @@ import {
   type Project,
 } from "@/components/k7-landing/landing-template";
 import { WhatsappWidget } from "@/components/k7-landing/whatsapp-widget";
+import { TumbleDeckShowcase, type TumbleCard } from "@/components/ui/tumble-deck-showcase";
 import { trackEvent } from "@/lib/analytics";
 import { homeDict, homeFaq } from "./home-content";
 
 const whatsappText = {
   pt: "Olá! Vim pelo site da K7 Sites e gostaria de pedir um orçamento.",
   en: "Hi! I came from the K7 Sites website and I'd like a quote.",
+};
+
+// Deck de mockups demonstrativos da seção de nichos. Passa pelo otimizador do
+// next/image (srcset); o deck troca o src dos slots em tempo de execução.
+const nicheDeckSizes = "(max-width: 620px) 92vw, 1280px";
+const nicheDeck = [
+  { src: "/niche-premium/dentista/criacao-de-landing-pages-dentistas.webp", pt: "dentistas", en: "dentists" },
+  { src: "/niche-premium/eletricista/criacao-de-landing-pages-sites-para-eletricistas.webp", pt: "eletricistas", en: "electricians" },
+  { src: "/niche-premium/harmonizacao/harmonizacao-facial-sites-landing-pages.webp", pt: "harmonização facial", en: "facial aesthetics" },
+  { src: "/niche-premium/higienizacao/higienizacao-de-estofado-site-landing-pages-profissionais.webp", pt: "higienização de estofados", en: "upholstery cleaning" },
+  { src: "/niche-premium/psicologia/landing-pages-psicologos.webp", pt: "psicólogos", en: "psychologists" },
+  { src: "/niche-premium/dentista/landing-pages-dentistas-hero.webp", pt: "dentistas", en: "dentists" },
+  { src: "/niche-premium/eletricista/site-lp-eletricista.webp", pt: "eletricistas", en: "electricians" },
+  { src: "/niche-premium/harmonizacao/sites-landing-pages-harmonizacao.webp", pt: "harmonização facial", en: "facial aesthetics" },
+  { src: "/niche-premium/higienizacao/higienizacao-de-estofados-sites-landing-pages-profissionais.webp", pt: "higienização de estofados", en: "upholstery cleaning" },
+  { src: "/niche-premium/psicologia/site-psicologos.webp", pt: "psicólogos", en: "psychologists" },
+];
+const nicheDeckImages = nicheDeck.map(({ src }) => getImageProps({ src, alt: "", width: 1536, height: 1024, sizes: nicheDeckSizes, quality: 75 }).props);
+const nicheDeckCards: Record<"pt" | "en", TumbleCard[]> = {
+  pt: nicheDeck.map((item, i) => ({ src: nicheDeckImages[i].src, srcSet: nicheDeckImages[i].srcSet, sizes: nicheDeckSizes, alt: `Mockup demonstrativo de site para ${item.pt} no computador e no celular` })),
+  en: nicheDeck.map((item, i) => ({ src: nicheDeckImages[i].src, srcSet: nicheDeckImages[i].srcSet, sizes: nicheDeckSizes, alt: `Sample website mockup for ${item.en} on desktop and mobile` })),
+};
+const nicheDeckLabels = {
+  pt: { region: "Mockups demonstrativos de sites por segmento", labels: undefined },
+  en: {
+    region: "Sample website mockups by industry",
+    labels: { button: "Next mockup. Click, drag, scroll or use the arrow keys to browse.", hintIdle: "Click or drag to browse", hintActive: "Scroll, drag or use the arrows · Esc releases the page", item: "Mockup" },
+  },
 };
 
 /**
@@ -156,6 +185,9 @@ export function HomeTemplate() {
             <div className="lp3-split-head">
               <div className="lp3-reveal"><Pill>{h.niches.pill}</Pill><h2 id="k7h-niches-title">{h.niches.title} <span className="lp3-muted">{h.niches.muted}</span></h2></div>
               <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{h.niches.text}</p>
+            </div>
+            <div className="k7h-niche-deck lp3-reveal">
+              <TumbleDeckShowcase key={lang} cards={nicheDeckCards[lang]} aspect={2.6} mobileAspect={1.5} widthFraction={1} mobileWidthFraction={1} heightFraction={0.72} className="niche-deck" ariaLabel={nicheDeckLabels[lang].region} labels={nicheDeckLabels[lang].labels} />
             </div>
             <ul className="k7h-niches">
               {h.niches.items.map((niche, index) => <li className="k7h-niche lp3-reveal" style={{ "--d": (index % 4) * 80 + "ms" } as CSSProperties} key={niche.key}>
