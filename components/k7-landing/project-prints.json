@@ -1,0 +1,28 @@
+{
+  "ingles": {
+    "width": 1600,
+    "height": 7516,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/ingles/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ingles/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ingles/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ingles/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ingles/05.webp",
+        "height": 1116
+      }
+    ]
+  }
+}
