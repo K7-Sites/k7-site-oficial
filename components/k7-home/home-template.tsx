@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import {
-  Arrow, Check, Counter, Cta, Footer, LangSwitch, Marquee, NicheTypewriter, Pill, ProjectCard, Star, TypedTitle,
+  Arrow, Check, Counter, Cta, Footer, LangSwitch, Marquee, NicheTypewriter, Pill, ProjectCard, ProjectViewer, Star, TypedTitle,
   indicators, pillarIcons, projects, reviewsUrl, ReviewsSlider, technologies, useLp3Page, whatsappBase,
   type Project,
 } from "@/components/k7-landing/landing-template";
@@ -60,13 +60,7 @@ export function HomeTemplate() {
         </div>
       </dialog>
 
-      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? (lang === "en" ? zoomed.labelEn : zoomed.label) : t.portfolio.pill} onClose={() => setZoomed(null)}>
-        {zoomed && <div className="lp3-lightbox-inner">
-          <button type="button" className="lp3-dialog-close" aria-label={t.portfolio.close} onClick={() => projectDialogRef.current?.close()}>×</button>
-          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + (lang === "en" ? zoomed.labelEn : zoomed.label)} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
-          <div className="lp3-lightbox-meta"><div><strong>{lang === "en" ? zoomed.labelEn : zoomed.label}</strong><p>{lang === "en" ? zoomed.descriptionEn : zoomed.description}</p></div></div>
-        </div>}
-      </dialog>
+      <ProjectViewer project={zoomed} dialogRef={projectDialogRef} onClose={() => setZoomed(null)} t={t.portfolio} lang={lang} />
 
       <div className="lp3-progress" aria-hidden="true" />
 

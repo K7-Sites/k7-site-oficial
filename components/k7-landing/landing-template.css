@@ -148,9 +148,11 @@
 .lp3-zoom{position:absolute;right:14px;bottom:14px;height:36px;padding:0 8px 0 14px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(8,9,11,.84);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--lp3-ease),background-color .2s}
 .lp3-zoom svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--k7-blue)}
 .lp3-zoom:hover{background:var(--k7-black)}
-.lp3-project:hover .lp3-zoom,.lp3-zoom:focus-visible{opacity:1;transform:none}
-.lp3-project footer{padding:14px 18px}
-.lp3-project footer strong{font-family:var(--font-sora),sans-serif;font-size:14px;font-weight:600}
+.lp3-project:hover .lp3-zoom,.lp3-project-open:focus-visible .lp3-zoom{opacity:1;transform:none}
+.lp3-project-open{width:100%;padding:0;display:block;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.lp3-project-open:focus-visible{outline:2px solid var(--k7-blue);outline-offset:-2px}
+.lp3-project-shot,.lp3-project-name{display:block}
+.lp3-project-name{padding:14px 18px;font-family:var(--font-sora),sans-serif;font-size:14px;font-weight:600}
 @media (hover:none){.lp3-zoom{opacity:1;transform:none}}
 
 /* ---------- Marquee genérico ---------- */
@@ -158,7 +160,7 @@
 .lp3-marquee-track{width:max-content;display:flex;animation:lp3-marquee-left var(--lp3-duration,48s) linear infinite;will-change:transform}
 .lp3-marquee-track.is-right{animation-name:lp3-marquee-right}
 .lp3-marquee-group{flex:0 0 auto;display:flex;align-items:stretch;gap:var(--gap);padding-right:var(--gap)}
-.lp3-marquee:hover .lp3-marquee-track,.lp3-marquee:focus-within .lp3-marquee-track{animation-play-state:paused}
+.lp3-marquee:hover .lp3-marquee-track,.lp3-marquee:has(:focus-visible) .lp3-marquee-track{animation-play-state:paused}
 
 /* ---------- Indicadores ---------- */
 .lp3-indicators{margin-top:60px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -322,16 +324,17 @@
 .lp3-dialog-inner{position:relative;max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px}
 .lp3-dialog-close{position:absolute;z-index:5;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(8,9,11,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .lp3-dialog-close:hover{background:var(--k7-blue)}
-.lp3-lightbox{width:min(1100px,calc(100% - 24px))}
-.lp3-lightbox-inner{position:relative;max-height:calc(100dvh - 24px);overflow:auto;border-radius:22px;background:#fff;color:var(--k7-black)}
+.lp3-lightbox{width:min(1100px,calc(100% - 24px));height:calc(100dvh - 24px)}
+.lp3-lightbox-inner{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#fff;color:var(--k7-black)}
+.lp3-lightbox-head{flex:0 0 auto;min-height:64px;padding:10px 12px 10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e9ecf1;background:#f3f5f8}
+.lp3-lightbox-head strong{min-width:0;font-family:var(--font-sora),sans-serif;font-size:17px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lp3-lightbox-head .lp3-dialog-close{position:static;flex:0 0 auto;border-color:transparent;background:var(--k7-black)}
+.lp3-lightbox-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#eef1f5}
+.lp3-lightbox-scroll>img{display:block;width:100%;height:auto}
 .lp3-lightbox-shot{position:relative;aspect-ratio:1200/630;background:#eef1f5}
 .lp3-lightbox-shot img{object-fit:contain}
-.lp3-lightbox-meta{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.lp3-lightbox-meta strong{font-family:var(--font-sora),sans-serif;font-size:18px}
-.lp3-lightbox-meta p{margin:6px 0 0;color:#5c626b;font-size:14px;line-height:1.6}
-.lp3-lightbox-meta a{flex:0 0 auto;padding:12px 18px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--k7-black);color:#fff;font-family:var(--font-sora),sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.lp3-lightbox-meta a svg{width:16px;height:16px}
-.lp3-lightbox-meta a:hover{background:var(--k7-blue)}
+.lp3-lightbox:focus-visible{outline:none}
+html:has(.lp3-lightbox[open]){overflow:hidden}
 
 /* ---------- Botões "shiny" (borda cônica animada, adaptada à paleta K7) ---------- */
 @property --lp3-ga{syntax:"<angle>";initial-value:0deg;inherits:false}
@@ -512,7 +515,10 @@
   .lp3-anatomy thead th:nth-child(2),.lp3-anatomy td:nth-child(2){display:none}
   .lp3-anatomy tbody th{font-size:14px}
   .lp3-anatomy-foot strong{font-size:17px}
-  .lp3-lightbox-meta{flex-direction:column;align-items:flex-start}
+  .lp3-lightbox{width:100%;height:100dvh;max-height:100dvh}
+  .lp3-lightbox-inner{border-radius:0}
+  .lp3-lightbox-head{padding-left:16px}
+  .lp3-lightbox-head strong{font-size:15px}
   .lp3-faq-item button{padding:18px;font-size:14.5px}
   .lp3-faq-answer p{padding:0 18px 18px}
   .lp3-form-card{border-radius:24px}

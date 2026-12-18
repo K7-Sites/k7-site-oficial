@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import type { Dict, Lang } from "./i18n";
+import projectPrints from "./project-prints.json";
 import { WhatsappWidget } from "./whatsapp-widget";
 
 export const whatsappBase = "https://wa.me/5511992108602?text=";
@@ -45,6 +46,8 @@ export type LandingContent = {
     items: Record<Lang, readonly string[]>;
   };
 };
+
+type ProjectPrint = { width: number; height: number; slices: { src: string; height: number }[] };
 
 export type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
 
@@ -271,14 +274,41 @@ export function Marquee({ children, direction = "left", duration = 48, className
 
 export function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
   const label = lang === "en" ? project.labelEn : project.label;
+  // O card inteiro abre o modal; o selo "Ampliar" fica só como indicação visual.
   return <article className="lp3-project">
-    <div className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></div>
-    <div className="lp3-project-shot">
-      <Image src={project.src} alt={t.preview + " " + label} fill sizes="(max-width: 620px) 82vw, 460px" />
-      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>{t.zoom} <Arrow /></button>
-    </div>
-    <footer><strong>{label}</strong></footer>
+    <button type="button" className="lp3-project-open" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>
+      <span className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></span>
+      <span className="lp3-project-shot">
+        <Image src={project.src} alt={t.preview + " " + label} fill sizes="(max-width: 620px) 82vw, 460px" />
+        <span className="lp3-zoom" aria-hidden="true">{t.zoom} <Arrow /></span>
+      </span>
+      <span className="lp3-project-name">{label}</span>
+    </button>
   </article>;
+}
+
+/**
+ * Modal do portfólio: nome do projeto e o print da página inteira, em largura total,
+ * com rolagem manual. O print vem fatiado (scripts/project-print.mjs) para respeitar o
+ * limite de altura do WebP/AVIF e não estourar a memória do celular; as fatias seguintes
+ * carregam sob demanda. Projetos ainda sem print completo mostram a imagem do card.
+ */
+export function ProjectViewer({ project, dialogRef, onClose, t, lang }: { project: Project | null; dialogRef: RefObject<HTMLDialogElement | null>; onClose: () => void; t: Dict["portfolio"]; lang: Lang }) {
+  const label = project ? (lang === "en" ? project.labelEn : project.label) : t.pill;
+  const print = project ? (projectPrints as Record<string, ProjectPrint>)[project.id] : undefined;
+  return <dialog ref={dialogRef} className="lp3-dialog lp3-lightbox" aria-label={label} onClose={onClose}>
+    {project && <div className="lp3-lightbox-inner">
+      <header className="lp3-lightbox-head">
+        <strong>{label}</strong>
+        <button type="button" className="lp3-dialog-close" aria-label={t.close} onClick={() => dialogRef.current?.close()}>×</button>
+      </header>
+      <div className="lp3-lightbox-scroll" key={project.id}>
+        {print
+          ? print.slices.map((slice, index) => <Image key={slice.src} src={slice.src} alt={index === 0 ? t.previewBig + " " + label : ""} width={print.width} height={slice.height} sizes="(max-width: 1100px) 100vw, 1100px" loading={index === 0 ? "eager" : "lazy"} />)
+          : <div className="lp3-lightbox-shot"><Image src={project.src} alt={t.previewBig + " " + label} fill sizes="(max-width: 1100px) 100vw, 1100px" /></div>}
+      </div>
+    </div>}
+  </dialog>;
 }
 
 /** Seletor de idioma (PT/EN) do topo. */
@@ -445,13 +475,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         </div>
       </dialog>
 
-      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? (lang === "en" ? zoomed.labelEn : zoomed.label) : t.portfolio.pill} onClose={() => setZoomed(null)}>
-        {zoomed && <div className="lp3-lightbox-inner">
-          <button type="button" className="lp3-dialog-close" aria-label={t.portfolio.close} onClick={() => projectDialogRef.current?.close()}>×</button>
-          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + (lang === "en" ? zoomed.labelEn : zoomed.label)} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
-          <div className="lp3-lightbox-meta"><div><strong>{lang === "en" ? zoomed.labelEn : zoomed.label}</strong><p>{lang === "en" ? zoomed.descriptionEn : zoomed.description}</p></div></div>
-        </div>}
-      </dialog>
+      <ProjectViewer project={zoomed} dialogRef={projectDialogRef} onClose={() => setZoomed(null)} t={t.portfolio} lang={lang} />
 
       <div className="lp3-progress" aria-hidden="true" />
 
