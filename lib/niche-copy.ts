@@ -7,8 +7,12 @@ type Pair = [string, string];
 export type NicheCopy = {
   /** Terceira linha do título da hero (em cinza). */
   l3: string;
-  /** Texto alternativo do mockup da hero. */
+  /** Texto alternativo do mockup da seção de apresentação (abaixo da hero). */
   mockupAlt: string;
+  /** Seção de apresentação abaixo da hero: título, complemento em cinza e parágrafo. */
+  introTitle: string;
+  introMuted: string;
+  introText: string;
   portfolio: string;
   strip: string[];
   plans: string;
@@ -45,6 +49,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "com sobriedade e autoridade",
       mockupAlt: "Exemplo de site para escritório de advocacia aberto em um notebook",
+      introTitle: "Uma página que apresenta o seu escritório",
+      introMuted: "com clareza e dentro das regras da OAB",
+      introText: "Áreas de atuação, trajetória da equipe e canais de contato organizados numa página séria e fácil de ler, para o cliente entender rápido se você pode ajudar no caso dele.",
       portfolio: "Projetos reais de diferentes áreas. Para a advocacia, o foco é apresentar o escritório com seriedade, explicar as áreas de atuação e facilitar o primeiro contato, sempre dentro das regras da OAB.",
       strip: ["Áreas de atuação", "Sobriedade", "Ética da OAB", "Autoridade", "Atendimento online", "SEO jurídico", "WhatsApp do escritório", "Mobile-first"],
       plans: "Do escritório individual à banca com várias áreas: a proposta é montada a partir das áreas de atuação, do público e da forma como você atende.",
@@ -59,6 +66,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "with sobriety and authority",
       mockupAlt: "Example of a law firm website open on a laptop",
+      introTitle: "A page that presents your firm",
+      introMuted: "clearly and within the bar's rules",
+      introText: "Practice areas, the team's background and contact channels organized on a serious, easy-to-read page, so clients quickly understand whether you can help with their case.",
       portfolio: "Real projects from different industries. For law firms, the focus is presenting the practice seriously, explaining practice areas and making the first contact easy, always within the Brazilian Bar (OAB) rules.",
       strip: ["Practice areas", "Sobriety", "OAB ethics", "Authority", "Online service", "Legal SEO", "Firm WhatsApp", "Mobile-first"],
       plans: "From solo lawyers to firms with several practice areas: each proposal is built from your practice areas, your audience and how you serve clients.",
@@ -75,6 +85,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "que passam segurança ao paciente",
       mockupAlt: "Exemplo ilustrativo de site para clínica odontológica no notebook, tablet e celular",
+      introTitle: "Uma presença digital à altura",
+      introMuted: "do cuidado do seu consultório",
+      introText: "Tratamentos, estrutura, equipe e agendamento apresentados com clareza, para o paciente chegar à consulta já confiando na clínica. Tudo dentro das normas do CFO.",
       portfolio: "Projetos reais de diferentes áreas, incluindo clínicas odontológicas. O objetivo é sempre o mesmo: mostrar os tratamentos com clareza e facilitar o agendamento.",
       strip: ["Tratamentos", "Agendamento fácil", "Normas do CFO", "Clínica geral", "Ortodontia", "Implantes", "Estética dental", "Mobile-first"],
       plans: "Do consultório individual à clínica com vários especialistas: a proposta é montada conforme os tratamentos, a equipe e a forma de agendamento.",
@@ -89,6 +102,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "that make patients feel safe",
       mockupAlt: "Illustrative example of a dental clinic website on laptop, tablet and phone",
+      introTitle: "An online presence that matches",
+      introMuted: "the care of your practice",
+      introText: "Treatments, facilities, team and booking presented clearly, so patients arrive at the appointment already trusting the clinic. All within the dental council rules.",
       portfolio: "Real projects from different industries, including dental clinics. The goal is always the same: present treatments clearly and make booking easy.",
       strip: ["Treatments", "Easy booking", "CFO rules", "General dentistry", "Orthodontics", "Implants", "Cosmetic dentistry", "Mobile-first"],
       plans: "From solo practices to clinics with several specialists: each proposal is built around your treatments, team and booking process.",
@@ -105,6 +121,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "que enchem a agenda de orçamentos",
       mockupAlt: "Exemplo ilustrativo de site de higienização de estofados aberto no celular",
+      introTitle: "Mostre o seu serviço",
+      introMuted: "antes de o cliente pedir o orçamento",
+      introText: "Tipos de estofado, regiões atendidas e como funciona a higienização explicados de forma objetiva, com o pedido de orçamento a um toque pelo WhatsApp.",
       portfolio: "Projetos reais de diferentes áreas, incluindo higienização de estofados. O foco é mostrar o serviço, as regiões atendidas e levar direto ao pedido de orçamento.",
       strip: ["Sofás", "Colchões", "Poltronas", "Bancos automotivos", "Regiões atendidas", "Orçamento rápido", "Antes e depois", "Mobile-first"],
       plans: "Do profissional autônomo à empresa com equipe: a proposta é montada conforme os serviços, as regiões atendidas e a forma de orçamento.",
@@ -119,6 +138,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "that fill your schedule with quotes",
       mockupAlt: "Illustrative example of an upholstery cleaning website on a phone",
+      introTitle: "Show your service",
+      introMuted: "before the client asks for a quote",
+      introText: "Upholstery types, service areas and how the cleaning works explained objectively, with the quote request one tap away on WhatsApp.",
       portfolio: "Real projects from different industries, including upholstery cleaning. The focus is showing the service, the areas served and leading straight to a quote request.",
       strip: ["Sofas", "Mattresses", "Armchairs", "Car seats", "Areas served", "Fast quotes", "Before and after", "Mobile-first"],
       plans: "From solo professionals to companies with a team: each proposal is built around your services, areas served and quote process.",
@@ -135,6 +157,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "com acolhimento e ética",
       mockupAlt: "Exemplo ilustrativo de site para psicólogo aberto em um notebook",
+      introTitle: "Uma página acolhedora",
+      introMuted: "para o primeiro contato com o paciente",
+      introText: "Abordagem, atendimento online e presencial e forma de agendamento apresentados com cuidado, para quem procura ajuda se sentir à vontade para escrever. Conteúdo alinhado às orientações do CFP.",
       portfolio: "Projetos reais de diferentes áreas. Para a psicologia, o foco é acolher quem chega, explicar a abordagem e as modalidades de atendimento e facilitar o primeiro contato.",
       strip: ["Acolhimento", "Atendimento online", "Presencial", "Normas do CFP", "Abordagens", "Sigilo", "Agendamento", "Mobile-first"],
       plans: "Do consultório individual ao espaço com vários profissionais: a proposta é montada conforme as abordagens, as modalidades e a forma de agendamento.",
@@ -149,6 +174,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "with warmth and ethics",
       mockupAlt: "Illustrative example of a psychologist's website on a laptop",
+      introTitle: "A welcoming page",
+      introMuted: "for the first contact with your client",
+      introText: "Approach, online and in-person sessions and how to book presented with care, so people looking for help feel comfortable reaching out. Content aligned with the psychology council guidelines.",
       portfolio: "Real projects from different industries. For psychology, the focus is welcoming visitors, explaining your approach and session types, and making the first contact easy.",
       strip: ["Warmth", "Online sessions", "In person", "CFP rules", "Approaches", "Confidentiality", "Booking", "Mobile-first"],
       plans: "From solo practices to spaces with several professionals: each proposal is built around your approaches, session types and booking process.",
@@ -165,6 +193,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "com estilo e agenda cheia",
       mockupAlt: "Site de barbearia desenvolvido pela K7 Sites aberto em um notebook",
+      introTitle: "A identidade da sua barbearia",
+      introMuted: "também no digital",
+      introText: "Serviços, combos, fotos do espaço e agendamento num só lugar, com o visual da sua marca e o WhatsApp sempre à mão.",
       portfolio: "Projetos reais de diferentes áreas, incluindo barbearia. O foco é mostrar o estilo da casa, os serviços e deixar o agendamento a um toque.",
       strip: ["Corte", "Barba", "Combos", "Agendamento", "Estilo da casa", "Galeria", "Localização", "Mobile-first"],
       plans: "Da barbearia de uma cadeira à rede com várias unidades: a proposta é montada conforme os serviços, a identidade da casa e a forma de agendamento.",
@@ -179,6 +210,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "with style and a full schedule",
       mockupAlt: "Barbershop website built by K7 Sites open on a laptop",
+      introTitle: "Your barbershop's identity",
+      introMuted: "online too",
+      introText: "Services, combos, photos of the space and booking in one place, with your brand's look and WhatsApp always at hand.",
       portfolio: "Real projects from different industries, including a barbershop. The focus is showing the shop's style and services, and putting booking one tap away.",
       strip: ["Haircut", "Beard", "Combos", "Booking", "House style", "Gallery", "Location", "Mobile-first"],
       plans: "From one-chair shops to chains with several locations: each proposal is built around your services, your shop's identity and your booking process.",
@@ -195,6 +229,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "que passam confiança e geram chamados",
       mockupAlt: "Exemplo ilustrativo de site para eletricista aberto em um notebook",
+      introTitle: "Confiança para quem precisa",
+      introMuted: "de um eletricista agora",
+      introText: "Serviços, área de atendimento e cuidados com segurança apresentados de forma direta, para o cliente entender o que você faz e chamar sem complicação.",
       portfolio: "Projetos reais de diferentes áreas, incluindo serviços elétricos e climatização. O foco é mostrar os serviços, a região atendida e facilitar o pedido de orçamento.",
       strip: ["Instalações", "Manutenção", "Quadros elétricos", "Visitas técnicas", "Residencial", "Comercial", "Segurança", "Mobile-first"],
       plans: "Do eletricista autônomo à empresa de instalações: a proposta é montada conforme os serviços, a região atendida e a forma de orçamento.",
@@ -209,6 +246,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "that build trust and bring calls",
       mockupAlt: "Illustrative example of an electrician's website on a laptop",
+      introTitle: "Trust for people who need",
+      introMuted: "an electrician right now",
+      introText: "Services, service area and safety practices presented directly, so clients understand what you do and get in touch without hassle.",
       portfolio: "Real projects from different industries, including electrical and air conditioning services. The focus is showing services and the area served, and making quote requests easy.",
       strip: ["Installations", "Maintenance", "Electrical panels", "Technical visits", "Residential", "Commercial", "Safety", "Mobile-first"],
       plans: "From independent electricians to installation companies: each proposal is built around your services, area served and quote process.",
@@ -225,6 +265,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     pt: {
       l3: "com elegância e responsabilidade",
       mockupAlt: "Exemplo ilustrativo de site de harmonização facial no notebook e no celular",
+      introTitle: "Uma apresentação elegante",
+      introMuted: "e responsável dos seus procedimentos",
+      introText: "Procedimentos, avaliação individual e orientações prévias explicados com responsabilidade, sem promessa de resultado, e com o agendamento da avaliação a um clique.",
       portfolio: "Projetos reais de diferentes áreas. Para a harmonização facial, o foco é apresentar os procedimentos com elegância e responsabilidade e levar à avaliação.",
       strip: ["Avaliação individual", "Preenchimento", "Toxina botulínica", "Bioestimuladores", "Elegância", "Normas do conselho", "Agendamento", "Mobile-first"],
       plans: "Da profissional autônoma à clínica com vários procedimentos: a proposta é montada conforme os procedimentos, o público e a forma de avaliação.",
@@ -239,6 +282,9 @@ export const nicheCopy: Record<string, { pt: NicheCopy; en: NicheCopy }> = {
     en: {
       l3: "with elegance and responsibility",
       mockupAlt: "Illustrative example of a facial aesthetics website on laptop and phone",
+      introTitle: "An elegant and responsible",
+      introMuted: "presentation of your procedures",
+      introText: "Procedures, individual assessment and pre-procedure guidance explained responsibly, with no promise of results, and assessment booking one click away.",
       portfolio: "Real projects from different industries. For facial aesthetics, the focus is presenting procedures with elegance and responsibility and leading to an assessment.",
       strip: ["Individual assessment", "Fillers", "Botulinum toxin", "Biostimulators", "Elegance", "Council rules", "Booking", "Mobile-first"],
       plans: "From independent professionals to clinics with many procedures: each proposal is built around your procedures, audience and assessment process.",

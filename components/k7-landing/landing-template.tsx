@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroLeadForm } from "@/components/hero-lead-form";
 import { trackEvent } from "@/lib/analytics";
 import type { Dict, Lang } from "./i18n";
+import projectPrints from "./project-prints.json";
 import { WhatsappWidget } from "./whatsapp-widget";
 
 export const whatsappBase = "https://wa.me/5511992108602?text=";
@@ -30,9 +31,23 @@ export type LandingContent = {
   leadContext?: { slug: string; product: string; niche: string };
   /** Projetos do nicho que aparecem primeiro no portfólio. */
   featuredProjects?: string[];
-  /** Mockup exibido na hero no lugar do parágrafo (páginas de nicho). */
-  heroMockup?: { image?: string; screenshot?: string; alt: Record<Lang, string>; caption: Record<Lang, string> };
+  /**
+   * Seção de apresentação logo abaixo da hero (páginas de nicho): texto à esquerda e
+   * mockup à direita. Quando existe, a hero mostra só o título e os botões.
+   */
+  intro?: {
+    image?: string;
+    screenshot?: string;
+    alt: Record<Lang, string>;
+    pill: Record<Lang, string>;
+    title: Record<Lang, string>;
+    muted: Record<Lang, string>;
+    text: Record<Lang, string>;
+    items: Record<Lang, readonly string[]>;
+  };
 };
+
+type ProjectPrint = { width: number; height: number; slices: { src: string; height: number }[] };
 
 export type Project = { id: string; label: string; labelEn: string; src: string; description: string; descriptionEn: string };
 
@@ -49,6 +64,8 @@ export const projects: Project[] = [
   { id: "barbearia", label: "Barbearia", labelEn: "Barbershop", src: "/projetos-k7/barbearia.png", description: "Landing page para barbearia com apresentação dos serviços, posicionamento premium e chamadas diretas para agendamento.", descriptionEn: "Barbershop landing page presenting services, premium positioning and direct booking calls." },
   { id: "eletricista", label: "LS Climatização", labelEn: "LS Climatização", src: "/projetos-k7/ls-climatizacao.png", description: "Site de serviço local para climatização e elétrica, com oferta clara, confiança e contato rápido pelo WhatsApp.", descriptionEn: "Local service website for air conditioning and electrical work, with a clear offer, trust and fast WhatsApp contact." },
   { id: "advocacia", label: "Advocacia", labelEn: "Law firm", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato.", descriptionEn: "Law firm website focused on authority, practice areas, trust and easy contact." },
+  { id: "henriques-marques", label: "Henriques Marques Engenharia", labelEn: "Henriques Marques Engineering", src: "/projetos-k7/henriques-marques.webp", description: "Site de engenharia elétrica com áreas de atuação, obras realizadas, marcas atendidas e pedido de orçamento.", descriptionEn: "Electrical engineering website with service areas, completed projects, client brands and quote requests." },
+  { id: "ns-clean", label: "NS Clean Lavanderia", labelEn: "NS Clean Laundry", src: "/projetos-k7/ns-clean.webp", description: "Site para lavanderia e higienização de estofados em Nova Serrana, com serviços, antes e depois, avaliações e pedido de orçamento.", descriptionEn: "Laundry and upholstery cleaning website in Nova Serrana, with services, before and after, reviews and quote requests." },
 ];
 
 export const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
@@ -193,6 +210,31 @@ export function NicheTypewriter({ t }: { t: Dict["hero"] }) {
   return <><span className="lp3-sr">{t.srNiches}</span><span aria-hidden="true">{t.eyebrow} <b>{text}</b><i className="lp3-caret" /></span></>;
 }
 
+/**
+ * Título principal com efeito de digitação feito só com CSS.
+ * Todas as letras já vêm no HTML (SEO) e ocupam o espaço final desde o início
+ * (sem CLS): a animação apenas revela cada letra em sequência, com cursor azul
+ * que acompanha a digitação e some ao terminar. Leitores de tela recebem o
+ * título inteiro pelo aria-label, e em prefers-reduced-motion o título já
+ * aparece pronto (as animações são desligadas no bloco de movimento reduzido).
+ */
+export function TypedTitle({ id, parts }: { id?: string; parts: readonly { text: string; className: string }[] }) {
+  const full = parts.map(part => part.text).join(" ");
+  const total = parts.reduce((sum, part) => sum + Array.from(part.text).length, 0);
+  // ~40–55 ms por letra; títulos longos aceleram um pouco para não passar de ~3 s.
+  const speed = Math.round(Math.min(55, Math.max(30, 3000 / Math.max(total, 1))));
+  let index = 0;
+  return <h1 id={id} className="lp3-typed" aria-label={full} style={{ "--lp3-type-speed": `${speed}ms` } as CSSProperties}>
+    {parts.map((part, partIndex) => <span key={partIndex}>
+      {partIndex > 0 && " "}
+      <span className={part.className}>{Array.from(part.text).map((char, charIndex) => {
+        const i = index++;
+        return <span key={charIndex} className={i === total - 1 ? "lp3-ch is-last" : "lp3-ch"} style={{ "--i": i } as CSSProperties}>{char}</span>;
+      })}</span>
+    </span>)}
+  </h1>;
+}
+
 /** Contador que termina exatamente no valor final; rótulo acessível fixo. */
 export function Counter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -222,26 +264,59 @@ export function Counter({ value, suffix, label }: { value: number; suffix: strin
   </article>;
 }
 
-/** Faixa infinita: a primeira cópia é acessível, a segunda é decorativa e inerte. */
+/** Faixa infinita: a primeira cópia é acessível; a segunda só fecha o loop visual (fora do leitor de tela e do Tab).*/
 export function Marquee({ children, direction = "left", duration = 48, className = "" }: { children: ReactNode; direction?: "left" | "right"; duration?: number; className?: string }) {
+  // A cópia que fecha o loop fica fora do leitor de tela e do Tab, mas continua
+  // respondendo ao mouse/toque (com `inert` os cards copiados não tinham hover nem clique).
+  const cloneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    cloneRef.current?.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [tabindex]").forEach(el => el.setAttribute("tabindex", "-1"));
+  });
   return <div className={"lp3-marquee " + className} style={{ "--lp3-duration": duration + "s" } as CSSProperties}>
     <div className={"lp3-marquee-track is-" + direction}>
       <div className="lp3-marquee-group">{children}</div>
-      <div className="lp3-marquee-group" aria-hidden="true" inert>{children}</div>
+      <div className="lp3-marquee-group" aria-hidden="true" ref={cloneRef}>{children}</div>
     </div>
   </div>;
 }
 
 export function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
   const label = lang === "en" ? project.labelEn : project.label;
+  // O card inteiro abre o modal; o selo "Ver projeto" fica só como indicação visual.
   return <article className="lp3-project">
-    <div className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></div>
-    <div className="lp3-project-shot">
-      <Image src={project.src} alt={t.preview + " " + label} fill sizes="(max-width: 620px) 82vw, 460px" />
-      <button type="button" className="lp3-zoom" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>{t.zoom} <Arrow /></button>
-    </div>
-    <footer><strong>{label}</strong></footer>
+    <button type="button" className="lp3-project-open" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>
+      <span className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></span>
+      <span className="lp3-project-shot">
+        <Image src={project.src} alt={t.preview + " " + label} fill sizes="(max-width: 620px) 82vw, 460px" />
+        <span className="lp3-zoom" aria-hidden="true">{t.zoom} <Arrow /></span>
+      </span>
+      <span className="lp3-project-name">{label}</span>
+    </button>
   </article>;
+}
+
+/**
+ * Modal do portfólio: nome do projeto e o print da página inteira, em largura total,
+ * com rolagem manual. O print vem fatiado (scripts/project-print.mjs) para respeitar o
+ * limite de altura do WebP/AVIF e não estourar a memória do celular; as fatias seguintes
+ * carregam sob demanda. Projetos ainda sem print completo mostram a imagem do card.
+ */
+export function ProjectViewer({ project, dialogRef, onClose, t, lang }: { project: Project | null; dialogRef: RefObject<HTMLDialogElement | null>; onClose: () => void; t: Dict["portfolio"]; lang: Lang }) {
+  const label = project ? (lang === "en" ? project.labelEn : project.label) : t.pill;
+  const print = project ? (projectPrints as Record<string, ProjectPrint>)[project.id] : undefined;
+  return <dialog ref={dialogRef} className="lp3-dialog lp3-lightbox" aria-label={label} onClose={onClose}>
+    {project && <div className="lp3-lightbox-inner">
+      <header className="lp3-lightbox-head">
+        <strong>{label}</strong>
+        <button type="button" className="lp3-dialog-close" aria-label={t.close} onClick={() => dialogRef.current?.close()}>×</button>
+      </header>
+      <div className="lp3-lightbox-scroll" key={project.id}>
+        {print
+          ? print.slices.map((slice, index) => <Image key={slice.src} src={slice.src} alt={index === 0 ? t.previewBig + " " + label : ""} width={print.width} height={slice.height} sizes="(max-width: 1100px) 100vw, 1100px" loading={index === 0 ? "eager" : "lazy"} />)
+          : <div className="lp3-lightbox-shot"><Image src={project.src} alt={t.previewBig + " " + label} fill sizes="(max-width: 1100px) 100vw, 1100px" /></div>}
+      </div>
+    </div>}
+  </dialog>;
 }
 
 /** Seletor de idioma (PT/EN) do topo. */
@@ -373,7 +448,7 @@ export function useLp3Page(refs: RefObject<HTMLDialogElement | null>[]) {
 }
 
 export function LandingTemplate({ content }: { content: LandingContent }) {
-  const { dict, pagePath, leadContext, featuredProjects = [], heroMockup } = content;
+  const { dict, pagePath, leadContext, featuredProjects = [], intro } = content;
   const contactDialogRef = useRef<HTMLDialogElement>(null);
   const projectDialogRef = useRef<HTMLDialogElement>(null);
   const { lang, changeLang, pastHero } = useLp3Page([contactDialogRef, projectDialogRef]);
@@ -408,13 +483,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
         </div>
       </dialog>
 
-      <dialog ref={projectDialogRef} className="lp3-dialog lp3-lightbox" aria-label={zoomed ? (lang === "en" ? zoomed.labelEn : zoomed.label) : t.portfolio.pill} onClose={() => setZoomed(null)}>
-        {zoomed && <div className="lp3-lightbox-inner">
-          <button type="button" className="lp3-dialog-close" aria-label={t.portfolio.close} onClick={() => projectDialogRef.current?.close()}>×</button>
-          <div className="lp3-lightbox-shot"><Image src={zoomed.src} alt={t.portfolio.previewBig + " " + (lang === "en" ? zoomed.labelEn : zoomed.label)} fill sizes="(max-width: 1100px) 94vw, 1040px" /></div>
-          <div className="lp3-lightbox-meta"><div><strong>{lang === "en" ? zoomed.labelEn : zoomed.label}</strong><p>{lang === "en" ? zoomed.descriptionEn : zoomed.description}</p></div></div>
-        </div>}
-      </dialog>
+      <ProjectViewer project={zoomed} dialogRef={projectDialogRef} onClose={() => setZoomed(null)} t={t.portfolio} lang={lang} />
 
       <div className="lp3-progress" aria-hidden="true" />
 
@@ -434,20 +503,15 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       </header>
 
       {/* HERO — fica fixa enquanto o portfólio sobe por cima (efeito cortina) */}
-      <section className={heroMockup ? "lp3-hero has-mockup" : "lp3-hero"} aria-labelledby="lp3-hero-title">
+      <section className="lp3-hero" aria-labelledby="lp3-hero-title">
         <div className="lp3-hero-grid" aria-hidden="true" />
         <div className="lp3-hero-glow" aria-hidden="true" />
         <div className="lp3-towers is-left" aria-hidden="true"><div className="lp3-tower t1" /><div className="lp3-tower t2" /></div>
         <div className="lp3-towers is-right" aria-hidden="true"><div className="lp3-tower t2" /><div className="lp3-tower t1" /></div>
         <div className="lp3-hero-content">
           <p className="lp3-hero-eyebrow lp3-anim-down"><span className="lp3-dot" aria-hidden="true" /><NicheTypewriter t={t.hero} key={lang} /></p>
-          <h1 id="lp3-hero-title" className="lp3-anim-up" style={{ animationDelay: "120ms" }}><span className="lp3-line">{t.hero.l1}</span> <span className="lp3-line">{t.hero.l2}</span> <span className="lp3-muted">{t.hero.l3}</span></h1>
-          {heroMockup ? <figure className="lp3-hero-mockup lp3-anim-up" style={{ animationDelay: "240ms" }}>
-            {heroMockup.image
-              ? <Image src={heroMockup.image} alt={heroMockup.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 46vw" priority />
-              : heroMockup.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={heroMockup.screenshot} alt={heroMockup.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 40vw" priority /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
-            <figcaption>{heroMockup.caption[lang]}</figcaption>
-          </figure> : <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>}
+          <TypedTitle key={lang} id="lp3-hero-title" parts={[{ text: t.hero.l1, className: "lp3-line" }, { text: t.hero.l2, className: "lp3-line" }, { text: t.hero.l3, className: "lp3-muted" }]} />
+          {!intro && <p className="lp3-hero-text lp3-anim-up" style={{ animationDelay: "240ms" }}>{t.hero.text}</p>}
           <div className="lp3-hero-actions lp3-anim-up" style={{ animationDelay: "360ms" }}>
             <Cta location="hero" onOpen={openContactDialog}>{t.cta}</Cta>
             <a className="lp3-btn lp3-btn-ghost" href="#portfolio"><span className="lp3-btn-label">{t.hero.secondary}</span><i aria-hidden="true"><Arrow /></i></a>
@@ -456,8 +520,26 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       </section>
 
       <div className="lp3-stack">
+        {/* APRESENTAÇÃO DO NICHO — texto à esquerda e mockup à direita */}
+        {intro && <section className="lp3-section lp3-white lp3-curtain lp3-intro" aria-labelledby="lp3-intro-title">
+          <div className="lp3-wrap lp3-intro-grid">
+            <div className="lp3-intro-copy lp3-reveal">
+              <Pill light>{intro.pill[lang]}</Pill>
+              <h2 id="lp3-intro-title">{intro.title[lang]} <span className="lp3-muted">{intro.muted[lang]}</span></h2>
+              <p>{intro.text[lang]}</p>
+              <ul>{intro.items[lang].map(item => <li key={item}><Check />{item}</li>)}</ul>
+              <Cta location="intro" onOpen={openContactDialog}>{t.cta}</Cta>
+            </div>
+            <figure className="lp3-intro-mockup lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>
+              {intro.image
+                ? <Image src={intro.image} alt={intro.alt[lang]} width={1536} height={1024} sizes="(max-width: 860px) 92vw, 52vw" />
+                : intro.screenshot && <div className="lp3-laptop"><div className="lp3-laptop-screen"><Image src={intro.screenshot} alt={intro.alt[lang]} width={1200} height={630} sizes="(max-width: 860px) 84vw, 46vw" /></div><div className="lp3-laptop-base" aria-hidden="true" /></div>}
+            </figure>
+          </div>
+        </section>}
+
         {/* PORTFÓLIO */}
-        <section className="lp3-section lp3-white lp3-curtain" id="portfolio" aria-labelledby="lp3-portfolio-title">
+        <section className={intro ? "lp3-section lp3-white" : "lp3-section lp3-white lp3-curtain"} id="portfolio" aria-labelledby="lp3-portfolio-title">
           <div className="lp3-wrap lp3-split-head">
             <div className="lp3-reveal"><Pill light>{t.portfolio.pill}</Pill><h2 id="lp3-portfolio-title">{t.portfolio.title} <span className="lp3-muted">{t.portfolio.muted}</span></h2></div>
             <p className="lp3-reveal" style={{ "--d": "120ms" } as CSSProperties}>{t.portfolio.text}</p>

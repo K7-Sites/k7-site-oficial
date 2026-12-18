@@ -41,11 +41,17 @@ export async function submitSiteLead(request: NextRequest, origin?: "criacao-LP"
     return NextResponse.json({ message: "Confira os detalhes do projeto." }, { status: 422 });
   }
 
+  // Página onde o formulário foi enviado. Vai junto da mensagem do lead porque o
+  // CRM ainda não tem campo próprio para isso; não interfere nas UTMs/campanha.
+  const pagePath = typeof data.page_path === "string" && /^\/[^\s?#]{0,254}$/.test(data.page_path) ? data.page_path : null;
+  const originalMessage = typeof data.project_message === "string" ? data.project_message : "";
+  const projectMessage = pagePath ? ("Página de origem: " + pagePath + (originalMessage ? " | " + originalMessage : "")).slice(0, 3000) : originalMessage;
+
   try {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ name: data.name.trim(), phone: data.phone, service: data.service, service_id: data.service_id, submission_id: data.submission_id, website: "", ...Object.fromEntries(utmFields.filter(field => typeof data[field] === "string").map(field => [field, data[field]])), ...(origin ? { origin, ...(typeof data.project_type === "string" ? { project_type: data.project_type } : {}), ...(typeof data.project_goal === "string" ? { project_goal: data.project_goal } : {}), ...(typeof data.project_message === "string" ? { project_message: data.project_message } : {}) } : {}) }),
+      body: JSON.stringify({ name: data.name.trim(), phone: data.phone, service: data.service, service_id: data.service_id, submission_id: data.submission_id, website: "", ...Object.fromEntries(utmFields.filter(field => typeof data[field] === "string").map(field => [field, data[field]])), ...(origin ? { origin, ...(typeof data.project_type === "string" ? { project_type: data.project_type } : {}), ...(typeof data.project_goal === "string" ? { project_goal: data.project_goal } : {}) } : {}), ...((origin || pagePath) && projectMessage ? { project_message: projectMessage } : {}) }),
       cache: "no-store",
       signal: AbortSignal.timeout(10000),
     });

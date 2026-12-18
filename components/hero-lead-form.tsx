@@ -87,6 +87,7 @@ export function HeroLeadForm({ placement = "hero", copy = defaultCopy, leadConte
           service_id: services.find(item => item.value === values.get("service"))?.service_id ?? null,
           website: values.get("website"),
           submission_id: submissionId.current,
+          page_path: window.location.pathname,
           ...(leadContext ? { project_type: `${leadContext.product} para ${leadContext.niche}`, project_message: `Origem do lead: /${leadContext.slug} | Produto: ${leadContext.product} | Nicho: ${leadContext.niche}` } : {}),
           ...(placement === "lp-capture" ? {
             project_type: "Captação Instagram",

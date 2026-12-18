@@ -20,7 +20,7 @@ export default function NotFound() {
     <main className="k7-legal-page">
       <Link className="k7-legal-back" href="/">← Voltar ao site</Link>
       <p className="k7-legal-eyebrow">ERRO 404</p>
-      <h1>Página <span>não encontrada</span></h1>
+      <h1 className="k7-title-fade">Página <span>não encontrada</span></h1>
       <p className="k7-legal-lead">O endereço que você acessou não existe ou mudou de lugar. Veja abaixo os caminhos mais procurados.</p>
       <article className="k7-legal-content">
         <ul>{links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
