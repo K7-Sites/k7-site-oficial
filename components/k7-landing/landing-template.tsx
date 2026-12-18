@@ -64,6 +64,8 @@ export const projects: Project[] = [
   { id: "barbearia", label: "Barbearia", labelEn: "Barbershop", src: "/projetos-k7/barbearia.png", description: "Landing page para barbearia com apresentação dos serviços, posicionamento premium e chamadas diretas para agendamento.", descriptionEn: "Barbershop landing page presenting services, premium positioning and direct booking calls." },
   { id: "eletricista", label: "LS Climatização", labelEn: "LS Climatização", src: "/projetos-k7/ls-climatizacao.png", description: "Site de serviço local para climatização e elétrica, com oferta clara, confiança e contato rápido pelo WhatsApp.", descriptionEn: "Local service website for air conditioning and electrical work, with a clear offer, trust and fast WhatsApp contact." },
   { id: "advocacia", label: "Advocacia", labelEn: "Law firm", src: "/projetos-k7/advocacia.png", description: "Projeto institucional para advocacia com foco em autoridade, áreas de atuação, confiança e facilidade de contato.", descriptionEn: "Law firm website focused on authority, practice areas, trust and easy contact." },
+  { id: "henriques-marques", label: "Henriques Marques Engenharia", labelEn: "Henriques Marques Engineering", src: "/projetos-k7/henriques-marques.webp", description: "Site de engenharia elétrica com áreas de atuação, obras realizadas, marcas atendidas e pedido de orçamento.", descriptionEn: "Electrical engineering website with service areas, completed projects, client brands and quote requests." },
+  { id: "ns-clean", label: "NS Clean Lavanderia", labelEn: "NS Clean Laundry", src: "/projetos-k7/ns-clean.webp", description: "Site para lavanderia e higienização de estofados em Nova Serrana, com serviços, antes e depois, avaliações e pedido de orçamento.", descriptionEn: "Laundry and upholstery cleaning website in Nova Serrana, with services, before and after, reviews and quote requests." },
 ];
 
 export const indicators = [{ value: 200, suffix: "+" }, { value: 40, suffix: "+" }, { value: 48, suffix: "h" }, { value: 100, suffix: "%" }];
@@ -262,19 +264,25 @@ export function Counter({ value, suffix, label }: { value: number; suffix: strin
   </article>;
 }
 
-/** Faixa infinita: a primeira cópia é acessível, a segunda é decorativa e inerte. */
+/** Faixa infinita: a primeira cópia é acessível; a segunda só fecha o loop visual (fora do leitor de tela e do Tab).*/
 export function Marquee({ children, direction = "left", duration = 48, className = "" }: { children: ReactNode; direction?: "left" | "right"; duration?: number; className?: string }) {
+  // A cópia que fecha o loop fica fora do leitor de tela e do Tab, mas continua
+  // respondendo ao mouse/toque (com `inert` os cards copiados não tinham hover nem clique).
+  const cloneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    cloneRef.current?.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [tabindex]").forEach(el => el.setAttribute("tabindex", "-1"));
+  });
   return <div className={"lp3-marquee " + className} style={{ "--lp3-duration": duration + "s" } as CSSProperties}>
     <div className={"lp3-marquee-track is-" + direction}>
       <div className="lp3-marquee-group">{children}</div>
-      <div className="lp3-marquee-group" aria-hidden="true" inert>{children}</div>
+      <div className="lp3-marquee-group" aria-hidden="true" ref={cloneRef}>{children}</div>
     </div>
   </div>;
 }
 
 export function ProjectCard({ project, onZoom, t, lang }: { project: Project; onZoom: (project: Project) => void; t: Dict["portfolio"]; lang: Lang }) {
   const label = lang === "en" ? project.labelEn : project.label;
-  // O card inteiro abre o modal; o selo "Ampliar" fica só como indicação visual.
+  // O card inteiro abre o modal; o selo "Ver projeto" fica só como indicação visual.
   return <article className="lp3-project">
     <button type="button" className="lp3-project-open" onClick={() => onZoom(project)} aria-label={t.zoomAria + " " + label}>
       <span className="lp3-browser" aria-hidden="true"><span><i /><i /><i /></span></span>

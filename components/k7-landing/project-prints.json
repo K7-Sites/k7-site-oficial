@@ -1,4 +1,212 @@
 {
+  "advocacia": {
+    "width": 1600,
+    "height": 7872,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/advocacia/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/advocacia/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/advocacia/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/advocacia/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/advocacia/05.webp",
+        "height": 1472
+      }
+    ]
+  },
+  "barbearia": {
+    "width": 1600,
+    "height": 12498,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/barbearia/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/05.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/06.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/07.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/barbearia/08.webp",
+        "height": 1298
+      }
+    ]
+  },
+  "cruzeiro": {
+    "width": 1206,
+    "height": 8000,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/cruzeiro/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/cruzeiro/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/cruzeiro/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/cruzeiro/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/cruzeiro/05.webp",
+        "height": 1600
+      }
+    ]
+  },
+  "eletricista": {
+    "width": 1009,
+    "height": 8000,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/eletricista/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/eletricista/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/eletricista/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/eletricista/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/eletricista/05.webp",
+        "height": 1600
+      }
+    ]
+  },
+  "henriques-marques": {
+    "width": 1076,
+    "height": 8000,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/henriques-marques/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/henriques-marques/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/henriques-marques/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/henriques-marques/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/henriques-marques/05.webp",
+        "height": 1600
+      }
+    ]
+  },
+  "higienizacao": {
+    "width": 1262,
+    "height": 8000,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/higienizacao/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/higienizacao/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/higienizacao/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/higienizacao/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/higienizacao/05.webp",
+        "height": 1600
+      }
+    ]
+  },
+  "imobiliaria": {
+    "width": 1600,
+    "height": 3857,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/imobiliaria/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/imobiliaria/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/imobiliaria/03.webp",
+        "height": 657
+      }
+    ]
+  },
+  "informatica": {
+    "width": 1600,
+    "height": 5356,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/informatica/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/informatica/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/informatica/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/informatica/04.webp",
+        "height": 556
+      }
+    ]
+  },
   "ingles": {
     "width": 1600,
     "height": 7516,
@@ -22,6 +230,104 @@
       {
         "src": "/projetos-k7/completo/ingles/05.webp",
         "height": 1116
+      }
+    ]
+  },
+  "ns-clean": {
+    "width": 1600,
+    "height": 15247,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/ns-clean/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/05.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/06.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/07.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/08.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/09.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/ns-clean/10.webp",
+        "height": 847
+      }
+    ]
+  },
+  "odontologia": {
+    "width": 1600,
+    "height": 7588,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/odontologia/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/odontologia/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/odontologia/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/odontologia/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/odontologia/05.webp",
+        "height": 1188
+      }
+    ]
+  },
+  "smilo": {
+    "width": 1007,
+    "height": 8000,
+    "slices": [
+      {
+        "src": "/projetos-k7/completo/smilo/01.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/smilo/02.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/smilo/03.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/smilo/04.webp",
+        "height": 1600
+      },
+      {
+        "src": "/projetos-k7/completo/smilo/05.webp",
+        "height": 1600
       }
     ]
   }
