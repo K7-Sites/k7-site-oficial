@@ -74,6 +74,21 @@
   .k7h-niche-media img,.k7h-niche-cta svg{transition:none}
 }
 
+/* Deck de mockups (Tumble Deck) na seção de nichos */
+.k7h-niche-deck{margin:56px 0 0}
+.k7h-niche-deck { position:relative;container-type:inline-size; }
+.niche-deck { --td-top:0px;--td-w:0px;--td-h:0px;position:relative;height:calc(100cqw / 2.6 * 1.42);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent);outline:none;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer;isolation:isolate; }
+.niche-deck:focus-visible { box-shadow:inset 0 0 0 2px var(--cyan,#00A8FF); }
+.td-scene { position:absolute;inset:0;z-index:1;transform-style:preserve-3d; }
+.td-card { position:absolute;left:50%;top:var(--td-top);width:var(--td-w);height:var(--td-h);margin-left:calc(var(--td-w) / -2);transform-origin:50% 100%;transform-style:preserve-3d;backface-visibility:visible;will-change:transform;border-radius:6px;overflow:hidden;background:#0b0f18;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.35); }
+.td-card img { display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0%;pointer-events:none; }
+.niche-deck .td-card { background:#080b11; }
+.niche-deck .td-card img { object-fit:contain;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+.td-card::after { content:"";position:absolute;inset:0;pointer-events:none;background:#000;opacity:var(--td-shade,0); }
+.td-hint { display:table;margin:14px auto 0;padding:7px 13px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(5,7,11,.72);color:rgba(255,255,255,.62);font-size:10px;letter-spacing:.05em;white-space:nowrap;pointer-events:none;transition:color .2s,border-color .2s; }
+.td-region[data-engaged] .td-hint { color:#fff;border-color:rgba(0,168,255,.45); }
+@media (max-width:620px) { .niche-deck { height:calc(100cqw / 1.5 * 1.5); }.niche-deck .td-card img { object-fit:cover;object-position:50% 0%;-webkit-mask-image:none;mask-image:none; }.td-hint { font-size:9px; } }
+@media (prefers-reduced-motion:reduce) { .td-card { will-change:auto; }.td-hint { transition:none; } }
 /* ---------- Hero: título com 3 serviços e subtítulo mais compacto (só na home) ---------- */
 .k7h-page .lp3-hero h1{font-size:clamp(34px,5vw,72px)}
 .k7h-page .lp3-hero-text{max-width:620px;margin-top:22px;font-size:clamp(14px,1.05vw,15.5px);line-height:1.65}
