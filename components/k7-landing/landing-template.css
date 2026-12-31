@@ -34,7 +34,8 @@
 .lp3-scrolled .lp3-header{background:rgba(8,9,11,.74);border-color:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .lp3-header-hidden .lp3-header{transform:translate(-50%,-140%)}
 .lp3-brand{display:flex;align-items:center;margin-right:auto}
-.lp3-brand img{width:auto;height:62px;object-fit:contain}
+/* O PNG tem quase metade da altura transparente: a imagem passa da barra, o desenho não */
+.lp3-brand img{width:auto;height:108px;object-fit:contain}
 .lp3-nav{display:flex;align-items:center;gap:clamp(16px,2vw,30px)}
 .lp3-nav a{color:var(--k7-silver);font-size:13px;font-weight:600;transition:color .2s}
 .lp3-nav a:hover{color:#fff}
@@ -469,6 +470,8 @@ html:has(.lp3-lightbox[open]){overflow:hidden}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1040px){
+  .lp3-header{gap:12px}
+  .lp3-brand img{height:84px}
   .lp3-footer-grid{grid-template-columns:1fr 1fr}
   .lp3-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp3-plan{padding:32px 22px 24px}
@@ -498,7 +501,7 @@ html:has(.lp3-lightbox[open]){overflow:hidden}
 }
 @media (max-width:620px){
   .lp3-header{top:10px;width:calc(100% - 20px);height:64px}
-  .lp3-brand img{height:44px}
+  .lp3-brand img{height:84px}
   .lp3-hero{padding:110px 0 120px;align-items:flex-start}
   .lp3-hero-eyebrow{font-size:9.5px;letter-spacing:.12em}
   .lp3-hero-actions{flex-direction:column;align-items:stretch}

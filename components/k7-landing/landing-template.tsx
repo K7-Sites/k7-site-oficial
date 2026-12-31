@@ -488,7 +488,7 @@ export function LandingTemplate({ content }: { content: LandingContent }) {
       <div className="lp3-progress" aria-hidden="true" />
 
       <header className="lp3-header">
-        <a className="lp3-brand" href="#inicio" aria-label={t.homeAria}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={84} height={87} priority /></a>
+        <a className="lp3-brand" href="#inicio" aria-label={t.homeAria}><Image src="/k7-preloader-logo.png" alt="K7 Sites" width={110} height={114} priority /></a>
         <nav id="lp3-nav" className={menuOpen ? "lp3-nav is-open" : "lp3-nav"} aria-label={t.navAria}>
           <a href="#portfolio" onClick={closeMenu}>{t.nav.portfolio}</a>
           <a href="#investimento" onClick={closeMenu}>{t.nav.plans}</a>
